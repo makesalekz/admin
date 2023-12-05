@@ -10,7 +10,6 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	"google.golang.org/genproto/googleapis/api/httpbody"
-	"google.golang.org/grpc"
 )
 
 type MediaItem struct {
@@ -50,7 +49,7 @@ func (uc *BffMediaUseCase) UploadMedia(ctx context.Context, file *httpbody.HttpB
 
 	replyMedia, err := mediaClient.UploadMedia(ctx, &media_v1.UploadMediaRequest{
 		Content: file,
-	}, grpc.MaxCallRecvMsgSize(6*10e6))
+	})
 	if err != nil {
 		return nil, err
 	}
