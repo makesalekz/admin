@@ -36,13 +36,13 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffUseCase, err := biz.NewBffUseCase(logger, config, jwtProcessor, dialer)
+	bffMediaUseCase, err := biz.NewBffMediaUseCase(logger, config, jwtProcessor, dialer)
 	if err != nil {
 		return nil, nil, err
 	}
-	bffMobileService := service.NewBffMobileService(logger, bffUseCase)
-	grpcServer := server.NewGRPCServer(bootstrap, logger, jwtProcessor, bffMobileService)
-	httpServer := server.NewHTTPServer(bootstrap, logger, jwtProcessor, bffMobileService)
+	bffMediaService := service.NewBffMobileService(logger, bffMediaUseCase)
+	grpcServer := server.NewGRPCServer(bootstrap, logger, jwtProcessor, bffMediaService)
+	httpServer := server.NewHTTPServer(bootstrap, logger, jwtProcessor, bffMediaService)
 	app := newApp(logger, config, grpcServer, httpServer)
 	return app, func() {
 	}, nil

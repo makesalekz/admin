@@ -20,7 +20,7 @@ import (
 // go build -ldflags "-X main.Version=x.y.z"
 var (
 	// Name is the name of the compiled software.
-	Name string = "dummy"
+	Name string = "bff-cal-mobile"
 	// Version is the version of the compiled software.
 	Version string = "0.1.0"
 	// flagconf is the config flag.

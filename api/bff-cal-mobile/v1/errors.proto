@@ -21,8 +21,4 @@ enum ErrorReason {
   UNAUTHORIZED = 10 [(errors.code) = 401];
   
   INVALID_REQUEST = 20 [(errors.code) = 400];
-
-	CONTACT_NOT_FOUND = 22 [(errors.code) = 404];
-	RELATION_NOT_FOUND = 23 [(errors.code) = 404];
-	COMMON_CHAT_NOT_FOUND = 24 [(errors.code) = 404];
 }
