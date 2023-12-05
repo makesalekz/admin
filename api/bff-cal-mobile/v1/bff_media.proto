@@ -3,7 +3,6 @@ syntax = "proto3";
 package bff_cal_mobile.v1;
 
 import "google/api/annotations.proto";
-import "api/bff-cal-mobile/v1/utils.proto";
 import "google/api/httpbody.proto";
 import "media/v1/media.proto";
 
