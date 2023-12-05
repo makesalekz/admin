@@ -7,14 +7,14 @@ import (
 	"github.com/go-kratos/kratos/v2/middleware/recovery"
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
 	jwtv4 "github.com/golang-jwt/jwt/v4"
-	dummy_v1 "gitlab.calendaria.team/services/dummy/api/dummy/v1"
-	"gitlab.calendaria.team/services/dummy/internal/conf"
-	"gitlab.calendaria.team/services/dummy/internal/data"
-	"gitlab.calendaria.team/services/dummy/internal/service"
+	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
 )
 
 // NewHTTPServer new an HTTP server.
-func NewHTTPServer(c *conf.Bootstrap, logger log.Logger, jwtp *data.JwtProcessor, srvc *service.DummyService) *khttp.Server {
+func NewHTTPServer(c *conf.Bootstrap, logger log.Logger, jwtp *data.JwtProcessor, srvc *service.BffMobileService) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
 			recovery.Recovery(),
@@ -35,7 +35,7 @@ func NewHTTPServer(c *conf.Bootstrap, logger log.Logger, jwtp *data.JwtProcessor
 	}
 	srv := khttp.NewServer(opts...)
 
-	dummy_v1.RegisterDummyHTTPServer(srv, srvc)
+	v1.RegisterBffMobileHTTPServer(srv, srvc)
 
 	return srv
 }

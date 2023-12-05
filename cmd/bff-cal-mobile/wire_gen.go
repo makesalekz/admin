@@ -7,13 +7,13 @@
 package main
 
 import (
-	"gitlab.calendaria.team/services/dummy/internal/biz"
-	"gitlab.calendaria.team/services/dummy/internal/conf"
-	"gitlab.calendaria.team/services/dummy/internal/data"
-	"gitlab.calendaria.team/services/dummy/internal/server"
-	"gitlab.calendaria.team/services/dummy/internal/service"
 	"github.com/go-kratos/kratos/v2"
 	"github.com/go-kratos/kratos/v2/log"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/server"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
 )
 
 import (
@@ -32,21 +32,18 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	dataData, cleanup, err := data.NewData(bootstrap, logger)
+	dialer, err := data.NewDialer(config, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
-	dummyRepo := data.NewDummyRepo(dataData)
-	dummyUsecase, err := biz.NewDummyUsecase(logger, config, jwtProcessor, dummyRepo)
+	bffUseCase, err := biz.NewBffUseCase(logger, config, jwtProcessor, dialer)
 	if err != nil {
-		cleanup()
 		return nil, nil, err
 	}
-	dummyService := service.NewDummyService(logger, dummyUsecase)
-	grpcServer := server.NewGRPCServer(bootstrap, logger, jwtProcessor, dummyService)
-	httpServer := server.NewHTTPServer(bootstrap, logger, jwtProcessor, dummyService)
+	bffMobileService := service.NewBffMobileService(logger, bffUseCase)
+	grpcServer := server.NewGRPCServer(bootstrap, logger, jwtProcessor, bffMobileService)
+	httpServer := server.NewHTTPServer(bootstrap, logger, jwtProcessor, bffMobileService)
 	app := newApp(logger, config, grpcServer, httpServer)
 	return app, func() {
-		cleanup()
 	}, nil
 }

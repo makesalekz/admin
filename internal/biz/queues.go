@@ -5,7 +5,7 @@ import (
 
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/nats-io/nats.go"
-	"gitlab.calendaria.team/services/dummy/internal/data"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 )
 
 type QueueManager struct {

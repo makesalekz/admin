@@ -7,14 +7,14 @@ import (
 	"github.com/go-kratos/kratos/v2/middleware/recovery"
 	"github.com/go-kratos/kratos/v2/transport/grpc"
 	jwtv4 "github.com/golang-jwt/jwt/v4"
-	dummy_v1 "gitlab.calendaria.team/services/dummy/api/dummy/v1"
-	"gitlab.calendaria.team/services/dummy/internal/conf"
-	"gitlab.calendaria.team/services/dummy/internal/data"
-	"gitlab.calendaria.team/services/dummy/internal/service"
+	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
 )
 
 // NewGRPCServer new a gRPC server.
-func NewGRPCServer(c *conf.Bootstrap, logger log.Logger, jwtp *data.JwtProcessor, srvc *service.DummyService) *grpc.Server {
+func NewGRPCServer(c *conf.Bootstrap, logger log.Logger, jwtp *data.JwtProcessor, srvc *service.BffMobileService) *grpc.Server {
 	var opts = []grpc.ServerOption{
 		grpc.Middleware(
 			recovery.Recovery(),
@@ -35,7 +35,7 @@ func NewGRPCServer(c *conf.Bootstrap, logger log.Logger, jwtp *data.JwtProcessor
 	}
 	srv := grpc.NewServer(opts...)
 
-	dummy_v1.RegisterDummyServer(srv, srvc)
+	v1.RegisterBffMobileServer(srv, srvc)
 
 	return srv
 }

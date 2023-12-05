@@ -11,7 +11,7 @@ import (
 	"github.com/hashicorp/consul/api"
 	vault "github.com/hashicorp/vault/api"
 	auth "github.com/hashicorp/vault/api/auth/approle"
-	"gitlab.calendaria.team/services/dummy/internal/conf"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 )
 
 type Config struct {

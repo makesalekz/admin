@@ -1,0 +1,379 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: BffMobile API
+    version: 0.0.1
+paths:
+    /v1/media:
+        post:
+            tags:
+                - BffMobile
+            operationId: BffMobile_UploadMedia
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.UploadMediaRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.MediaReply'
+    /v1/users/list:
+        post:
+            tags:
+                - BffMobile
+            description: "search goes by all fileds  \n t.m if you declare labels,emails,ids this method will return all\n users that has these fields"
+            operationId: BffMobile_GetUsers
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.GetUsersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.GetUsersReply'
+    /v1/users/me:
+        get:
+            tags:
+                - BffMobile
+            description: "GetOwnProfile  \n This is self explanotory, returns own profile"
+            operationId: BffMobile_GetOwnProfile
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
+        post:
+            tags:
+                - BffMobile
+            description: "UpdateOwnProfile  \n This is self explanotory, update own profile"
+            operationId: BffMobile_UpdateOwnProfile
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.UpdateOwnProfileRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
+        delete:
+            tags:
+                - BffMobile
+            description: "DeleteOwnProfile  \n This is self explanotory, delete own profile"
+            operationId: BffMobile_DeleteOwnProfile
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.EmptyReply'
+    /v1/users/user:
+        post:
+            tags:
+                - BffMobile
+            description: "in case of search by phone, search.email should not be present  \n in case of search by email, search.phone should not be present"
+            operationId: BffMobile_GetUserByFilter
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.GetUserByFilterRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserReply'
+    /v1/users/user/full:
+        post:
+            tags:
+                - BffMobile
+            description: "in case of search by phone, search.email should not be present  \n in case of search by email, search.phone should not be present"
+            operationId: BffMobile_GetUserByFilterFull
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.GetUserByFilterRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
+    /v1/users/{userId}:
+        get:
+            tags:
+                - BffMobile
+            description: "GetUser  \n get single user"
+            operationId: BffMobile_GetUser
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserReply'
+    /v1/users/{userId}/full:
+        get:
+            tags:
+                - BffMobile
+            description: "GetUserFull  \n Returns full information about user  \n Request: userId of seeking user"
+            operationId: BffMobile_GetUserFull
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
+components:
+    schemas:
+        bff_cal_mobile.v1.Contact:
+            type: object
+            properties:
+                label:
+                    type: string
+        bff_cal_mobile.v1.EmptyReply:
+            type: object
+            properties: {}
+        bff_cal_mobile.v1.GetUserByFilterRequest:
+            type: object
+            properties:
+                search:
+                    $ref: '#/components/schemas/bff_cal_mobile.v1.SearchFilter'
+        bff_cal_mobile.v1.GetUsersReply:
+            type: object
+            properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+        bff_cal_mobile.v1.GetUsersRequest:
+            type: object
+            properties:
+                ids:
+                    type: array
+                    items:
+                        type: string
+                phones:
+                    type: array
+                    items:
+                        type: string
+                emails:
+                    type: array
+                    items:
+                        type: string
+                withRelation:
+                    type: boolean
+        bff_cal_mobile.v1.MediaReply:
+            type: object
+            properties:
+                media:
+                    $ref: '#/components/schemas/media.v1.Media'
+        bff_cal_mobile.v1.Relation:
+            type: object
+            properties:
+                isBlocked:
+                    type: boolean
+                isMuted:
+                    type: boolean
+        bff_cal_mobile.v1.SearchFilter:
+            type: object
+            properties:
+                phone:
+                    type: string
+                email:
+                    type: string
+        bff_cal_mobile.v1.UpdateOwnProfileRequest:
+            type: object
+            properties:
+                name:
+                    type: string
+                bio:
+                    type: string
+                avatar:
+                    type: string
+                timezone:
+                    type: string
+        bff_cal_mobile.v1.UploadMediaRequest:
+            type: object
+            properties:
+                content:
+                    type: string
+                fileName:
+                    type: string
+                filePath:
+                    type: string
+        bff_cal_mobile.v1.UserFullReply:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/iam.v1.User'
+                contact:
+                    allOf:
+                        - $ref: '#/components/schemas/bff_cal_mobile.v1.Contact'
+                    description: field contains contact info
+                relation:
+                    allOf:
+                        - $ref: '#/components/schemas/bff_cal_mobile.v1.Relation'
+                    description: field contains relation info
+                commonChat:
+                    allOf:
+                        - $ref: '#/components/schemas/chats.v1.Membership'
+                    description: field contains commonChat info
+        bff_cal_mobile.v1.UserReply:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
+        chats.v1.Membership:
+            type: object
+            properties:
+                chatId:
+                    type: string
+                status:
+                    type: string
+                role:
+                    type: string
+                unreadCount:
+                    type: integer
+                    format: int32
+                isPinned:
+                    type: boolean
+                isMuted:
+                    type: boolean
+                mutedTill:
+                    type: string
+                archivedAt:
+                    type: string
+                firstMessageId:
+                    type: string
+                lastReadId:
+                    type: string
+                autoSave:
+                    type: boolean
+        iam.v1.Contact:
+            type: object
+            properties:
+                label:
+                    type: string
+        iam.v1.Relation:
+            type: object
+            properties:
+                isBlocked:
+                    type: boolean
+                isMuted:
+                    type: boolean
+        iam.v1.User:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                bio:
+                    type: string
+                timezone:
+                    type: string
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+                lastLoginAt:
+                    type: string
+                isActive:
+                    type: boolean
+                phone:
+                    type: string
+                email:
+                    type: string
+                avatar:
+                    type: string
+                bioUpdatedAt:
+                    type: string
+                contact:
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.Contact'
+                    description: field containing tied contact info
+                relation:
+                    $ref: '#/components/schemas/iam.v1.Relation'
+        iam.v1.UserShort:
+            type: object
+            properties:
+                id:
+                    type: string
+                phone:
+                    type: string
+                email:
+                    type: string
+                name:
+                    type: string
+                avatar:
+                    type: string
+                lastLoginAt:
+                    type: string
+                relation:
+                    $ref: '#/components/schemas/iam.v1.Relation'
+        media.v1.Media:
+            type: object
+            properties:
+                id:
+                    type: string
+                ownerId:
+                    type: string
+                url:
+                    type: string
+                fileName:
+                    type: string
+                extension:
+                    type: string
+                size:
+                    type: integer
+                    format: int32
+                width:
+                    type: integer
+                    format: int32
+                height:
+                    type: integer
+                    format: int32
+                duration:
+                    type: number
+                    format: float
+tags:
+    - name: BffMobile

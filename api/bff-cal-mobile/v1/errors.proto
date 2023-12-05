@@ -1,12 +1,12 @@
 syntax = "proto3";
 
-package dummy.v1;
+package bff_cal_mobile.v1;
 
 import "errors/errors.proto";
 
-option go_package = "gitlab.calendaria.team/services/dummy/api/dummy/v1;dummy_v1";
+option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
 option java_multiple_files = true;
-option java_package = "dummy.v1";
+option java_package = "bff_cal_mobile.v1";
 
 enum ErrorReason {
   // Set default error code.
@@ -21,4 +21,8 @@ enum ErrorReason {
   UNAUTHORIZED = 10 [(errors.code) = 401];
   
   INVALID_REQUEST = 20 [(errors.code) = 400];
+
+	CONTACT_NOT_FOUND = 22 [(errors.code) = 404];
+	RELATION_NOT_FOUND = 23 [(errors.code) = 404];
+	COMMON_CHAT_NOT_FOUND = 24 [(errors.code) = 404];
 }

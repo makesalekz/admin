@@ -1,21 +1,6 @@
 version: '3.5'
 
 services:
-  db:
-    container_name: ${SERVICE_NAME}_db
-    restart: always
-    image: postgres:latest
-    volumes:
-      - ${DB_VOLUME}:/var/lib/postgresql/data
-    ports:
-      - '${DB_PORT}:5432'
-    environment:
-      - PGDATA=/var/lib/postgresql/data/pgdata
-      - POSTGRES_DB=${DB_NAME}
-      - POSTGRES_USER=${DB_USER}
-      - POSTGRES_PASSWORD=${DB_PASS}
-    networks:
-      - backend
   service:
     image: ${REGISTRY_IMAGE}
     container_name: ${SERVICE_NAME}_service
@@ -24,8 +9,6 @@ services:
     volumes:
       - ./configs:/data/conf
     restart: unless-stopped
-    depends_on:
-      - db
     profiles:
       - stage
     environment:
@@ -57,11 +40,6 @@ services:
       - CONSUL_ADDRESS=http://consul:8500
       - VAULT_ADDRESS=http://vault:8200
       - VAULT_TOKEN=myroot
-
-volumes:
-  dbvol:
-    name: ${SERVICE_NAME}_db
-    external: true
 
 networks:
   backend:
