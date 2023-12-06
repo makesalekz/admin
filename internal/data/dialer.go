@@ -10,7 +10,6 @@ import (
 	"github.com/go-kratos/kratos/v2/transport/grpc"
 	jwtv4 "github.com/golang-jwt/jwt/v4"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
-	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	"gitlab.calendaria.team/services/utils/v1/config"
 	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
 	ggrpc "google.golang.org/grpc"
@@ -47,6 +46,25 @@ type DialerBuilder[T any] struct {
 	timeout    time.Duration
 }
 
+func NewDialerBuilder[T any](d *Dialer, clientCon func(cc ggrpc.ClientConnInterface) T) *DialerBuilder[T] {
+	return &DialerBuilder[T]{
+		clientConn: clientCon,
+		dialer:     d,
+	}
+}
+
+func (d *DialerBuilder[T]) SetEndpoint(endpoint string) *DialerBuilder[T] {
+	d.endpoint = endpoint
+
+	return d
+}
+
+func (d *DialerBuilder[T]) SetTimeout(timeout time.Duration) *DialerBuilder[T] {
+	d.timeout = timeout
+
+	return d
+}
+
 func (d *DialerBuilder[T]) Conn(ctx context.Context) (T, error) {
 	conn, err := grpc.DialInsecure(
 		ctx,
@@ -62,13 +80,4 @@ func (d *DialerBuilder[T]) Conn(ctx context.Context) (T, error) {
 	}
 
 	return d.clientConn(conn), nil
-}
-
-func (d *Dialer) Media() *DialerBuilder[media_v1.MediaServiceClient] {
-	return &DialerBuilder[media_v1.MediaServiceClient]{
-		clientConn: media_v1.NewMediaServiceClient,
-		endpoint:   d.conf.Discovery.Media,
-		timeout:    d.conf.Discovery.MediaTimeout.AsDuration(),
-		dialer:     d,
-	}
 }
