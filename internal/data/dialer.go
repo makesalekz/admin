@@ -46,7 +46,10 @@ type DialerBuilder[T any] struct {
 	timeout    time.Duration
 }
 
-func NewDialerBuilder[T any](d *Dialer, clientCon func(cc ggrpc.ClientConnInterface) T) *DialerBuilder[T] {
+func NewDialerBuilder[T any](
+	d *Dialer,
+	clientCon func(cc ggrpc.ClientConnInterface) T,
+) *DialerBuilder[T] {
 	return &DialerBuilder[T]{
 		clientConn: clientCon,
 		dialer:     d,
