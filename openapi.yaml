@@ -1,0 +1,69 @@
+# Generated with protoc-gen-openapi
+# https://github.com/google/gnostic/tree/master/cmd/protoc-gen-openapi
+
+openapi: 3.0.3
+info:
+    title: BffMedia API
+    version: 0.0.1
+paths:
+    /v1/media:
+        post:
+            tags:
+                - BffMedia
+            operationId: BffMedia_UploadMedia
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.UploadMediaRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.MediaReply'
+components:
+    schemas:
+        bff_cal_mobile.v1.MediaReply:
+            type: object
+            properties:
+                media:
+                    $ref: '#/components/schemas/media.v1.Media'
+        bff_cal_mobile.v1.UploadMediaRequest:
+            type: object
+            properties:
+                content:
+                    type: string
+                fileName:
+                    type: string
+                filePath:
+                    type: string
+        media.v1.Media:
+            type: object
+            properties:
+                id:
+                    type: string
+                ownerId:
+                    type: string
+                url:
+                    type: string
+                fileName:
+                    type: string
+                extension:
+                    type: string
+                size:
+                    type: integer
+                    format: int32
+                width:
+                    type: integer
+                    format: int32
+                height:
+                    type: integer
+                    format: int32
+                duration:
+                    type: number
+                    format: float
+tags:
+    - name: BffMedia

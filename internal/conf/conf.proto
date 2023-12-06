@@ -7,7 +7,6 @@ import "google/protobuf/duration.proto";
 
 message Bootstrap {
   Server server = 1;
-  string db = 2;
   string nats = 3;
   Discovery discovery = 4;
 }
@@ -28,6 +27,6 @@ message Server {
 }
 
 message Discovery {
-  string iam = 1;
-  google.protobuf.Duration iam_timeout = 2;
+  string media = 1;
+  google.protobuf.Duration media_timeout = 2;
 }

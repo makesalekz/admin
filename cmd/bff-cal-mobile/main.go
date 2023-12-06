@@ -5,14 +5,13 @@ import (
 	"os"
 
 	"github.com/go-kratos/kratos/v2"
-	"github.com/go-kratos/kratos/v2/config"
+	kconfig "github.com/go-kratos/kratos/v2/config"
 	"github.com/go-kratos/kratos/v2/config/file"
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/go-kratos/kratos/v2/middleware/tracing"
-	"github.com/go-kratos/kratos/v2/transport/grpc"
 	"github.com/go-kratos/kratos/v2/transport/http"
-	"gitlab.calendaria.team/services/dummy/internal/conf"
-	"gitlab.calendaria.team/services/dummy/internal/data"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	"gitlab.calendaria.team/services/utils/v1/config"
 
 	_ "go.uber.org/automaxprocs"
 )
@@ -20,7 +19,7 @@ import (
 // go build -ldflags "-X main.Version=x.y.z"
 var (
 	// Name is the name of the compiled software.
-	Name string = "dummy"
+	Name string = "bff-cal-mobile"
 	// Version is the version of the compiled software.
 	Version string = "0.1.0"
 	// flagconf is the config flag.
@@ -33,7 +32,7 @@ func init() {
 	flag.StringVar(&flagconf, "conf", "../../configs/config.local.yaml", "config path, eg: -conf config.yaml")
 }
 
-func newApp(logger log.Logger, c *data.Config, gs *grpc.Server, hs *http.Server) *kratos.App {
+func newApp(logger log.Logger, c *config.Config, hs *http.Server) *kratos.App {
 	return kratos.New(
 		kratos.ID(id),
 		kratos.Name(c.GetAppName()),
@@ -41,7 +40,6 @@ func newApp(logger log.Logger, c *data.Config, gs *grpc.Server, hs *http.Server)
 		kratos.Metadata(map[string]string{}),
 		kratos.Logger(logger),
 		kratos.Server(
-			gs,
 			hs,
 		),
 		// with registrar
@@ -60,8 +58,8 @@ func main() {
 		"trace.id", tracing.TraceID(),
 		"span.id", tracing.SpanID(),
 	)
-	c := config.New(
-		config.WithSource(
+	c := kconfig.New(
+		kconfig.WithSource(
 			file.NewSource(flagconf),
 		),
 	)
