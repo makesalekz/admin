@@ -3,7 +3,6 @@ package service
 import (
 	"context"
 
-	"github.com/go-kratos/kratos/v2/log"
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
 )
@@ -11,14 +10,12 @@ import (
 type BffMediaService struct {
 	v1.UnimplementedBffMediaServer
 
-	log *log.Helper
-	uc  *biz.BffMediaUseCase
+	uc *biz.BffMediaUseCase
 }
 
-func NewBffMobileService(logger log.Logger, uc *biz.BffMediaUseCase) *BffMediaService {
+func NewBffMediaService(uc *biz.BffMediaUseCase) *BffMediaService {
 	return &BffMediaService{
-		log: log.NewHelper(logger),
-		uc:  uc,
+		uc: uc,
 	}
 }
 

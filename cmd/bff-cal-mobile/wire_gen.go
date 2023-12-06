@@ -14,6 +14,8 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/server"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
+	"gitlab.calendaria.team/services/utils/v1/config"
+	"gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
 import (
@@ -24,26 +26,29 @@ import (
 
 // wireApp init kratos application.
 func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(), error) {
-	config, err := data.NewConfig(bootstrap)
+	configConfig, err := config.NewConfig()
 	if err != nil {
 		return nil, nil, err
 	}
-	jwtProcessor, err := data.NewJwtProcessor(config)
+	jwtProcessor, err := jwt.NewJwtProcessor(configConfig)
 	if err != nil {
 		return nil, nil, err
 	}
-	dialer, err := data.NewDialer(config, jwtProcessor)
+	dialer, err := data.NewDialer(configConfig, bootstrap, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
-	bffMediaUseCase, err := biz.NewBffMediaUseCase(logger, config, jwtProcessor, dialer)
+	mediaRemote, err := data.NewMediaRemote(dialer)
 	if err != nil {
 		return nil, nil, err
 	}
-	bffMediaService := service.NewBffMobileService(logger, bffMediaUseCase)
-	grpcServer := server.NewGRPCServer(bootstrap, logger, jwtProcessor, bffMediaService)
+	bffMediaUseCase, err := biz.NewBffMediaUseCase(logger, configConfig, jwtProcessor, dialer, mediaRemote)
+	if err != nil {
+		return nil, nil, err
+	}
+	bffMediaService := service.NewBffMediaService(bffMediaUseCase)
 	httpServer := server.NewHTTPServer(bootstrap, logger, jwtProcessor, bffMediaService)
-	app := newApp(logger, config, grpcServer, httpServer)
+	app := newApp(logger, configConfig, httpServer)
 	return app, func() {
 	}, nil
 }
