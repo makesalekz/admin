@@ -34,11 +34,11 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	dialer, err := data.NewDialer(configConfig, bootstrap, jwtProcessor)
+	dialer, err := data.NewDialer(configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
-	mediaRemote, err := data.NewMediaRemote(dialer)
+	mediaRemote, err := data.NewMediaRemote(dialer, bootstrap)
 	if err != nil {
 		return nil, nil, err
 	}

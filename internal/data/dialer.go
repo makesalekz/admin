@@ -9,22 +9,19 @@ import (
 	kjwt "github.com/go-kratos/kratos/v2/middleware/auth/jwt"
 	"github.com/go-kratos/kratos/v2/transport/grpc"
 	jwtv4 "github.com/golang-jwt/jwt/v4"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	"gitlab.calendaria.team/services/utils/v1/config"
 	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
 	ggrpc "google.golang.org/grpc"
 )
 
 type Dialer struct {
-	conf      *conf.Bootstrap
 	discovery *consul.Registry
 	jwt       *jwtp.JwtProcessor
 }
 
 // NewJwtProcessor .
-func NewDialer(c *config.Config, conf *conf.Bootstrap, jwt *jwtp.JwtProcessor) (*Dialer, error) {
+func NewDialer(c *config.Config, jwt *jwtp.JwtProcessor) (*Dialer, error) {
 	return &Dialer{
-		conf:      conf,
 		discovery: c.GetRegistry(),
 		jwt:       jwt,
 	}, nil
