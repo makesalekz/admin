@@ -6,15 +6,16 @@ import (
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
+	"gitlab.calendaria.team/services/utils/v1/dialer"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 )
 
 type MediaRemote struct {
-	dialer *Dialer
+	dialer *dialer.Dialer
 	conf   *conf.Bootstrap
 }
 
-func NewMediaRemote(dialer *Dialer, conf *conf.Bootstrap) (*MediaRemote, error) {
+func NewMediaRemote(dialer *dialer.Dialer, conf *conf.Bootstrap) (*MediaRemote, error) {
 	return &MediaRemote{
 		dialer: dialer,
 		conf:   conf,
@@ -22,7 +23,7 @@ func NewMediaRemote(dialer *Dialer, conf *conf.Bootstrap) (*MediaRemote, error) 
 }
 
 func (r *MediaRemote) GetClient(ctx context.Context) (media_v1.MediaServiceClient, error) {
-	return NewDialerBuilder(r.dialer, media_v1.NewMediaServiceClient).
+	return dialer.NewDialerBuilder(r.dialer, media_v1.NewMediaServiceClient).
 		SetEndpoint(r.conf.Discovery.Media).
 		SetTimeout(r.conf.Discovery.MediaTimeout.AsDuration()).
 		Conn(ctx)

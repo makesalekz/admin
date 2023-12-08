@@ -9,6 +9,7 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	"gitlab.calendaria.team/services/utils/v1/config"
+	"gitlab.calendaria.team/services/utils/v1/dialer"
 	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 )
@@ -23,7 +24,7 @@ type BffMediaUseCase struct {
 	log       *log.Helper
 	discovery *consul.Registry
 	jwt       *jwtp.JwtProcessor
-	dialer    *data.Dialer
+	dialer    *dialer.Dialer
 	media     *data.MediaRemote
 }
 
@@ -32,7 +33,7 @@ func NewBffMediaUseCase(
 	logger log.Logger,
 	c *config.Config,
 	jwt *jwtp.JwtProcessor,
-	dialer *data.Dialer,
+	dialer *dialer.Dialer,
 	media *data.MediaRemote,
 ) (*BffMediaUseCase, error) {
 	return &BffMediaUseCase{

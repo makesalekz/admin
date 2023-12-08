@@ -3,8 +3,8 @@ package data
 import (
 	"github.com/go-kratos/kratos/v2/log"
 	"github.com/google/wire"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	"gitlab.calendaria.team/services/utils/v1/config"
+	"gitlab.calendaria.team/services/utils/v1/dialer"
 	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
@@ -14,8 +14,12 @@ var ProviderSet = wire.NewSet(
 	config.NewConfig,
 	jwtp.NewJwtProcessor,
 	NewNatsClient,
-	NewDialer,
-	NewMediaRemote)
+	dialer.NewDialer,
+	NewMediaRemote,
+	NewIamRemote,
+	NewContactsRemote,
+	NewChatsRemote,
+)
 
 // Data .
 type Data struct {
@@ -23,7 +27,7 @@ type Data struct {
 }
 
 // NewData .
-func NewData(c *conf.Bootstrap, logger log.Logger) (*Data, func(), error) {
+func NewData(logger log.Logger) (*Data, func(), error) {
 	cleanup := func() {}
 
 	return &Data{

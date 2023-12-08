@@ -39,7 +39,12 @@ var _metricRequests = prometheus.NewCounterVec(prometheus.CounterOpts{
 }, []string{"kind", "operation", "code", "reason"})
 
 // NewHTTPServer new an HTTP server.
-func NewHTTPServer(c *conf.Bootstrap, logger log.Logger, jwtp *jwt.JwtProcessor, srvc *service.BffMediaService) *khttp.Server {
+func NewHTTPServer(c *conf.Bootstrap,
+	logger log.Logger,
+	jwtp *jwt.JwtProcessor,
+	srvm *service.BffMediaService,
+	srvi *service.BffIamService,
+) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
 			recovery.Recovery(),
@@ -89,7 +94,8 @@ func NewHTTPServer(c *conf.Bootstrap, logger log.Logger, jwtp *jwt.JwtProcessor,
 	}
 	srv := khttp.NewServer(opts...)
 
-	v1.RegisterBffMediaHTTPServer(srv, srvc)
+	v1.RegisterBffMediaHTTPServer(srv, srvm)
+	v1.RegisterBffIamHTTPServer(srv, srvi)
 	registerTechRoutes(srv, logger)
 
 	return srv
