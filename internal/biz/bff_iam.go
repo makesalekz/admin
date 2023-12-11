@@ -63,18 +63,16 @@ func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) 
 	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.GetLabelsByUserIdRequest{UserId: userId})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
-			return nil, v1.ErrorContactNotFound("there is not such contact")
+			return nil, nil
 		}
 		return nil, err
 	}
 
-	contact := &v1.Contact{}
 	if len(labels.GetLabels()) == 0 {
-		return nil, v1.ErrorContactNotFound("there is not such contact")
+		return nil, nil
 	}
 
-	label := slices.MaxFunc(labels.GetLabels(), func(a, b string) int { return len(a) - len(b) })
-	contact.Label = label
+	contact := &v1.Contact{Label: slices.MaxFunc(labels.GetLabels(), func(a, b string) int { return len(a) - len(b) })}
 
 	return contact, nil
 }
@@ -83,7 +81,7 @@ func (uc *BffIamUseCase) getChatMembership(ctx context.Context, userId int64) (*
 	chatMembership, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{UserId: userId})
 	if err != nil {
 		if chats_v1.IsNotFound(err) {
-			return nil, v1.ErrorCommonChatNotFound("there is not such chat")
+			return nil, nil
 		}
 		return nil, err
 	}
@@ -99,11 +97,11 @@ func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserIte
 
 	relations, err := uc.getUsersRelations(ctx, userIds)
 	if err != nil {
-		if v1.IsRelationNotFound(err) {
-			return nil
-		}
-
 		return err
+	}
+
+	if relations == nil {
+		return nil
 	}
 
 	relationMap := make(map[int64]*contacts_v1.Relation)
@@ -130,7 +128,7 @@ func (uc *BffIamUseCase) getUsersRelations(ctx context.Context, userIds []int64)
 	relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{UserIds: userIds})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
-			return nil, v1.ErrorRelationNotFound("there is not such relation")
+			return nil, nil
 		}
 		return nil, err
 	}
@@ -150,11 +148,9 @@ func (uc *BffIamUseCase) GetUserByFilterFull(ctx context.Context, req *iam_v1.Ge
 
 	contactLabel, err := uc.getUserContactLabel(ctx, user.User.Id)
 	if err != nil {
-		if !v1.IsContactNotFound(err) {
-			return nil, err
-		}
+		return nil, err
 	} else {
-		replyUser.Contact = &v1.Contact{Label: contactLabel.Label}
+		replyUser.Contact = contactLabel
 	}
 
 	err = uc.includeRelations(ctx, replyUser)
@@ -164,9 +160,7 @@ func (uc *BffIamUseCase) GetUserByFilterFull(ctx context.Context, req *iam_v1.Ge
 
 	membership, err := uc.getChatMembership(ctx, user.User.Id)
 	if err != nil {
-		if !v1.IsCommonChatNotFound(err) {
-			return nil, err
-		}
+		return nil, err
 	} else {
 		replyUser.CommonChat = membership
 	}
@@ -186,11 +180,9 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserReq
 
 	contactLabel, err := uc.getUserContactLabel(ctx, user.User.Id)
 	if err != nil {
-		if !v1.IsContactNotFound(err) {
-			return nil, err
-		}
+		return nil, err
 	} else {
-		replyUser.Contact = &v1.Contact{Label: contactLabel.Label}
+		replyUser.Contact = contactLabel
 	}
 
 	err = uc.includeRelations(ctx, replyUser)
@@ -200,9 +192,7 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserReq
 
 	membership, err := uc.getChatMembership(ctx, user.User.Id)
 	if err != nil {
-		if !v1.IsCommonChatNotFound(err) {
-			return nil, err
-		}
+		return nil, err
 	} else {
 		replyUser.CommonChat = membership
 	}
