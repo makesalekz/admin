@@ -200,44 +200,6 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/iam.v1.SettingsReply'
-    /v1/users/user:
-        post:
-            tags:
-                - BffIam
-            description: "in case of search by phone, search.email should not be present  \n in case of search by email, search.phone should not be present"
-            operationId: BffIam_GetUserByFilter
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/iam.v1.GetUserByFilterRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/iam.v1.UserReply'
-    /v1/users/user/full:
-        post:
-            tags:
-                - BffIam
-            description: "in case of search by phone, search.email should not be present  \n in case of search by email, search.phone should not be present"
-            operationId: BffIam_GetUserByFilterFull
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/iam.v1.GetUserByFilterRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
     /v1/users/{userId}:
         get:
             tags:
@@ -367,11 +329,6 @@ components:
             properties:
                 label:
                     type: string
-        iam.v1.GetUserByFilterRequest:
-            type: object
-            properties:
-                search:
-                    $ref: '#/components/schemas/iam.v1.SearchFilter'
         iam.v1.GetUsersReply:
             type: object
             properties:
@@ -421,13 +378,6 @@ components:
                     type: boolean
                 isMuted:
                     type: boolean
-        iam.v1.SearchFilter:
-            type: object
-            properties:
-                phone:
-                    type: string
-                email:
-                    type: string
         iam.v1.SettingsReply:
             type: object
             properties:

@@ -136,38 +136,6 @@ func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserIte
 	return nil
 }
 
-func (uc *BffIamUseCase) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*UserItem, error) {
-	user, err := uc.iam.GetUserByFilterFull(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-
-	replyUser := &UserItem{
-		User: user.GetUser(),
-	}
-
-	contactLabel, err := uc.getUserContactLabel(ctx, user.User.Id)
-	if err != nil {
-		return nil, err
-	} else {
-		replyUser.Contact = contactLabel
-	}
-
-	err = uc.includeRelations(ctx, replyUser)
-	if err != nil {
-		return replyUser, err
-	}
-
-	membership, err := uc.getChatMembership(ctx, user.User.Id)
-	if err != nil {
-		return nil, err
-	} else {
-		replyUser.CommonChat = membership
-	}
-
-	return replyUser, nil
-}
-
 func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*UserItem, error) {
 	user, err := uc.iam.GetUserFull(ctx, req)
 	if err != nil {

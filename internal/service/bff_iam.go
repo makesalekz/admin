@@ -48,20 +48,6 @@ func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest)
 	return user, nil
 }
 
-func (s *BffIamService) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*v1.UserFullReply, error) {
-	user, err := s.uc.GetUserByFilterFull(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-
-	return &v1.UserFullReply{
-		User:       user.User,
-		Relation:   data.FromContactsToV1(user.Relation),
-		Contact:    user.Contact,
-		CommonChat: user.CommonChat,
-	}, nil
-}
-
 func (s *BffIamService) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*v1.UserFullReply, error) {
 	user, err := s.uc.GetUserFull(ctx, req)
 	if err != nil {

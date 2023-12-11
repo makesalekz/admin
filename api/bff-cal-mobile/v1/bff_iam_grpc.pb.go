@@ -21,21 +21,19 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	BffIam_GetOwnProfile_FullMethodName       = "/bff_cal_mobile.v1.BffIam/GetOwnProfile"
-	BffIam_UpdateOwnProfile_FullMethodName    = "/bff_cal_mobile.v1.BffIam/UpdateOwnProfile"
-	BffIam_DeleteOwnProfile_FullMethodName    = "/bff_cal_mobile.v1.BffIam/DeleteOwnProfile"
-	BffIam_GetUserFull_FullMethodName         = "/bff_cal_mobile.v1.BffIam/GetUserFull"
-	BffIam_GetUserByFilterFull_FullMethodName = "/bff_cal_mobile.v1.BffIam/GetUserByFilterFull"
-	BffIam_GetUser_FullMethodName             = "/bff_cal_mobile.v1.BffIam/GetUser"
-	BffIam_GetUserByFilter_FullMethodName     = "/bff_cal_mobile.v1.BffIam/GetUserByFilter"
-	BffIam_GetUsers_FullMethodName            = "/bff_cal_mobile.v1.BffIam/GetUsers"
-	BffIam_GetSettings_FullMethodName         = "/bff_cal_mobile.v1.BffIam/GetSettings"
-	BffIam_UpdateSettings_FullMethodName      = "/bff_cal_mobile.v1.BffIam/UpdateSettings"
-	BffIam_GetPrivacy_FullMethodName          = "/bff_cal_mobile.v1.BffIam/GetPrivacy"
-	BffIam_UpdatePrivacy_FullMethodName       = "/bff_cal_mobile.v1.BffIam/UpdatePrivacy"
-	BffIam_AuthByPhone_FullMethodName         = "/bff_cal_mobile.v1.BffIam/AuthByPhone"
-	BffIam_AuthByCode_FullMethodName          = "/bff_cal_mobile.v1.BffIam/AuthByCode"
-	BffIam_RefreshToken_FullMethodName        = "/bff_cal_mobile.v1.BffIam/RefreshToken"
+	BffIam_GetOwnProfile_FullMethodName    = "/bff_cal_mobile.v1.BffIam/GetOwnProfile"
+	BffIam_UpdateOwnProfile_FullMethodName = "/bff_cal_mobile.v1.BffIam/UpdateOwnProfile"
+	BffIam_DeleteOwnProfile_FullMethodName = "/bff_cal_mobile.v1.BffIam/DeleteOwnProfile"
+	BffIam_GetUserFull_FullMethodName      = "/bff_cal_mobile.v1.BffIam/GetUserFull"
+	BffIam_GetUser_FullMethodName          = "/bff_cal_mobile.v1.BffIam/GetUser"
+	BffIam_GetUsers_FullMethodName         = "/bff_cal_mobile.v1.BffIam/GetUsers"
+	BffIam_GetSettings_FullMethodName      = "/bff_cal_mobile.v1.BffIam/GetSettings"
+	BffIam_UpdateSettings_FullMethodName   = "/bff_cal_mobile.v1.BffIam/UpdateSettings"
+	BffIam_GetPrivacy_FullMethodName       = "/bff_cal_mobile.v1.BffIam/GetPrivacy"
+	BffIam_UpdatePrivacy_FullMethodName    = "/bff_cal_mobile.v1.BffIam/UpdatePrivacy"
+	BffIam_AuthByPhone_FullMethodName      = "/bff_cal_mobile.v1.BffIam/AuthByPhone"
+	BffIam_AuthByCode_FullMethodName       = "/bff_cal_mobile.v1.BffIam/AuthByCode"
+	BffIam_RefreshToken_FullMethodName     = "/bff_cal_mobile.v1.BffIam/RefreshToken"
 )
 
 // BffIamClient is the client API for BffIam service.
@@ -55,15 +53,9 @@ type BffIamClient interface {
 	// Returns full information about user
 	// Request: userId of seeking user
 	GetUserFull(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*UserFullReply, error)
-	// in case of search by phone, search.email should not be present
-	// in case of search by email, search.phone should not be present
-	GetUserByFilterFull(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*UserFullReply, error)
 	// GetUser
 	// get single user
 	GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error)
-	// in case of search by phone, search.email should not be present
-	// in case of search by email, search.phone should not be present
-	GetUserByFilter(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*v11.UserReply, error)
 	// search goes by all fileds
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
@@ -128,27 +120,9 @@ func (c *bffIamClient) GetUserFull(ctx context.Context, in *v11.GetUserRequest, 
 	return out, nil
 }
 
-func (c *bffIamClient) GetUserByFilterFull(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*UserFullReply, error) {
-	out := new(UserFullReply)
-	err := c.cc.Invoke(ctx, BffIam_GetUserByFilterFull_FullMethodName, in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
 func (c *bffIamClient) GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error) {
 	out := new(v11.UserReply)
 	err := c.cc.Invoke(ctx, BffIam_GetUser_FullMethodName, in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *bffIamClient) GetUserByFilter(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*v11.UserReply, error) {
-	out := new(v11.UserReply)
-	err := c.cc.Invoke(ctx, BffIam_GetUserByFilter_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -244,15 +218,9 @@ type BffIamServer interface {
 	// Returns full information about user
 	// Request: userId of seeking user
 	GetUserFull(context.Context, *v11.GetUserRequest) (*UserFullReply, error)
-	// in case of search by phone, search.email should not be present
-	// in case of search by email, search.phone should not be present
-	GetUserByFilterFull(context.Context, *v11.GetUserByFilterRequest) (*UserFullReply, error)
 	// GetUser
 	// get single user
 	GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error)
-	// in case of search by phone, search.email should not be present
-	// in case of search by email, search.phone should not be present
-	GetUserByFilter(context.Context, *v11.GetUserByFilterRequest) (*v11.UserReply, error)
 	// search goes by all fileds
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
@@ -290,14 +258,8 @@ func (UnimplementedBffIamServer) DeleteOwnProfile(context.Context, *v1.EmptyRequ
 func (UnimplementedBffIamServer) GetUserFull(context.Context, *v11.GetUserRequest) (*UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserFull not implemented")
 }
-func (UnimplementedBffIamServer) GetUserByFilterFull(context.Context, *v11.GetUserByFilterRequest) (*UserFullReply, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetUserByFilterFull not implemented")
-}
 func (UnimplementedBffIamServer) GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUser not implemented")
-}
-func (UnimplementedBffIamServer) GetUserByFilter(context.Context, *v11.GetUserByFilterRequest) (*v11.UserReply, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method GetUserByFilter not implemented")
 }
 func (UnimplementedBffIamServer) GetUsers(context.Context, *v11.GetUsersRequest) (*v11.GetUsersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUsers not implemented")
@@ -408,24 +370,6 @@ func _BffIam_GetUserFull_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BffIam_GetUserByFilterFull_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v11.GetUserByFilterRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BffIamServer).GetUserByFilterFull(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BffIam_GetUserByFilterFull_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUserByFilterFull(ctx, req.(*v11.GetUserByFilterRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
 func _BffIam_GetUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v11.GetUserRequest)
 	if err := dec(in); err != nil {
@@ -440,24 +384,6 @@ func _BffIam_GetUser_Handler(srv interface{}, ctx context.Context, dec func(inte
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BffIamServer).GetUser(ctx, req.(*v11.GetUserRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BffIam_GetUserByFilter_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v11.GetUserByFilterRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BffIamServer).GetUserByFilter(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BffIam_GetUserByFilter_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUserByFilter(ctx, req.(*v11.GetUserByFilterRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -630,16 +556,8 @@ var BffIam_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BffIam_GetUserFull_Handler,
 		},
 		{
-			MethodName: "GetUserByFilterFull",
-			Handler:    _BffIam_GetUserByFilterFull_Handler,
-		},
-		{
 			MethodName: "GetUser",
 			Handler:    _BffIam_GetUser_Handler,
-		},
-		{
-			MethodName: "GetUserByFilter",
-			Handler:    _BffIam_GetUserByFilter_Handler,
 		},
 		{
 			MethodName: "GetUsers",
