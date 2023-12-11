@@ -89,6 +89,18 @@ func (uc *BffIamUseCase) getChatMembership(ctx context.Context, userId int64) (*
 	return chatMembership.GetMembership(), nil
 }
 
+func (uc *BffIamUseCase) getUsersRelations(ctx context.Context, userIds []int64) ([]*contacts_v1.Relation, error) {
+	relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{UserIds: userIds})
+	if err != nil {
+		if contacts_v1.IsNotFound(err) {
+			return nil, nil
+		}
+		return nil, err
+	}
+
+	return relations.GetRelations(), nil
+}
+
 func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserItem) error {
 	userIds := make([]int64, len(users))
 	for i, user := range users {
@@ -122,18 +134,6 @@ func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserIte
 	}
 
 	return nil
-}
-
-func (uc *BffIamUseCase) getUsersRelations(ctx context.Context, userIds []int64) ([]*contacts_v1.Relation, error) {
-	relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{UserIds: userIds})
-	if err != nil {
-		if contacts_v1.IsNotFound(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-
-	return relations.GetRelations(), nil
 }
 
 func (uc *BffIamUseCase) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*UserItem, error) {
@@ -210,10 +210,6 @@ func (uc *BffIamUseCase) GetOwnProfile(ctx context.Context) (*iam_v1.UserFullRep
 
 func (uc *BffIamUseCase) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
 	return uc.iam.GetUser(ctx, req)
-}
-
-func (uc *BffIamUseCase) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserReply, error) {
-	return uc.iam.GetUserByFilter(ctx, req)
 }
 
 func (uc *BffIamUseCase) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {

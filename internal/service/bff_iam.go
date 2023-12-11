@@ -48,15 +48,6 @@ func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest)
 	return user, nil
 }
 
-func (s *BffIamService) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserReply, error) {
-	user, err := s.uc.GetUserByFilter(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-
-	return user, nil
-}
-
 func (s *BffIamService) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*v1.UserFullReply, error) {
 	user, err := s.uc.GetUserByFilterFull(ctx, req)
 	if err != nil {

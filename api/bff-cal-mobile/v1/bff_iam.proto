@@ -46,14 +46,6 @@ service BffIam {
 			get: "/v1/users/{userId}/full"
 		};
 	};
-	// in case of search by phone, search.email should not be present  
-	// in case of search by email, search.phone should not be present
-	rpc GetUserByFilterFull (iam.v1.GetUserByFilterRequest) returns (UserFullReply) {
-		option (google.api.http) = {
-			post: "/v1/users/user/full"
-			body: "*"
-		};
-	};
 	// GetUser  
 	// get single user
 	rpc GetUser (iam.v1.GetUserRequest) returns (iam.v1.UserReply) {
@@ -61,14 +53,6 @@ service BffIam {
 			get: "/v1/users/{userId}"
 		};
 	}; 
-	// in case of search by phone, search.email should not be present  
-	// in case of search by email, search.phone should not be present
-	rpc GetUserByFilter (iam.v1.GetUserByFilterRequest) returns (iam.v1.UserReply) {
-		option (google.api.http) = {
-			post: "/v1/users/user"
-			body: "*"
-		};
-	};
 	// search goes by all fileds  
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields

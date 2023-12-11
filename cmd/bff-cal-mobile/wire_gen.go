@@ -65,7 +65,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 		return nil, nil, err
 	}
 	bffIamService := service.NewBffIamService(bffIamUseCase)
-	httpServer := server.NewHTTPServer(bootstrap, logger, jwtProcessor, bffMediaService, bffIamService)
+	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService)
 	app := newApp(logger, configConfig, httpServer)
 	return app, func() {
 	}, nil

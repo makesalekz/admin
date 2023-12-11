@@ -8,7 +8,6 @@ import (
 	"github.com/gabriel-vasile/mimetype"
 	prom "github.com/go-kratos/kratos/contrib/metrics/prometheus/v2"
 	"github.com/go-kratos/kratos/v2/errors"
-	"github.com/go-kratos/kratos/v2/log"
 	kjwt "github.com/go-kratos/kratos/v2/middleware/auth/jwt"
 	"github.com/go-kratos/kratos/v2/middleware/metadata"
 	"github.com/go-kratos/kratos/v2/middleware/metrics"
@@ -55,7 +54,6 @@ func NewWhiteListMatcher() selector.MatchFunc {
 
 // NewHTTPServer new an HTTP server.
 func NewHTTPServer(c *conf.Bootstrap,
-	logger log.Logger,
 	jwtp *jwt.JwtProcessor,
 	media *service.BffMediaService,
 	iam *service.BffIamService,
@@ -115,12 +113,12 @@ func NewHTTPServer(c *conf.Bootstrap,
 
 	v1.RegisterBffMediaHTTPServer(srv, media)
 	v1.RegisterBffIamHTTPServer(srv, iam)
-	registerTechRoutes(srv, logger)
+	registerTechRoutes(srv)
 
 	return srv
 }
 
-func registerTechRoutes(s *khttp.Server, logger log.Logger) {
+func registerTechRoutes(s *khttp.Server) {
 	prometheus.MustRegister(_metricSeconds, _metricRequests)
 
 	s.Handle("/metrics", promhttp.Handler())

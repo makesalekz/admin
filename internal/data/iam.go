@@ -110,20 +110,6 @@ func (r *IamRemote) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*i
 	return user, nil
 }
 
-func (r *IamRemote) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserReply, error) {
-	userClient, err := r.GetUsersClient(ctx)
-	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
-	}
-
-	user, err := userClient.GetUserByFilter(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-
-	return user, nil
-}
-
 func (r *IamRemote) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserFullReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
