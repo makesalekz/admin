@@ -10,6 +10,7 @@ import (
 	context "context"
 	http "github.com/go-kratos/kratos/v2/transport/http"
 	binding "github.com/go-kratos/kratos/v2/transport/http/binding"
+	v11 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
@@ -41,42 +42,42 @@ type BffIamHTTPServer interface {
 	// after you authorized bu phone, you suppose to enter code that you've got here
 	// request: id from AuthByPhone, code from message
 	// returns: bearer token
-	AuthByCode(context.Context, *AuthByCodeRequest) (*TokenReply, error)
+	AuthByCode(context.Context, *v11.AuthByCodeRequest) (*v11.TokenReply, error)
 	// AuthByPhone Auth by Phone
 	// request: phone number
 	// returns: id of newly created otp user
-	AuthByPhone(context.Context, *AuthByPhoneRequest) (*AuthByPhoneReply, error)
+	AuthByPhone(context.Context, *v11.AuthByPhoneRequest) (*v11.AuthByPhoneReply, error)
 	// DeleteOwnProfile DeleteOwnProfile
 	// This is self explanotory, delete own profile
 	DeleteOwnProfile(context.Context, *v1.EmptyRequest) (*v1.EmptyReply, error)
 	// GetOwnProfile GetOwnProfile
 	// This is self explanotory, returns own profile
 	GetOwnProfile(context.Context, *v1.EmptyRequest) (*UserFullReply, error)
-	GetPrivacy(context.Context, *v1.EmptyRequest) (*PrivacyReply, error)
-	GetSettings(context.Context, *v1.EmptyRequest) (*SettingsReply, error)
+	GetPrivacy(context.Context, *v1.EmptyRequest) (*v11.PrivacyReply, error)
+	GetSettings(context.Context, *v1.EmptyRequest) (*v11.SettingsReply, error)
 	// GetUser GetUser
 	// get single user
-	GetUser(context.Context, *GetUserRequest) (*UserReply, error)
+	GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error)
 	// GetUserByFilter in case of search by phone, search.email should not be present
 	// in case of search by email, search.phone should not be present
-	GetUserByFilter(context.Context, *GetUserByFilterRequest) (*UserReply, error)
+	GetUserByFilter(context.Context, *v11.GetUserByFilterRequest) (*v11.UserReply, error)
 	// GetUserByFilterFull in case of search by phone, search.email should not be present
 	// in case of search by email, search.phone should not be present
-	GetUserByFilterFull(context.Context, *GetUserByFilterRequest) (*UserFullReply, error)
+	GetUserByFilterFull(context.Context, *v11.GetUserByFilterRequest) (*UserFullReply, error)
 	// GetUserFull GetUserFull
 	// Returns full information about user
 	// Request: userId of seeking user
-	GetUserFull(context.Context, *GetUserRequest) (*UserFullReply, error)
+	GetUserFull(context.Context, *v11.GetUserRequest) (*UserFullReply, error)
 	// GetUsers search goes by all fileds
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
-	GetUsers(context.Context, *GetUsersRequest) (*GetUsersReply, error)
-	RefreshToken(context.Context, *TenantRequest) (*TokenReply, error)
+	GetUsers(context.Context, *v11.GetUsersRequest) (*v11.GetUsersReply, error)
+	RefreshToken(context.Context, *v11.TenantRequest) (*v11.TokenReply, error)
 	// UpdateOwnProfile UpdateOwnProfile
 	// This is self explanotory, update own profile
-	UpdateOwnProfile(context.Context, *UpdateOwnProfileRequest) (*UserFullReply, error)
-	UpdatePrivacy(context.Context, *PrivacyRequest) (*PrivacyReply, error)
-	UpdateSettings(context.Context, *SettingsRequest) (*SettingsReply, error)
+	UpdateOwnProfile(context.Context, *v11.UpdateOwnProfileRequest) (*v11.UserFullReply, error)
+	UpdatePrivacy(context.Context, *v11.PrivacyRequest) (*v11.PrivacyReply, error)
+	UpdateSettings(context.Context, *v11.SettingsRequest) (*v11.SettingsReply, error)
 }
 
 func RegisterBffIamHTTPServer(s *http.Server, srv BffIamHTTPServer) {
@@ -119,7 +120,7 @@ func _BffIam_GetOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Con
 
 func _BffIam_UpdateOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in UpdateOwnProfileRequest
+		var in v11.UpdateOwnProfileRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -128,13 +129,13 @@ func _BffIam_UpdateOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.
 		}
 		http.SetOperation(ctx, OperationBffIamUpdateOwnProfile)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpdateOwnProfile(ctx, req.(*UpdateOwnProfileRequest))
+			return srv.UpdateOwnProfile(ctx, req.(*v11.UpdateOwnProfileRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*UserFullReply)
+		reply := out.(*v11.UserFullReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -160,7 +161,7 @@ func _BffIam_DeleteOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.
 
 func _BffIam_GetUserFull0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in GetUserRequest
+		var in v11.GetUserRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
@@ -169,7 +170,7 @@ func _BffIam_GetUserFull0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Conte
 		}
 		http.SetOperation(ctx, OperationBffIamGetUserFull)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUserFull(ctx, req.(*GetUserRequest))
+			return srv.GetUserFull(ctx, req.(*v11.GetUserRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -182,7 +183,7 @@ func _BffIam_GetUserFull0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Conte
 
 func _BffIam_GetUserByFilterFull0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in GetUserByFilterRequest
+		var in v11.GetUserByFilterRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -191,7 +192,7 @@ func _BffIam_GetUserByFilterFull0_HTTP_Handler(srv BffIamHTTPServer) func(ctx ht
 		}
 		http.SetOperation(ctx, OperationBffIamGetUserByFilterFull)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUserByFilterFull(ctx, req.(*GetUserByFilterRequest))
+			return srv.GetUserByFilterFull(ctx, req.(*v11.GetUserByFilterRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -204,7 +205,7 @@ func _BffIam_GetUserByFilterFull0_HTTP_Handler(srv BffIamHTTPServer) func(ctx ht
 
 func _BffIam_GetUser0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in GetUserRequest
+		var in v11.GetUserRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
@@ -213,20 +214,20 @@ func _BffIam_GetUser0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) 
 		}
 		http.SetOperation(ctx, OperationBffIamGetUser)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUser(ctx, req.(*GetUserRequest))
+			return srv.GetUser(ctx, req.(*v11.GetUserRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*UserReply)
+		reply := out.(*v11.UserReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BffIam_GetUserByFilter0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in GetUserByFilterRequest
+		var in v11.GetUserByFilterRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -235,20 +236,20 @@ func _BffIam_GetUserByFilter0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.C
 		}
 		http.SetOperation(ctx, OperationBffIamGetUserByFilter)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUserByFilter(ctx, req.(*GetUserByFilterRequest))
+			return srv.GetUserByFilter(ctx, req.(*v11.GetUserByFilterRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*UserReply)
+		reply := out.(*v11.UserReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BffIam_GetUsers0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in GetUsersRequest
+		var in v11.GetUsersRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -257,13 +258,13 @@ func _BffIam_GetUsers0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context)
 		}
 		http.SetOperation(ctx, OperationBffIamGetUsers)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUsers(ctx, req.(*GetUsersRequest))
+			return srv.GetUsers(ctx, req.(*v11.GetUsersRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*GetUsersReply)
+		reply := out.(*v11.GetUsersReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -282,14 +283,14 @@ func _BffIam_GetSettings0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Conte
 		if err != nil {
 			return err
 		}
-		reply := out.(*SettingsReply)
+		reply := out.(*v11.SettingsReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BffIam_UpdateSettings0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in SettingsRequest
+		var in v11.SettingsRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -298,13 +299,13 @@ func _BffIam_UpdateSettings0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Co
 		}
 		http.SetOperation(ctx, OperationBffIamUpdateSettings)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpdateSettings(ctx, req.(*SettingsRequest))
+			return srv.UpdateSettings(ctx, req.(*v11.SettingsRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*SettingsReply)
+		reply := out.(*v11.SettingsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -323,14 +324,14 @@ func _BffIam_GetPrivacy0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Contex
 		if err != nil {
 			return err
 		}
-		reply := out.(*PrivacyReply)
+		reply := out.(*v11.PrivacyReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BffIam_UpdatePrivacy0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in PrivacyRequest
+		var in v11.PrivacyRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -339,20 +340,20 @@ func _BffIam_UpdatePrivacy0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Con
 		}
 		http.SetOperation(ctx, OperationBffIamUpdatePrivacy)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpdatePrivacy(ctx, req.(*PrivacyRequest))
+			return srv.UpdatePrivacy(ctx, req.(*v11.PrivacyRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*PrivacyReply)
+		reply := out.(*v11.PrivacyReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BffIam_AuthByPhone0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AuthByPhoneRequest
+		var in v11.AuthByPhoneRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -361,20 +362,20 @@ func _BffIam_AuthByPhone0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Conte
 		}
 		http.SetOperation(ctx, OperationBffIamAuthByPhone)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AuthByPhone(ctx, req.(*AuthByPhoneRequest))
+			return srv.AuthByPhone(ctx, req.(*v11.AuthByPhoneRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*AuthByPhoneReply)
+		reply := out.(*v11.AuthByPhoneReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BffIam_AuthByCode0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in AuthByCodeRequest
+		var in v11.AuthByCodeRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -383,20 +384,20 @@ func _BffIam_AuthByCode0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Contex
 		}
 		http.SetOperation(ctx, OperationBffIamAuthByCode)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.AuthByCode(ctx, req.(*AuthByCodeRequest))
+			return srv.AuthByCode(ctx, req.(*v11.AuthByCodeRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TokenReply)
+		reply := out.(*v11.TokenReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 func _BffIam_RefreshToken0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in TenantRequest
+		var in v11.TenantRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -405,33 +406,33 @@ func _BffIam_RefreshToken0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Cont
 		}
 		http.SetOperation(ctx, OperationBffIamRefreshToken)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.RefreshToken(ctx, req.(*TenantRequest))
+			return srv.RefreshToken(ctx, req.(*v11.TenantRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*TokenReply)
+		reply := out.(*v11.TokenReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 type BffIamHTTPClient interface {
-	AuthByCode(ctx context.Context, req *AuthByCodeRequest, opts ...http.CallOption) (rsp *TokenReply, err error)
-	AuthByPhone(ctx context.Context, req *AuthByPhoneRequest, opts ...http.CallOption) (rsp *AuthByPhoneReply, err error)
+	AuthByCode(ctx context.Context, req *v11.AuthByCodeRequest, opts ...http.CallOption) (rsp *v11.TokenReply, err error)
+	AuthByPhone(ctx context.Context, req *v11.AuthByPhoneRequest, opts ...http.CallOption) (rsp *v11.AuthByPhoneReply, err error)
 	DeleteOwnProfile(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
 	GetOwnProfile(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
-	GetPrivacy(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *PrivacyReply, err error)
-	GetSettings(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *SettingsReply, err error)
-	GetUser(ctx context.Context, req *GetUserRequest, opts ...http.CallOption) (rsp *UserReply, err error)
-	GetUserByFilter(ctx context.Context, req *GetUserByFilterRequest, opts ...http.CallOption) (rsp *UserReply, err error)
-	GetUserByFilterFull(ctx context.Context, req *GetUserByFilterRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
-	GetUserFull(ctx context.Context, req *GetUserRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
-	GetUsers(ctx context.Context, req *GetUsersRequest, opts ...http.CallOption) (rsp *GetUsersReply, err error)
-	RefreshToken(ctx context.Context, req *TenantRequest, opts ...http.CallOption) (rsp *TokenReply, err error)
-	UpdateOwnProfile(ctx context.Context, req *UpdateOwnProfileRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
-	UpdatePrivacy(ctx context.Context, req *PrivacyRequest, opts ...http.CallOption) (rsp *PrivacyReply, err error)
-	UpdateSettings(ctx context.Context, req *SettingsRequest, opts ...http.CallOption) (rsp *SettingsReply, err error)
+	GetPrivacy(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.PrivacyReply, err error)
+	GetSettings(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.SettingsReply, err error)
+	GetUser(ctx context.Context, req *v11.GetUserRequest, opts ...http.CallOption) (rsp *v11.UserReply, err error)
+	GetUserByFilter(ctx context.Context, req *v11.GetUserByFilterRequest, opts ...http.CallOption) (rsp *v11.UserReply, err error)
+	GetUserByFilterFull(ctx context.Context, req *v11.GetUserByFilterRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
+	GetUserFull(ctx context.Context, req *v11.GetUserRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
+	GetUsers(ctx context.Context, req *v11.GetUsersRequest, opts ...http.CallOption) (rsp *v11.GetUsersReply, err error)
+	RefreshToken(ctx context.Context, req *v11.TenantRequest, opts ...http.CallOption) (rsp *v11.TokenReply, err error)
+	UpdateOwnProfile(ctx context.Context, req *v11.UpdateOwnProfileRequest, opts ...http.CallOption) (rsp *v11.UserFullReply, err error)
+	UpdatePrivacy(ctx context.Context, req *v11.PrivacyRequest, opts ...http.CallOption) (rsp *v11.PrivacyReply, err error)
+	UpdateSettings(ctx context.Context, req *v11.SettingsRequest, opts ...http.CallOption) (rsp *v11.SettingsReply, err error)
 }
 
 type BffIamHTTPClientImpl struct {
@@ -442,8 +443,8 @@ func NewBffIamHTTPClient(client *http.Client) BffIamHTTPClient {
 	return &BffIamHTTPClientImpl{client}
 }
 
-func (c *BffIamHTTPClientImpl) AuthByCode(ctx context.Context, in *AuthByCodeRequest, opts ...http.CallOption) (*TokenReply, error) {
-	var out TokenReply
+func (c *BffIamHTTPClientImpl) AuthByCode(ctx context.Context, in *v11.AuthByCodeRequest, opts ...http.CallOption) (*v11.TokenReply, error) {
+	var out v11.TokenReply
 	pattern := "/v1/auth/code"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamAuthByCode))
@@ -455,8 +456,8 @@ func (c *BffIamHTTPClientImpl) AuthByCode(ctx context.Context, in *AuthByCodeReq
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) AuthByPhone(ctx context.Context, in *AuthByPhoneRequest, opts ...http.CallOption) (*AuthByPhoneReply, error) {
-	var out AuthByPhoneReply
+func (c *BffIamHTTPClientImpl) AuthByPhone(ctx context.Context, in *v11.AuthByPhoneRequest, opts ...http.CallOption) (*v11.AuthByPhoneReply, error) {
+	var out v11.AuthByPhoneReply
 	pattern := "/v1/auth/phone"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamAuthByPhone))
@@ -494,8 +495,8 @@ func (c *BffIamHTTPClientImpl) GetOwnProfile(ctx context.Context, in *v1.EmptyRe
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*PrivacyReply, error) {
-	var out PrivacyReply
+func (c *BffIamHTTPClientImpl) GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*v11.PrivacyReply, error) {
+	var out v11.PrivacyReply
 	pattern := "/v1/users/me/privacy"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffIamGetPrivacy))
@@ -507,8 +508,8 @@ func (c *BffIamHTTPClientImpl) GetPrivacy(ctx context.Context, in *v1.EmptyReque
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*SettingsReply, error) {
-	var out SettingsReply
+func (c *BffIamHTTPClientImpl) GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*v11.SettingsReply, error) {
+	var out v11.SettingsReply
 	pattern := "/v1/users/me/settings"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffIamGetSettings))
@@ -520,8 +521,8 @@ func (c *BffIamHTTPClientImpl) GetSettings(ctx context.Context, in *v1.EmptyRequ
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetUser(ctx context.Context, in *GetUserRequest, opts ...http.CallOption) (*UserReply, error) {
-	var out UserReply
+func (c *BffIamHTTPClientImpl) GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...http.CallOption) (*v11.UserReply, error) {
+	var out v11.UserReply
 	pattern := "/v1/users/{userId}"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffIamGetUser))
@@ -533,8 +534,8 @@ func (c *BffIamHTTPClientImpl) GetUser(ctx context.Context, in *GetUserRequest, 
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetUserByFilter(ctx context.Context, in *GetUserByFilterRequest, opts ...http.CallOption) (*UserReply, error) {
-	var out UserReply
+func (c *BffIamHTTPClientImpl) GetUserByFilter(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...http.CallOption) (*v11.UserReply, error) {
+	var out v11.UserReply
 	pattern := "/v1/users/user"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamGetUserByFilter))
@@ -546,7 +547,7 @@ func (c *BffIamHTTPClientImpl) GetUserByFilter(ctx context.Context, in *GetUserB
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetUserByFilterFull(ctx context.Context, in *GetUserByFilterRequest, opts ...http.CallOption) (*UserFullReply, error) {
+func (c *BffIamHTTPClientImpl) GetUserByFilterFull(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...http.CallOption) (*UserFullReply, error) {
 	var out UserFullReply
 	pattern := "/v1/users/user/full"
 	path := binding.EncodeURL(pattern, in, false)
@@ -559,7 +560,7 @@ func (c *BffIamHTTPClientImpl) GetUserByFilterFull(ctx context.Context, in *GetU
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetUserFull(ctx context.Context, in *GetUserRequest, opts ...http.CallOption) (*UserFullReply, error) {
+func (c *BffIamHTTPClientImpl) GetUserFull(ctx context.Context, in *v11.GetUserRequest, opts ...http.CallOption) (*UserFullReply, error) {
 	var out UserFullReply
 	pattern := "/v1/users/{userId}/full"
 	path := binding.EncodeURL(pattern, in, true)
@@ -572,8 +573,8 @@ func (c *BffIamHTTPClientImpl) GetUserFull(ctx context.Context, in *GetUserReque
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetUsers(ctx context.Context, in *GetUsersRequest, opts ...http.CallOption) (*GetUsersReply, error) {
-	var out GetUsersReply
+func (c *BffIamHTTPClientImpl) GetUsers(ctx context.Context, in *v11.GetUsersRequest, opts ...http.CallOption) (*v11.GetUsersReply, error) {
+	var out v11.GetUsersReply
 	pattern := "/v1/users/list"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamGetUsers))
@@ -585,8 +586,8 @@ func (c *BffIamHTTPClientImpl) GetUsers(ctx context.Context, in *GetUsersRequest
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) RefreshToken(ctx context.Context, in *TenantRequest, opts ...http.CallOption) (*TokenReply, error) {
-	var out TokenReply
+func (c *BffIamHTTPClientImpl) RefreshToken(ctx context.Context, in *v11.TenantRequest, opts ...http.CallOption) (*v11.TokenReply, error) {
+	var out v11.TokenReply
 	pattern := "/v1/auth/token"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamRefreshToken))
@@ -598,8 +599,8 @@ func (c *BffIamHTTPClientImpl) RefreshToken(ctx context.Context, in *TenantReque
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) UpdateOwnProfile(ctx context.Context, in *UpdateOwnProfileRequest, opts ...http.CallOption) (*UserFullReply, error) {
-	var out UserFullReply
+func (c *BffIamHTTPClientImpl) UpdateOwnProfile(ctx context.Context, in *v11.UpdateOwnProfileRequest, opts ...http.CallOption) (*v11.UserFullReply, error) {
+	var out v11.UserFullReply
 	pattern := "/v1/users/me"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamUpdateOwnProfile))
@@ -611,8 +612,8 @@ func (c *BffIamHTTPClientImpl) UpdateOwnProfile(ctx context.Context, in *UpdateO
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) UpdatePrivacy(ctx context.Context, in *PrivacyRequest, opts ...http.CallOption) (*PrivacyReply, error) {
-	var out PrivacyReply
+func (c *BffIamHTTPClientImpl) UpdatePrivacy(ctx context.Context, in *v11.PrivacyRequest, opts ...http.CallOption) (*v11.PrivacyReply, error) {
+	var out v11.PrivacyReply
 	pattern := "/v1/users/me/privacy"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamUpdatePrivacy))
@@ -624,8 +625,8 @@ func (c *BffIamHTTPClientImpl) UpdatePrivacy(ctx context.Context, in *PrivacyReq
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) UpdateSettings(ctx context.Context, in *SettingsRequest, opts ...http.CallOption) (*SettingsReply, error) {
-	var out SettingsReply
+func (c *BffIamHTTPClientImpl) UpdateSettings(ctx context.Context, in *v11.SettingsRequest, opts ...http.CallOption) (*v11.SettingsReply, error) {
+	var out v11.SettingsReply
 	pattern := "/v1/users/me/settings"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffIamUpdateSettings))

@@ -11,12 +11,7 @@ import (
 	"gitlab.calendaria.team/services/utils/v1/config"
 	"gitlab.calendaria.team/services/utils/v1/dialer"
 	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
-	"google.golang.org/genproto/googleapis/api/httpbody"
 )
-
-type MediaItem struct {
-	*media_v1.Media
-}
 
 // BffUseCase is a Greeter usecase.
 type BffMediaUseCase struct {
@@ -45,13 +40,6 @@ func NewBffMediaUseCase(
 	}, nil
 }
 
-func (uc *BffMediaUseCase) UploadMedia(ctx context.Context, file *httpbody.HttpBody) (*MediaItem, error) {
-	mediaReply, err := uc.media.UploadMedia(ctx, file)
-	if err != nil {
-		return nil, err
-	}
-
-	return &MediaItem{
-		Media: mediaReply.Media,
-	}, nil
+func (uc *BffMediaUseCase) UploadMedia(ctx context.Context, req *media_v1.UploadMediaRequest) (*media_v1.MediaReply, error) {
+	return uc.media.UploadMedia(ctx, req)
 }

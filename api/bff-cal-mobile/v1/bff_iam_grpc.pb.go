@@ -8,6 +8,7 @@ package bff_cal_mobile_v1
 
 import (
 	context "context"
+	v11 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
@@ -46,41 +47,41 @@ type BffIamClient interface {
 	GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*UserFullReply, error)
 	// UpdateOwnProfile
 	// This is self explanotory, update own profile
-	UpdateOwnProfile(ctx context.Context, in *UpdateOwnProfileRequest, opts ...grpc.CallOption) (*UserFullReply, error)
+	UpdateOwnProfile(ctx context.Context, in *v11.UpdateOwnProfileRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error)
 	// DeleteOwnProfile
 	// This is self explanotory, delete own profile
 	DeleteOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
 	// GetUserFull
 	// Returns full information about user
 	// Request: userId of seeking user
-	GetUserFull(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserFullReply, error)
+	GetUserFull(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*UserFullReply, error)
 	// in case of search by phone, search.email should not be present
 	// in case of search by email, search.phone should not be present
-	GetUserByFilterFull(ctx context.Context, in *GetUserByFilterRequest, opts ...grpc.CallOption) (*UserFullReply, error)
+	GetUserByFilterFull(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*UserFullReply, error)
 	// GetUser
 	// get single user
-	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserReply, error)
+	GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error)
 	// in case of search by phone, search.email should not be present
 	// in case of search by email, search.phone should not be present
-	GetUserByFilter(ctx context.Context, in *GetUserByFilterRequest, opts ...grpc.CallOption) (*UserReply, error)
+	GetUserByFilter(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*v11.UserReply, error)
 	// search goes by all fileds
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
-	GetUsers(ctx context.Context, in *GetUsersRequest, opts ...grpc.CallOption) (*GetUsersReply, error)
-	GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*SettingsReply, error)
-	UpdateSettings(ctx context.Context, in *SettingsRequest, opts ...grpc.CallOption) (*SettingsReply, error)
-	GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*PrivacyReply, error)
-	UpdatePrivacy(ctx context.Context, in *PrivacyRequest, opts ...grpc.CallOption) (*PrivacyReply, error)
+	GetUsers(ctx context.Context, in *v11.GetUsersRequest, opts ...grpc.CallOption) (*v11.GetUsersReply, error)
+	GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error)
+	UpdateSettings(ctx context.Context, in *v11.SettingsRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error)
+	GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error)
+	UpdatePrivacy(ctx context.Context, in *v11.PrivacyRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error)
 	// Auth by Phone
 	// request: phone number
 	// returns: id of newly created otp user
-	AuthByPhone(ctx context.Context, in *AuthByPhoneRequest, opts ...grpc.CallOption) (*AuthByPhoneReply, error)
+	AuthByPhone(ctx context.Context, in *v11.AuthByPhoneRequest, opts ...grpc.CallOption) (*v11.AuthByPhoneReply, error)
 	// Auth by Code
 	// after you authorized bu phone, you suppose to enter code that you've got here
 	// request: id from AuthByPhone, code from message
 	// returns: bearer token
-	AuthByCode(ctx context.Context, in *AuthByCodeRequest, opts ...grpc.CallOption) (*TokenReply, error)
-	RefreshToken(ctx context.Context, in *TenantRequest, opts ...grpc.CallOption) (*TokenReply, error)
+	AuthByCode(ctx context.Context, in *v11.AuthByCodeRequest, opts ...grpc.CallOption) (*v11.TokenReply, error)
+	RefreshToken(ctx context.Context, in *v11.TenantRequest, opts ...grpc.CallOption) (*v11.TokenReply, error)
 }
 
 type bffIamClient struct {
@@ -100,8 +101,8 @@ func (c *bffIamClient) GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, o
 	return out, nil
 }
 
-func (c *bffIamClient) UpdateOwnProfile(ctx context.Context, in *UpdateOwnProfileRequest, opts ...grpc.CallOption) (*UserFullReply, error) {
-	out := new(UserFullReply)
+func (c *bffIamClient) UpdateOwnProfile(ctx context.Context, in *v11.UpdateOwnProfileRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error) {
+	out := new(v11.UserFullReply)
 	err := c.cc.Invoke(ctx, BffIam_UpdateOwnProfile_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -118,7 +119,7 @@ func (c *bffIamClient) DeleteOwnProfile(ctx context.Context, in *v1.EmptyRequest
 	return out, nil
 }
 
-func (c *bffIamClient) GetUserFull(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserFullReply, error) {
+func (c *bffIamClient) GetUserFull(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*UserFullReply, error) {
 	out := new(UserFullReply)
 	err := c.cc.Invoke(ctx, BffIam_GetUserFull_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -127,7 +128,7 @@ func (c *bffIamClient) GetUserFull(ctx context.Context, in *GetUserRequest, opts
 	return out, nil
 }
 
-func (c *bffIamClient) GetUserByFilterFull(ctx context.Context, in *GetUserByFilterRequest, opts ...grpc.CallOption) (*UserFullReply, error) {
+func (c *bffIamClient) GetUserByFilterFull(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*UserFullReply, error) {
 	out := new(UserFullReply)
 	err := c.cc.Invoke(ctx, BffIam_GetUserByFilterFull_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -136,8 +137,8 @@ func (c *bffIamClient) GetUserByFilterFull(ctx context.Context, in *GetUserByFil
 	return out, nil
 }
 
-func (c *bffIamClient) GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserReply, error) {
-	out := new(UserReply)
+func (c *bffIamClient) GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error) {
+	out := new(v11.UserReply)
 	err := c.cc.Invoke(ctx, BffIam_GetUser_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -145,8 +146,8 @@ func (c *bffIamClient) GetUser(ctx context.Context, in *GetUserRequest, opts ...
 	return out, nil
 }
 
-func (c *bffIamClient) GetUserByFilter(ctx context.Context, in *GetUserByFilterRequest, opts ...grpc.CallOption) (*UserReply, error) {
-	out := new(UserReply)
+func (c *bffIamClient) GetUserByFilter(ctx context.Context, in *v11.GetUserByFilterRequest, opts ...grpc.CallOption) (*v11.UserReply, error) {
+	out := new(v11.UserReply)
 	err := c.cc.Invoke(ctx, BffIam_GetUserByFilter_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -154,8 +155,8 @@ func (c *bffIamClient) GetUserByFilter(ctx context.Context, in *GetUserByFilterR
 	return out, nil
 }
 
-func (c *bffIamClient) GetUsers(ctx context.Context, in *GetUsersRequest, opts ...grpc.CallOption) (*GetUsersReply, error) {
-	out := new(GetUsersReply)
+func (c *bffIamClient) GetUsers(ctx context.Context, in *v11.GetUsersRequest, opts ...grpc.CallOption) (*v11.GetUsersReply, error) {
+	out := new(v11.GetUsersReply)
 	err := c.cc.Invoke(ctx, BffIam_GetUsers_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -163,8 +164,8 @@ func (c *bffIamClient) GetUsers(ctx context.Context, in *GetUsersRequest, opts .
 	return out, nil
 }
 
-func (c *bffIamClient) GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*SettingsReply, error) {
-	out := new(SettingsReply)
+func (c *bffIamClient) GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error) {
+	out := new(v11.SettingsReply)
 	err := c.cc.Invoke(ctx, BffIam_GetSettings_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -172,8 +173,8 @@ func (c *bffIamClient) GetSettings(ctx context.Context, in *v1.EmptyRequest, opt
 	return out, nil
 }
 
-func (c *bffIamClient) UpdateSettings(ctx context.Context, in *SettingsRequest, opts ...grpc.CallOption) (*SettingsReply, error) {
-	out := new(SettingsReply)
+func (c *bffIamClient) UpdateSettings(ctx context.Context, in *v11.SettingsRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error) {
+	out := new(v11.SettingsReply)
 	err := c.cc.Invoke(ctx, BffIam_UpdateSettings_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -181,8 +182,8 @@ func (c *bffIamClient) UpdateSettings(ctx context.Context, in *SettingsRequest, 
 	return out, nil
 }
 
-func (c *bffIamClient) GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*PrivacyReply, error) {
-	out := new(PrivacyReply)
+func (c *bffIamClient) GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error) {
+	out := new(v11.PrivacyReply)
 	err := c.cc.Invoke(ctx, BffIam_GetPrivacy_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -190,8 +191,8 @@ func (c *bffIamClient) GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts
 	return out, nil
 }
 
-func (c *bffIamClient) UpdatePrivacy(ctx context.Context, in *PrivacyRequest, opts ...grpc.CallOption) (*PrivacyReply, error) {
-	out := new(PrivacyReply)
+func (c *bffIamClient) UpdatePrivacy(ctx context.Context, in *v11.PrivacyRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error) {
+	out := new(v11.PrivacyReply)
 	err := c.cc.Invoke(ctx, BffIam_UpdatePrivacy_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -199,8 +200,8 @@ func (c *bffIamClient) UpdatePrivacy(ctx context.Context, in *PrivacyRequest, op
 	return out, nil
 }
 
-func (c *bffIamClient) AuthByPhone(ctx context.Context, in *AuthByPhoneRequest, opts ...grpc.CallOption) (*AuthByPhoneReply, error) {
-	out := new(AuthByPhoneReply)
+func (c *bffIamClient) AuthByPhone(ctx context.Context, in *v11.AuthByPhoneRequest, opts ...grpc.CallOption) (*v11.AuthByPhoneReply, error) {
+	out := new(v11.AuthByPhoneReply)
 	err := c.cc.Invoke(ctx, BffIam_AuthByPhone_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -208,8 +209,8 @@ func (c *bffIamClient) AuthByPhone(ctx context.Context, in *AuthByPhoneRequest, 
 	return out, nil
 }
 
-func (c *bffIamClient) AuthByCode(ctx context.Context, in *AuthByCodeRequest, opts ...grpc.CallOption) (*TokenReply, error) {
-	out := new(TokenReply)
+func (c *bffIamClient) AuthByCode(ctx context.Context, in *v11.AuthByCodeRequest, opts ...grpc.CallOption) (*v11.TokenReply, error) {
+	out := new(v11.TokenReply)
 	err := c.cc.Invoke(ctx, BffIam_AuthByCode_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -217,8 +218,8 @@ func (c *bffIamClient) AuthByCode(ctx context.Context, in *AuthByCodeRequest, op
 	return out, nil
 }
 
-func (c *bffIamClient) RefreshToken(ctx context.Context, in *TenantRequest, opts ...grpc.CallOption) (*TokenReply, error) {
-	out := new(TokenReply)
+func (c *bffIamClient) RefreshToken(ctx context.Context, in *v11.TenantRequest, opts ...grpc.CallOption) (*v11.TokenReply, error) {
+	out := new(v11.TokenReply)
 	err := c.cc.Invoke(ctx, BffIam_RefreshToken_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -235,41 +236,41 @@ type BffIamServer interface {
 	GetOwnProfile(context.Context, *v1.EmptyRequest) (*UserFullReply, error)
 	// UpdateOwnProfile
 	// This is self explanotory, update own profile
-	UpdateOwnProfile(context.Context, *UpdateOwnProfileRequest) (*UserFullReply, error)
+	UpdateOwnProfile(context.Context, *v11.UpdateOwnProfileRequest) (*v11.UserFullReply, error)
 	// DeleteOwnProfile
 	// This is self explanotory, delete own profile
 	DeleteOwnProfile(context.Context, *v1.EmptyRequest) (*v1.EmptyReply, error)
 	// GetUserFull
 	// Returns full information about user
 	// Request: userId of seeking user
-	GetUserFull(context.Context, *GetUserRequest) (*UserFullReply, error)
+	GetUserFull(context.Context, *v11.GetUserRequest) (*UserFullReply, error)
 	// in case of search by phone, search.email should not be present
 	// in case of search by email, search.phone should not be present
-	GetUserByFilterFull(context.Context, *GetUserByFilterRequest) (*UserFullReply, error)
+	GetUserByFilterFull(context.Context, *v11.GetUserByFilterRequest) (*UserFullReply, error)
 	// GetUser
 	// get single user
-	GetUser(context.Context, *GetUserRequest) (*UserReply, error)
+	GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error)
 	// in case of search by phone, search.email should not be present
 	// in case of search by email, search.phone should not be present
-	GetUserByFilter(context.Context, *GetUserByFilterRequest) (*UserReply, error)
+	GetUserByFilter(context.Context, *v11.GetUserByFilterRequest) (*v11.UserReply, error)
 	// search goes by all fileds
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
-	GetUsers(context.Context, *GetUsersRequest) (*GetUsersReply, error)
-	GetSettings(context.Context, *v1.EmptyRequest) (*SettingsReply, error)
-	UpdateSettings(context.Context, *SettingsRequest) (*SettingsReply, error)
-	GetPrivacy(context.Context, *v1.EmptyRequest) (*PrivacyReply, error)
-	UpdatePrivacy(context.Context, *PrivacyRequest) (*PrivacyReply, error)
+	GetUsers(context.Context, *v11.GetUsersRequest) (*v11.GetUsersReply, error)
+	GetSettings(context.Context, *v1.EmptyRequest) (*v11.SettingsReply, error)
+	UpdateSettings(context.Context, *v11.SettingsRequest) (*v11.SettingsReply, error)
+	GetPrivacy(context.Context, *v1.EmptyRequest) (*v11.PrivacyReply, error)
+	UpdatePrivacy(context.Context, *v11.PrivacyRequest) (*v11.PrivacyReply, error)
 	// Auth by Phone
 	// request: phone number
 	// returns: id of newly created otp user
-	AuthByPhone(context.Context, *AuthByPhoneRequest) (*AuthByPhoneReply, error)
+	AuthByPhone(context.Context, *v11.AuthByPhoneRequest) (*v11.AuthByPhoneReply, error)
 	// Auth by Code
 	// after you authorized bu phone, you suppose to enter code that you've got here
 	// request: id from AuthByPhone, code from message
 	// returns: bearer token
-	AuthByCode(context.Context, *AuthByCodeRequest) (*TokenReply, error)
-	RefreshToken(context.Context, *TenantRequest) (*TokenReply, error)
+	AuthByCode(context.Context, *v11.AuthByCodeRequest) (*v11.TokenReply, error)
+	RefreshToken(context.Context, *v11.TenantRequest) (*v11.TokenReply, error)
 	mustEmbedUnimplementedBffIamServer()
 }
 
@@ -280,46 +281,46 @@ type UnimplementedBffIamServer struct {
 func (UnimplementedBffIamServer) GetOwnProfile(context.Context, *v1.EmptyRequest) (*UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetOwnProfile not implemented")
 }
-func (UnimplementedBffIamServer) UpdateOwnProfile(context.Context, *UpdateOwnProfileRequest) (*UserFullReply, error) {
+func (UnimplementedBffIamServer) UpdateOwnProfile(context.Context, *v11.UpdateOwnProfileRequest) (*v11.UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateOwnProfile not implemented")
 }
 func (UnimplementedBffIamServer) DeleteOwnProfile(context.Context, *v1.EmptyRequest) (*v1.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteOwnProfile not implemented")
 }
-func (UnimplementedBffIamServer) GetUserFull(context.Context, *GetUserRequest) (*UserFullReply, error) {
+func (UnimplementedBffIamServer) GetUserFull(context.Context, *v11.GetUserRequest) (*UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserFull not implemented")
 }
-func (UnimplementedBffIamServer) GetUserByFilterFull(context.Context, *GetUserByFilterRequest) (*UserFullReply, error) {
+func (UnimplementedBffIamServer) GetUserByFilterFull(context.Context, *v11.GetUserByFilterRequest) (*UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserByFilterFull not implemented")
 }
-func (UnimplementedBffIamServer) GetUser(context.Context, *GetUserRequest) (*UserReply, error) {
+func (UnimplementedBffIamServer) GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUser not implemented")
 }
-func (UnimplementedBffIamServer) GetUserByFilter(context.Context, *GetUserByFilterRequest) (*UserReply, error) {
+func (UnimplementedBffIamServer) GetUserByFilter(context.Context, *v11.GetUserByFilterRequest) (*v11.UserReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserByFilter not implemented")
 }
-func (UnimplementedBffIamServer) GetUsers(context.Context, *GetUsersRequest) (*GetUsersReply, error) {
+func (UnimplementedBffIamServer) GetUsers(context.Context, *v11.GetUsersRequest) (*v11.GetUsersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUsers not implemented")
 }
-func (UnimplementedBffIamServer) GetSettings(context.Context, *v1.EmptyRequest) (*SettingsReply, error) {
+func (UnimplementedBffIamServer) GetSettings(context.Context, *v1.EmptyRequest) (*v11.SettingsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSettings not implemented")
 }
-func (UnimplementedBffIamServer) UpdateSettings(context.Context, *SettingsRequest) (*SettingsReply, error) {
+func (UnimplementedBffIamServer) UpdateSettings(context.Context, *v11.SettingsRequest) (*v11.SettingsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateSettings not implemented")
 }
-func (UnimplementedBffIamServer) GetPrivacy(context.Context, *v1.EmptyRequest) (*PrivacyReply, error) {
+func (UnimplementedBffIamServer) GetPrivacy(context.Context, *v1.EmptyRequest) (*v11.PrivacyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPrivacy not implemented")
 }
-func (UnimplementedBffIamServer) UpdatePrivacy(context.Context, *PrivacyRequest) (*PrivacyReply, error) {
+func (UnimplementedBffIamServer) UpdatePrivacy(context.Context, *v11.PrivacyRequest) (*v11.PrivacyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdatePrivacy not implemented")
 }
-func (UnimplementedBffIamServer) AuthByPhone(context.Context, *AuthByPhoneRequest) (*AuthByPhoneReply, error) {
+func (UnimplementedBffIamServer) AuthByPhone(context.Context, *v11.AuthByPhoneRequest) (*v11.AuthByPhoneReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AuthByPhone not implemented")
 }
-func (UnimplementedBffIamServer) AuthByCode(context.Context, *AuthByCodeRequest) (*TokenReply, error) {
+func (UnimplementedBffIamServer) AuthByCode(context.Context, *v11.AuthByCodeRequest) (*v11.TokenReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AuthByCode not implemented")
 }
-func (UnimplementedBffIamServer) RefreshToken(context.Context, *TenantRequest) (*TokenReply, error) {
+func (UnimplementedBffIamServer) RefreshToken(context.Context, *v11.TenantRequest) (*v11.TokenReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method RefreshToken not implemented")
 }
 func (UnimplementedBffIamServer) mustEmbedUnimplementedBffIamServer() {}
@@ -354,7 +355,7 @@ func _BffIam_GetOwnProfile_Handler(srv interface{}, ctx context.Context, dec fun
 }
 
 func _BffIam_UpdateOwnProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UpdateOwnProfileRequest)
+	in := new(v11.UpdateOwnProfileRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -366,7 +367,7 @@ func _BffIam_UpdateOwnProfile_Handler(srv interface{}, ctx context.Context, dec 
 		FullMethod: BffIam_UpdateOwnProfile_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).UpdateOwnProfile(ctx, req.(*UpdateOwnProfileRequest))
+		return srv.(BffIamServer).UpdateOwnProfile(ctx, req.(*v11.UpdateOwnProfileRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -390,7 +391,7 @@ func _BffIam_DeleteOwnProfile_Handler(srv interface{}, ctx context.Context, dec 
 }
 
 func _BffIam_GetUserFull_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetUserRequest)
+	in := new(v11.GetUserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -402,13 +403,13 @@ func _BffIam_GetUserFull_Handler(srv interface{}, ctx context.Context, dec func(
 		FullMethod: BffIam_GetUserFull_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUserFull(ctx, req.(*GetUserRequest))
+		return srv.(BffIamServer).GetUserFull(ctx, req.(*v11.GetUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffIam_GetUserByFilterFull_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetUserByFilterRequest)
+	in := new(v11.GetUserByFilterRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -420,13 +421,13 @@ func _BffIam_GetUserByFilterFull_Handler(srv interface{}, ctx context.Context, d
 		FullMethod: BffIam_GetUserByFilterFull_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUserByFilterFull(ctx, req.(*GetUserByFilterRequest))
+		return srv.(BffIamServer).GetUserByFilterFull(ctx, req.(*v11.GetUserByFilterRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffIam_GetUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetUserRequest)
+	in := new(v11.GetUserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -438,13 +439,13 @@ func _BffIam_GetUser_Handler(srv interface{}, ctx context.Context, dec func(inte
 		FullMethod: BffIam_GetUser_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUser(ctx, req.(*GetUserRequest))
+		return srv.(BffIamServer).GetUser(ctx, req.(*v11.GetUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffIam_GetUserByFilter_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetUserByFilterRequest)
+	in := new(v11.GetUserByFilterRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -456,13 +457,13 @@ func _BffIam_GetUserByFilter_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: BffIam_GetUserByFilter_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUserByFilter(ctx, req.(*GetUserByFilterRequest))
+		return srv.(BffIamServer).GetUserByFilter(ctx, req.(*v11.GetUserByFilterRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffIam_GetUsers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(GetUsersRequest)
+	in := new(v11.GetUsersRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -474,7 +475,7 @@ func _BffIam_GetUsers_Handler(srv interface{}, ctx context.Context, dec func(int
 		FullMethod: BffIam_GetUsers_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUsers(ctx, req.(*GetUsersRequest))
+		return srv.(BffIamServer).GetUsers(ctx, req.(*v11.GetUsersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -498,7 +499,7 @@ func _BffIam_GetSettings_Handler(srv interface{}, ctx context.Context, dec func(
 }
 
 func _BffIam_UpdateSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(SettingsRequest)
+	in := new(v11.SettingsRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -510,7 +511,7 @@ func _BffIam_UpdateSettings_Handler(srv interface{}, ctx context.Context, dec fu
 		FullMethod: BffIam_UpdateSettings_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).UpdateSettings(ctx, req.(*SettingsRequest))
+		return srv.(BffIamServer).UpdateSettings(ctx, req.(*v11.SettingsRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -534,7 +535,7 @@ func _BffIam_GetPrivacy_Handler(srv interface{}, ctx context.Context, dec func(i
 }
 
 func _BffIam_UpdatePrivacy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(PrivacyRequest)
+	in := new(v11.PrivacyRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -546,13 +547,13 @@ func _BffIam_UpdatePrivacy_Handler(srv interface{}, ctx context.Context, dec fun
 		FullMethod: BffIam_UpdatePrivacy_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).UpdatePrivacy(ctx, req.(*PrivacyRequest))
+		return srv.(BffIamServer).UpdatePrivacy(ctx, req.(*v11.PrivacyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffIam_AuthByPhone_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AuthByPhoneRequest)
+	in := new(v11.AuthByPhoneRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -564,13 +565,13 @@ func _BffIam_AuthByPhone_Handler(srv interface{}, ctx context.Context, dec func(
 		FullMethod: BffIam_AuthByPhone_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).AuthByPhone(ctx, req.(*AuthByPhoneRequest))
+		return srv.(BffIamServer).AuthByPhone(ctx, req.(*v11.AuthByPhoneRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffIam_AuthByCode_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(AuthByCodeRequest)
+	in := new(v11.AuthByCodeRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -582,13 +583,13 @@ func _BffIam_AuthByCode_Handler(srv interface{}, ctx context.Context, dec func(i
 		FullMethod: BffIam_AuthByCode_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).AuthByCode(ctx, req.(*AuthByCodeRequest))
+		return srv.(BffIamServer).AuthByCode(ctx, req.(*v11.AuthByCodeRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffIam_RefreshToken_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(TenantRequest)
+	in := new(v11.TenantRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -600,7 +601,7 @@ func _BffIam_RefreshToken_Handler(srv interface{}, ctx context.Context, dec func
 		FullMethod: BffIam_RefreshToken_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).RefreshToken(ctx, req.(*TenantRequest))
+		return srv.(BffIamServer).RefreshToken(ctx, req.(*v11.TenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

@@ -16,7 +16,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.AuthByCodeRequest'
+                            $ref: '#/components/schemas/iam.v1.AuthByCodeRequest'
                 required: true
             responses:
                 "200":
@@ -24,7 +24,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.TokenReply'
+                                $ref: '#/components/schemas/iam.v1.TokenReply'
     /v1/auth/phone:
         post:
             tags:
@@ -35,7 +35,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.AuthByPhoneRequest'
+                            $ref: '#/components/schemas/iam.v1.AuthByPhoneRequest'
                 required: true
             responses:
                 "200":
@@ -43,7 +43,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.AuthByPhoneReply'
+                                $ref: '#/components/schemas/iam.v1.AuthByPhoneReply'
     /v1/auth/token:
         post:
             tags:
@@ -53,7 +53,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.TenantRequest'
+                            $ref: '#/components/schemas/iam.v1.TenantRequest'
                 required: true
             responses:
                 "200":
@@ -61,7 +61,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.TokenReply'
+                                $ref: '#/components/schemas/iam.v1.TokenReply'
     /v1/media:
         post:
             tags:
@@ -71,7 +71,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.UploadMediaRequest'
+                            $ref: '#/components/schemas/media.v1.UploadMediaRequest'
                 required: true
             responses:
                 "200":
@@ -79,7 +79,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.MediaReply'
+                                $ref: '#/components/schemas/media.v1.MediaReply'
     /v1/users/list:
         post:
             tags:
@@ -90,7 +90,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.GetUsersRequest'
+                            $ref: '#/components/schemas/iam.v1.GetUsersRequest'
                 required: true
             responses:
                 "200":
@@ -98,7 +98,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.GetUsersReply'
+                                $ref: '#/components/schemas/iam.v1.GetUsersReply'
     /v1/users/me:
         get:
             tags:
@@ -121,7 +121,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.UpdateOwnProfileRequest'
+                            $ref: '#/components/schemas/iam.v1.UpdateOwnProfileRequest'
                 required: true
             responses:
                 "200":
@@ -129,7 +129,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
+                                $ref: '#/components/schemas/iam.v1.UserFullReply'
         delete:
             tags:
                 - BffIam
@@ -153,7 +153,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.PrivacyReply'
+                                $ref: '#/components/schemas/iam.v1.PrivacyReply'
         put:
             tags:
                 - BffIam
@@ -162,7 +162,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.PrivacyRequest'
+                            $ref: '#/components/schemas/iam.v1.PrivacyRequest'
                 required: true
             responses:
                 "200":
@@ -170,7 +170,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.PrivacyReply'
+                                $ref: '#/components/schemas/iam.v1.PrivacyReply'
     /v1/users/me/settings:
         get:
             tags:
@@ -182,7 +182,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.SettingsReply'
+                                $ref: '#/components/schemas/iam.v1.SettingsReply'
         put:
             tags:
                 - BffIam
@@ -191,7 +191,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.SettingsRequest'
+                            $ref: '#/components/schemas/iam.v1.SettingsRequest'
                 required: true
             responses:
                 "200":
@@ -199,7 +199,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.SettingsReply'
+                                $ref: '#/components/schemas/iam.v1.SettingsReply'
     /v1/users/user:
         post:
             tags:
@@ -210,7 +210,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.GetUserByFilterRequest'
+                            $ref: '#/components/schemas/iam.v1.GetUserByFilterRequest'
                 required: true
             responses:
                 "200":
@@ -218,7 +218,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserReply'
+                                $ref: '#/components/schemas/iam.v1.UserReply'
     /v1/users/user/full:
         post:
             tags:
@@ -229,7 +229,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.GetUserByFilterRequest'
+                            $ref: '#/components/schemas/iam.v1.GetUserByFilterRequest'
                 required: true
             responses:
                 "200":
@@ -256,7 +256,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserReply'
+                                $ref: '#/components/schemas/iam.v1.UserReply'
     /v1/users/{userId}/full:
         get:
             tags:
@@ -278,76 +278,11 @@ paths:
                                 $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
 components:
     schemas:
-        bff_cal_mobile.v1.AuthByCodeRequest:
-            type: object
-            properties:
-                userId:
-                    type: string
-                code:
-                    type: string
-        bff_cal_mobile.v1.AuthByPhoneReply:
-            type: object
-            properties:
-                userId:
-                    type: string
-        bff_cal_mobile.v1.AuthByPhoneRequest:
-            type: object
-            properties:
-                phone:
-                    type: string
         bff_cal_mobile.v1.Contact:
             type: object
             properties:
                 label:
                     type: string
-        bff_cal_mobile.v1.GetUserByFilterRequest:
-            type: object
-            properties:
-                search:
-                    $ref: '#/components/schemas/bff_cal_mobile.v1.SearchFilter'
-        bff_cal_mobile.v1.GetUsersReply:
-            type: object
-            properties:
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
-        bff_cal_mobile.v1.GetUsersRequest:
-            type: object
-            properties:
-                ids:
-                    type: array
-                    items:
-                        type: string
-                phones:
-                    type: array
-                    items:
-                        type: string
-                emails:
-                    type: array
-                    items:
-                        type: string
-                withRelation:
-                    type: boolean
-        bff_cal_mobile.v1.MediaReply:
-            type: object
-            properties:
-                media:
-                    $ref: '#/components/schemas/media.v1.Media'
-        bff_cal_mobile.v1.PrivacyReply:
-            type: object
-            properties:
-                settings:
-                    type: object
-                    additionalProperties:
-                        type: string
-        bff_cal_mobile.v1.PrivacyRequest:
-            type: object
-            properties:
-                settings:
-                    type: object
-                    additionalProperties:
-                        type: string
         bff_cal_mobile.v1.Relation:
             type: object
             properties:
@@ -355,59 +290,6 @@ components:
                     type: boolean
                 isMuted:
                     type: boolean
-        bff_cal_mobile.v1.SearchFilter:
-            type: object
-            properties:
-                phone:
-                    type: string
-                email:
-                    type: string
-        bff_cal_mobile.v1.SettingsReply:
-            type: object
-            properties:
-                settings:
-                    type: object
-                    additionalProperties:
-                        type: string
-        bff_cal_mobile.v1.SettingsRequest:
-            type: object
-            properties:
-                settings:
-                    type: object
-                    additionalProperties:
-                        type: string
-        bff_cal_mobile.v1.TenantRequest:
-            type: object
-            properties:
-                tenantId:
-                    type: string
-        bff_cal_mobile.v1.TokenReply:
-            type: object
-            properties:
-                accessToken:
-                    type: string
-                refreshToken:
-                    type: string
-        bff_cal_mobile.v1.UpdateOwnProfileRequest:
-            type: object
-            properties:
-                name:
-                    type: string
-                bio:
-                    type: string
-                avatar:
-                    type: string
-                timezone:
-                    type: string
-        bff_cal_mobile.v1.UploadMediaRequest:
-            type: object
-            properties:
-                content:
-                    type: string
-                fileName:
-                    type: string
-                filePath:
-                    type: string
         bff_cal_mobile.v1.UserFullReply:
             type: object
             properties:
@@ -425,11 +307,6 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/chats.v1.Membership'
                     description: field contains commonChat info
-        bff_cal_mobile.v1.UserReply:
-            type: object
-            properties:
-                user:
-                    $ref: '#/components/schemas/iam.v1.UserShort'
         chats.v1.Membership:
             type: object
             properties:
@@ -449,6 +326,23 @@ components:
                     type: string
                 autoSave:
                     type: boolean
+        iam.v1.AuthByCodeRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                code:
+                    type: string
+        iam.v1.AuthByPhoneReply:
+            type: object
+            properties:
+                userId:
+                    type: string
+        iam.v1.AuthByPhoneRequest:
+            type: object
+            properties:
+                phone:
+                    type: string
         iam.v1.CommonChat:
             type: object
             properties:
@@ -473,12 +367,116 @@ components:
             properties:
                 label:
                     type: string
+        iam.v1.GetUserByFilterRequest:
+            type: object
+            properties:
+                search:
+                    $ref: '#/components/schemas/iam.v1.SearchFilter'
+        iam.v1.GetUsersReply:
+            type: object
+            properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+        iam.v1.GetUsersRequest:
+            type: object
+            properties:
+                ids:
+                    type: array
+                    items:
+                        type: string
+                phones:
+                    type: array
+                    items:
+                        type: string
+                emails:
+                    type: array
+                    items:
+                        type: string
+                search:
+                    type: string
+                sort:
+                    $ref: '#/components/schemas/utils.v1.SortRequest'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        iam.v1.PrivacyReply:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
+        iam.v1.PrivacyRequest:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
         iam.v1.Relation:
             type: object
             properties:
                 isBlocked:
                     type: boolean
                 isMuted:
+                    type: boolean
+        iam.v1.SearchFilter:
+            type: object
+            properties:
+                phone:
+                    type: string
+                email:
+                    type: string
+        iam.v1.SettingsReply:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
+        iam.v1.SettingsRequest:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
+        iam.v1.TenantRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+        iam.v1.TenantShort:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+        iam.v1.TokenReply:
+            type: object
+            properties:
+                accessToken:
+                    type: string
+                refreshToken:
+                    type: string
+        iam.v1.UpdateOwnProfileRequest:
+            type: object
+            properties:
+                phone:
+                    type: string
+                email:
+                    type: string
+                name:
+                    type: string
+                bio:
+                    type: string
+                avatar:
+                    type: string
+                timezone:
+                    type: string
+                withTenants:
                     type: boolean
         iam.v1.User:
             type: object
@@ -519,6 +517,20 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/iam.v1.CommonChat'
                     description: field contains commonChat info
+        iam.v1.UserFullReply:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/iam.v1.User'
+                tenants:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.TenantShort'
+        iam.v1.UserReply:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
         iam.v1.UserShort:
             type: object
             properties:
@@ -559,9 +571,55 @@ components:
                 duration:
                     type: number
                     format: float
+        media.v1.MediaReply:
+            type: object
+            properties:
+                media:
+                    $ref: '#/components/schemas/media.v1.Media'
+        media.v1.UploadMediaRequest:
+            type: object
+            properties:
+                content:
+                    type: string
+                fileName:
+                    type: string
+                filePath:
+                    type: string
         utils.v1.EmptyReply:
             type: object
             properties: {}
+        utils.v1.PaginateRequest:
+            type: object
+            properties:
+                limit:
+                    type: integer
+                    format: int32
+                fromId:
+                    type: string
+                toId:
+                    type: string
+                aroundId:
+                    type: string
+                fromDate:
+                    type: string
+                toDate:
+                    type: string
+                aroundDate:
+                    type: string
+                fromLabel:
+                    type: string
+                descending:
+                    type: boolean
+                page:
+                    type: integer
+                    format: int32
+        utils.v1.SortRequest:
+            type: object
+            properties:
+                field:
+                    type: string
+                descending:
+                    type: boolean
 tags:
     - name: BffIam
     - name: BffMedia

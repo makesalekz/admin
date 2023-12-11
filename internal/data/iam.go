@@ -96,13 +96,13 @@ func (r *IamRemote) GetOwnProfile(ctx context.Context) (*iam_v1.UserFullReply, e
 	return user, nil
 }
 
-func (r *IamRemote) GetUser(ctx context.Context, userId int64) (*iam_v1.UserReply, error) {
+func (r *IamRemote) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	user, err := userClient.GetUser(ctx, &iam_v1.GetUserRequest{UserId: userId})
+	user, err := userClient.GetUser(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -110,26 +110,13 @@ func (r *IamRemote) GetUser(ctx context.Context, userId int64) (*iam_v1.UserRepl
 	return user, nil
 }
 
-func (r *IamRemote) GetUserByFilter(ctx context.Context, filter GetUserFilterDto) (*iam_v1.UserReply, error) {
+func (r *IamRemote) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	var search *iam_v1.SearchFilter
-	if filter.Phone != "" {
-		search = &iam_v1.SearchFilter{
-			Fields: &iam_v1.SearchFilter_Phone{Phone: filter.Phone},
-		}
-	} else if filter.Email != "" {
-		search = &iam_v1.SearchFilter{
-			Fields: &iam_v1.SearchFilter_Email{Email: filter.Email},
-		}
-	}
-
-	user, err := userClient.GetUserByFilter(ctx, &iam_v1.GetUserByFilterRequest{
-		Search: search,
-	})
+	user, err := userClient.GetUserByFilter(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -137,26 +124,13 @@ func (r *IamRemote) GetUserByFilter(ctx context.Context, filter GetUserFilterDto
 	return user, nil
 }
 
-func (r *IamRemote) GetUserByFilterFull(ctx context.Context, filter GetUserFilterDto) (*iam_v1.UserFullReply, error) {
+func (r *IamRemote) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserFullReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	var search *iam_v1.SearchFilter
-	if filter.Phone != "" {
-		search = &iam_v1.SearchFilter{
-			Fields: &iam_v1.SearchFilter_Phone{Phone: filter.Phone},
-		}
-	} else if filter.Email != "" {
-		search = &iam_v1.SearchFilter{
-			Fields: &iam_v1.SearchFilter_Email{Email: filter.Email},
-		}
-	}
-
-	user, err := userClient.GetUserByFilterFull(ctx, &iam_v1.GetUserByFilterRequest{
-		Search: search,
-	})
+	user, err := userClient.GetUserByFilterFull(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -164,13 +138,13 @@ func (r *IamRemote) GetUserByFilterFull(ctx context.Context, filter GetUserFilte
 	return user, nil
 }
 
-func (r *IamRemote) GetUserFull(ctx context.Context, userId int64) (*iam_v1.UserFullReply, error) {
+func (r *IamRemote) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserFullReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	user, err := userClient.GetUserFull(ctx, &iam_v1.GetUserRequest{UserId: userId})
+	user, err := userClient.GetUserFull(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -178,17 +152,13 @@ func (r *IamRemote) GetUserFull(ctx context.Context, userId int64) (*iam_v1.User
 	return user, nil
 }
 
-func (r *IamRemote) GetUsers(ctx context.Context, filter GetUsersFilterDto) (*iam_v1.GetUsersReply, error) {
+func (r *IamRemote) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	users, err := userClient.GetUsers(ctx, &iam_v1.GetUsersRequest{
-		Ids:    filter.UsersIds,
-		Emails: filter.Emails,
-		Phones: filter.Phones,
-	})
+	users, err := userClient.GetUsers(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -196,18 +166,13 @@ func (r *IamRemote) GetUsers(ctx context.Context, filter GetUsersFilterDto) (*ia
 	return users, nil
 }
 
-func (r *IamRemote) UpdateOwnProfile(ctx context.Context, data UpdateUserDto) (*iam_v1.UserFullReply, error) {
+func (r *IamRemote) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnProfileRequest) (*iam_v1.UserFullReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	user, err := userClient.UpdateOwnProfile(ctx, &iam_v1.UpdateOwnProfileRequest{
-		Name:     data.Name,
-		Bio:      data.Bio,
-		Avatar:   data.Avatar,
-		Timezone: data.Timezone,
-	})
+	user, err := userClient.UpdateOwnProfile(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -215,13 +180,13 @@ func (r *IamRemote) UpdateOwnProfile(ctx context.Context, data UpdateUserDto) (*
 	return user, nil
 }
 
-func (r *IamRemote) AuthByCode(ctx context.Context, userId int64, code string) (*iam_v1.TokenReply, error) {
+func (r *IamRemote) AuthByCode(ctx context.Context, req *iam_v1.AuthByCodeRequest) (*iam_v1.TokenReply, error) {
 	authCient, err := r.GetAuthClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	token, err := authCient.AuthByCode(ctx, &iam_v1.AuthByCodeRequest{UserId: userId, Code: code})
+	token, err := authCient.AuthByCode(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -229,13 +194,13 @@ func (r *IamRemote) AuthByCode(ctx context.Context, userId int64, code string) (
 	return token, nil
 }
 
-func (r *IamRemote) AuthByPhone(ctx context.Context, phone string) (*iam_v1.AuthByPhoneReply, error) {
+func (r *IamRemote) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhoneRequest) (*iam_v1.AuthByPhoneReply, error) {
 	authCient, err := r.GetAuthClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	authReply, err := authCient.AuthByPhone(ctx, &iam_v1.AuthByPhoneRequest{Phone: phone})
+	authReply, err := authCient.AuthByPhone(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -243,13 +208,13 @@ func (r *IamRemote) AuthByPhone(ctx context.Context, phone string) (*iam_v1.Auth
 	return authReply, nil
 }
 
-func (r *IamRemote) RefreshToken(ctx context.Context, tenantId int64) (*iam_v1.TokenReply, error) {
+func (r *IamRemote) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest) (*iam_v1.TokenReply, error) {
 	authCient, err := r.GetAuthClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	authReply, err := authCient.RefreshToken(ctx, &iam_v1.TenantRequest{TenantId: tenantId})
+	authReply, err := authCient.RefreshToken(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -257,13 +222,13 @@ func (r *IamRemote) RefreshToken(ctx context.Context, tenantId int64) (*iam_v1.T
 	return authReply, nil
 }
 
-func (r *IamRemote) GetPrivacy(ctx context.Context) (*iam_v1.PrivacyReply, error) {
+func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
 	privacyClient, err := r.GetPrivacyClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	privacies, err := privacyClient.GetPrivacy(ctx, &utils_v1.EmptyRequest{})
+	privacies, err := privacyClient.GetPrivacy(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -271,13 +236,13 @@ func (r *IamRemote) GetPrivacy(ctx context.Context) (*iam_v1.PrivacyReply, error
 	return privacies, nil
 }
 
-func (r *IamRemote) UpdatePrivacy(ctx context.Context, settings map[string]string) (*iam_v1.PrivacyReply, error) {
+func (r *IamRemote) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyRequest) (*iam_v1.PrivacyReply, error) {
 	privacyClient, err := r.GetPrivacyClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	privaciesReply, err := privacyClient.UpdatePrivacy(ctx, &iam_v1.PrivacyRequest{Settings: settings})
+	privaciesReply, err := privacyClient.UpdatePrivacy(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -285,13 +250,13 @@ func (r *IamRemote) UpdatePrivacy(ctx context.Context, settings map[string]strin
 	return privaciesReply, nil
 }
 
-func (r *IamRemote) GetSettings(ctx context.Context) (*iam_v1.SettingsReply, error) {
+func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
 	settingsClient, err := r.GetSettingsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	settings, err := settingsClient.GetSettings(ctx, &utils_v1.EmptyRequest{})
+	settings, err := settingsClient.GetSettings(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -299,13 +264,13 @@ func (r *IamRemote) GetSettings(ctx context.Context) (*iam_v1.SettingsReply, err
 	return settings, nil
 }
 
-func (r *IamRemote) UpdateSettings(ctx context.Context, settings map[string]string) (*iam_v1.SettingsReply, error) {
+func (r *IamRemote) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequest) (*iam_v1.SettingsReply, error) {
 	settingsClient, err := r.GetSettingsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	settingsReply, err := settingsClient.UpdateSettings(ctx, &iam_v1.SettingsRequest{Settings: settings})
+	settingsReply, err := settingsClient.UpdateSettings(ctx, req)
 	if err != nil {
 		return nil, err
 	}

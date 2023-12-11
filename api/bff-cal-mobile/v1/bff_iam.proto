@@ -3,8 +3,11 @@ syntax = "proto3";
 package bff_cal_mobile.v1;
 
 import "google/api/annotations.proto";
-import "google/api/httpbody.proto";
 import "iam/v1/models.proto";
+import "iam/v1/auth.proto";
+import "iam/v1/privacy.proto";
+import "iam/v1/settings.proto";
+import "iam/v1/users.proto";
 import "chats/v1/models.proto";
 import "utils/v1/models.proto";
 
@@ -22,7 +25,7 @@ service BffIam {
 	};
 	// UpdateOwnProfile  
 	// This is self explanotory, update own profile
-	rpc UpdateOwnProfile (UpdateOwnProfileRequest) returns (UserFullReply) {
+	rpc UpdateOwnProfile (iam.v1.UpdateOwnProfileRequest) returns (iam.v1.UserFullReply) {
 		option (google.api.http) = {
 			post: "/v1/users/me"
 			body: "*"
@@ -38,14 +41,14 @@ service BffIam {
 	// GetUserFull  
 	// Returns full information about user  
 	// Request: userId of seeking user
-	rpc GetUserFull (GetUserRequest) returns (UserFullReply) {
+	rpc GetUserFull (iam.v1.GetUserRequest) returns (UserFullReply) {
 		option (google.api.http) = {
 			get: "/v1/users/{userId}/full"
 		};
 	};
 	// in case of search by phone, search.email should not be present  
 	// in case of search by email, search.phone should not be present
-	rpc GetUserByFilterFull (GetUserByFilterRequest) returns (UserFullReply) {
+	rpc GetUserByFilterFull (iam.v1.GetUserByFilterRequest) returns (UserFullReply) {
 		option (google.api.http) = {
 			post: "/v1/users/user/full"
 			body: "*"
@@ -53,14 +56,14 @@ service BffIam {
 	};
 	// GetUser  
 	// get single user
-	rpc GetUser (GetUserRequest) returns (UserReply) {
+	rpc GetUser (iam.v1.GetUserRequest) returns (iam.v1.UserReply) {
 		option (google.api.http) = {
 			get: "/v1/users/{userId}"
 		};
 	}; 
 	// in case of search by phone, search.email should not be present  
 	// in case of search by email, search.phone should not be present
-	rpc GetUserByFilter (GetUserByFilterRequest) returns (UserReply) {
+	rpc GetUserByFilter (iam.v1.GetUserByFilterRequest) returns (iam.v1.UserReply) {
 		option (google.api.http) = {
 			post: "/v1/users/user"
 			body: "*"
@@ -69,29 +72,29 @@ service BffIam {
 	// search goes by all fileds  
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
-	rpc GetUsers (GetUsersRequest) returns (GetUsersReply) {
+	rpc GetUsers (iam.v1.GetUsersRequest) returns (iam.v1.GetUsersReply) {
 		option (google.api.http) = {
 			post: "/v1/users/list"
 			body: "*"
 		};
 	};
-    rpc GetSettings (utils.v1.EmptyRequest) returns (SettingsReply) {
+    rpc GetSettings (utils.v1.EmptyRequest) returns (iam.v1.SettingsReply) {
 		option (google.api.http) = {
 			get: "/v1/users/me/settings"
 		};
 	};
-	rpc UpdateSettings (SettingsRequest) returns (SettingsReply) {
+	rpc UpdateSettings (iam.v1.SettingsRequest) returns (iam.v1.SettingsReply) {
 		option (google.api.http) = {
 			put: "/v1/users/me/settings"
 			body: "*"
 		};
 	};
-    rpc GetPrivacy (utils.v1.EmptyRequest) returns (PrivacyReply) {
+    rpc GetPrivacy (utils.v1.EmptyRequest) returns (iam.v1.PrivacyReply) {
 		option (google.api.http) = {
 			get: "/v1/users/me/privacy"
 		};
 	};
-	rpc UpdatePrivacy (PrivacyRequest) returns (PrivacyReply) {
+	rpc UpdatePrivacy (iam.v1.PrivacyRequest) returns (iam.v1.PrivacyReply) {
 		option (google.api.http) = {
 			put: "/v1/users/me/privacy"
 			body: "*"
@@ -100,7 +103,7 @@ service BffIam {
     // Auth by Phone  
 	// request: phone number  
 	// returns: id of newly created otp user
-	rpc AuthByPhone (AuthByPhoneRequest) returns (AuthByPhoneReply) {
+	rpc AuthByPhone (iam.v1.AuthByPhoneRequest) returns (iam.v1.AuthByPhoneReply) {
 		option (google.api.http) = {
 			post: "/v1/auth/phone"
 			body: "*"
@@ -110,13 +113,13 @@ service BffIam {
 	// after you authorized bu phone, you suppose to enter code that you've got here  
 	// request: id from AuthByPhone, code from message  
 	// returns: bearer token
-	rpc AuthByCode (AuthByCodeRequest) returns (TokenReply) {
+	rpc AuthByCode (iam.v1.AuthByCodeRequest) returns (iam.v1.TokenReply) {
 		option (google.api.http) = {
 			post: "/v1/auth/code"
 			body: "*"
 		};
 	};
-	rpc RefreshToken (TenantRequest) returns (TokenReply) {
+	rpc RefreshToken (iam.v1.TenantRequest) returns (iam.v1.TokenReply) {
 		option (google.api.http) = {
 			post: "/v1/auth/token"
 			body: "*"
@@ -124,44 +127,6 @@ service BffIam {
 	};
 }
 
-message AuthByPhoneRequest {
-	string phone = 1;
-}
-
-message AuthByPhoneReply {
-	int64 user_id = 1;
-}
-
-message AuthByCodeRequest {
-	int64 user_id = 1;
-	string code = 2;
-}
-
-message TenantRequest {
-	int64 tenant_id = 1;
-}
-
-message TokenReply {
-	string access_token = 1;
-	string refresh_token = 2;
-}
-
-
-message PrivacyRequest {
-	map<string, string> settings = 1;
-}
-
-message PrivacyReply {
-	map<string, string> settings = 1;
-}
-
-message SettingsRequest {
-	map<string, string> settings = 1;
-}
-
-message SettingsReply {
-	map<string, string> settings = 1;
-}
 message UserFullReply {
 	iam.v1.User user = 1;
 
@@ -180,41 +145,4 @@ message Contact {
 message Relation {
 	bool isBlocked = 1;
 	bool isMuted = 2;
-}
-
-message UpdateOwnProfileRequest {
-	string name = 1;
-	string bio = 2;
-	string avatar = 3;
-	string timezone = 4;
-}
-
-message GetUserRequest {
-	int64 userId = 1;
-}
-
-message GetUserByFilterRequest {
-	SearchFilter search = 1;
-}
-
-message SearchFilter {
-	oneof fields{
-		string phone = 1;
-		string email = 2;
-	} 
-}
-
-message UserReply {
-	iam.v1.UserShort user = 1;
-}
-
-message GetUsersRequest {
-	repeated int64 ids = 1;
-	repeated string phones = 2;
-	repeated string emails = 3;
-	optional bool withRelation = 4;
-}
-
-message GetUsersReply {
-	repeated iam.v1.UserShort users = 1;
 }

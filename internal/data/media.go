@@ -7,7 +7,6 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	"gitlab.calendaria.team/services/utils/v1/dialer"
-	"google.golang.org/genproto/googleapis/api/httpbody"
 )
 
 type MediaRemote struct {
@@ -29,15 +28,13 @@ func (r *MediaRemote) GetClient(ctx context.Context) (media_v1.MediaServiceClien
 		Conn(ctx)
 }
 
-func (r *MediaRemote) UploadMedia(ctx context.Context, file *httpbody.HttpBody) (*media_v1.MediaReply, error) {
+func (r *MediaRemote) UploadMedia(ctx context.Context, req *media_v1.UploadMediaRequest) (*media_v1.MediaReply, error) {
 	mediaClient, err := r.GetClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to media: %v", err)
 	}
 
-	replyMedia, err := mediaClient.UploadMedia(ctx, &media_v1.UploadMediaRequest{
-		Content: file,
-	})
+	replyMedia, err := mediaClient.UploadMedia(ctx, req)
 	if err != nil {
 		return nil, err
 	}

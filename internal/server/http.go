@@ -21,6 +21,7 @@ import (
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
+	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 )
@@ -56,8 +57,8 @@ func NewWhiteListMatcher() selector.MatchFunc {
 func NewHTTPServer(c *conf.Bootstrap,
 	logger log.Logger,
 	jwtp *jwt.JwtProcessor,
-	srvm *service.BffMediaService,
-	srvi *service.BffIamService,
+	media *service.BffMediaService,
+	iam *service.BffIamService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
@@ -92,9 +93,9 @@ func NewHTTPServer(c *conf.Bootstrap,
 				contentType = r.Header.Get("Content-Type")
 			}
 
-			v.(*v1.UploadMediaRequest).FileName = r.Header.Get("X-File-Name")
-			v.(*v1.UploadMediaRequest).FilePath = r.Header.Get("X-File-Path")
-			v.(*v1.UploadMediaRequest).Content = &httpbody.HttpBody{
+			v.(*media_v1.UploadMediaRequest).FileName = r.Header.Get("X-File-Name")
+			v.(*media_v1.UploadMediaRequest).FilePath = r.Header.Get("X-File-Path")
+			v.(*media_v1.UploadMediaRequest).Content = &httpbody.HttpBody{
 				ContentType: contentType,
 				Data:        file,
 			}
@@ -112,8 +113,8 @@ func NewHTTPServer(c *conf.Bootstrap,
 	}
 	srv := khttp.NewServer(opts...)
 
-	v1.RegisterBffMediaHTTPServer(srv, srvm)
-	v1.RegisterBffIamHTTPServer(srv, srvi)
+	v1.RegisterBffMediaHTTPServer(srv, media)
+	v1.RegisterBffIamHTTPServer(srv, iam)
 	registerTechRoutes(srv, logger)
 
 	return srv

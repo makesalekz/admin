@@ -12,6 +12,7 @@ import (
 	chats_v1 "gitlab.calendaria.team/services/chats/api/chats/v1"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
+	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	"gitlab.calendaria.team/services/utils/v1/config"
 	"gitlab.calendaria.team/services/utils/v1/dialer"
 	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
@@ -23,27 +24,6 @@ type UserItem struct {
 	Relation   *contacts_v1.Relation
 	Contact    *v1.Contact
 	CommonChat *chats_v1.Membership
-}
-
-type UserItemShort struct {
-	*iam_v1.UserShort
-}
-
-type AuthByPhoneItem struct {
-	UserId int64
-}
-
-type TokenItem struct {
-	AccessToken  string
-	RefreshToken string
-}
-
-type SettingsItem struct {
-	Settings map[string]string
-}
-
-type PrivacyItem struct {
-	Settings map[string]string
 }
 
 // BffUseCase is a Greeter usecase.
@@ -80,7 +60,7 @@ func NewBffIamUseCase(
 }
 
 func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) (*v1.Contact, error) {
-	labels, err := uc.contacts.GetLabelsByUserId(ctx, userId)
+	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.GetLabelsByUserIdRequest{UserId: userId})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
 			return nil, v1.ErrorContactNotFound("there is not such contact")
@@ -100,7 +80,7 @@ func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) 
 }
 
 func (uc *BffIamUseCase) getChatMembership(ctx context.Context, userId int64) (*chats_v1.Membership, error) {
-	chatMembership, err := uc.chats.GetDirectChatMembership(ctx, userId)
+	chatMembership, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{UserId: userId})
 	if err != nil {
 		if chats_v1.IsNotFound(err) {
 			return nil, v1.ErrorCommonChatNotFound("there is not such chat")
@@ -147,7 +127,7 @@ func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserIte
 }
 
 func (uc *BffIamUseCase) getUsersRelations(ctx context.Context, userIds []int64) ([]*contacts_v1.Relation, error) {
-	relations, err := uc.contacts.GetRelations(ctx, userIds)
+	relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{UserIds: userIds})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
 			return nil, v1.ErrorRelationNotFound("there is not such relation")
@@ -158,223 +138,126 @@ func (uc *BffIamUseCase) getUsersRelations(ctx context.Context, userIds []int64)
 	return relations.GetRelations(), nil
 }
 
+func (uc *BffIamUseCase) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*UserItem, error) {
+	user, err := uc.iam.GetUserByFilterFull(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	replyUser := &UserItem{
+		User: user.GetUser(),
+	}
+
+	contactLabel, err := uc.getUserContactLabel(ctx, user.User.Id)
+	if err != nil {
+		if !v1.IsContactNotFound(err) {
+			return nil, err
+		}
+	} else {
+		replyUser.Contact = &v1.Contact{Label: contactLabel.Label}
+	}
+
+	err = uc.includeRelations(ctx, replyUser)
+	if err != nil {
+		return replyUser, err
+	}
+
+	membership, err := uc.getChatMembership(ctx, user.User.Id)
+	if err != nil {
+		if !v1.IsCommonChatNotFound(err) {
+			return nil, err
+		}
+	} else {
+		replyUser.CommonChat = membership
+	}
+
+	return replyUser, nil
+}
+
+func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*UserItem, error) {
+	user, err := uc.iam.GetUserFull(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	replyUser := &UserItem{
+		User: user.GetUser(),
+	}
+
+	contactLabel, err := uc.getUserContactLabel(ctx, user.User.Id)
+	if err != nil {
+		if !v1.IsContactNotFound(err) {
+			return nil, err
+		}
+	} else {
+		replyUser.Contact = &v1.Contact{Label: contactLabel.Label}
+	}
+
+	err = uc.includeRelations(ctx, replyUser)
+	if err != nil {
+		return replyUser, err
+	}
+
+	membership, err := uc.getChatMembership(ctx, user.User.Id)
+	if err != nil {
+		if !v1.IsCommonChatNotFound(err) {
+			return nil, err
+		}
+	} else {
+		replyUser.CommonChat = membership
+	}
+
+	return replyUser, nil
+}
+
 func (uc *BffIamUseCase) DeleteOwnProfile(ctx context.Context) error {
-	err := uc.iam.DeleteOwnProfile(ctx)
-	if err != nil {
-		return err
-	}
-
-	return nil
+	return uc.iam.DeleteOwnProfile(ctx)
 }
 
-func (uc *BffIamUseCase) GetOwnProfile(ctx context.Context) (*UserItem, error) {
-	user, err := uc.iam.GetOwnProfile(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return &UserItem{
-		User: user.GetUser(),
-	}, nil
+func (uc *BffIamUseCase) GetOwnProfile(ctx context.Context) (*iam_v1.UserFullReply, error) {
+	return uc.iam.GetOwnProfile(ctx)
 }
 
-func (uc *BffIamUseCase) GetUser(ctx context.Context, userId int64) (*UserItemShort, error) {
-	user, err := uc.iam.GetUser(ctx, userId)
-	if err != nil {
-		return nil, err
-	}
-
-	return &UserItemShort{
-		UserShort: user.GetUser(),
-	}, nil
+func (uc *BffIamUseCase) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
+	return uc.iam.GetUser(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetUserByFilter(ctx context.Context, filter data.GetUserFilterDto) (*UserItemShort, error) {
-	user, err := uc.iam.GetUserByFilter(ctx, filter)
-	if err != nil {
-		return nil, err
-	}
-
-	return &UserItemShort{
-		UserShort: user.GetUser(),
-	}, nil
+func (uc *BffIamUseCase) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserReply, error) {
+	return uc.iam.GetUserByFilter(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetUserByFilterFull(ctx context.Context, filter data.GetUserFilterDto) (*UserItem, error) {
-	user, err := uc.iam.GetUserByFilterFull(ctx, filter)
-	if err != nil {
-		return nil, err
-	}
-
-	replyUser := &UserItem{
-		User: user.GetUser(),
-	}
-
-	contactLabel, err := uc.getUserContactLabel(ctx, filter.UserId)
-	if err != nil {
-		if !v1.IsContactNotFound(err) {
-			return nil, err
-		}
-	} else {
-		replyUser.Contact = &v1.Contact{Label: contactLabel.Label}
-	}
-
-	err = uc.includeRelations(ctx, replyUser)
-	if err != nil {
-		return replyUser, err
-	}
-
-	membership, err := uc.getChatMembership(ctx, user.User.Id)
-	if err != nil {
-		if !v1.IsCommonChatNotFound(err) {
-			return nil, err
-		}
-	} else {
-		replyUser.CommonChat = membership
-	}
-
-	return replyUser, nil
+func (uc *BffIamUseCase) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {
+	return uc.iam.GetUsers(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetUserFull(ctx context.Context, userId int64) (*UserItem, error) {
-	user, err := uc.iam.GetUserFull(ctx, userId)
-	if err != nil {
-		return nil, err
-	}
-
-	replyUser := &UserItem{
-		User: user.GetUser(),
-	}
-
-	contactLabel, err := uc.getUserContactLabel(ctx, userId)
-	if err != nil {
-		if !v1.IsContactNotFound(err) {
-			return nil, err
-		}
-	} else {
-		replyUser.Contact = &v1.Contact{Label: contactLabel.Label}
-	}
-
-	err = uc.includeRelations(ctx, replyUser)
-	if err != nil {
-		return replyUser, err
-	}
-
-	membership, err := uc.getChatMembership(ctx, user.User.Id)
-	if err != nil {
-		if !v1.IsCommonChatNotFound(err) {
-			return nil, err
-		}
-	} else {
-		replyUser.CommonChat = membership
-	}
-
-	return replyUser, nil
+func (uc *BffIamUseCase) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnProfileRequest) (*iam_v1.UserFullReply, error) {
+	return uc.iam.UpdateOwnProfile(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetUsers(ctx context.Context, filter data.GetUsersFilterDto) ([]*UserItemShort, error) {
-	users, err := uc.iam.GetUsers(ctx, filter)
-	if err != nil {
-		return nil, err
-	}
-
-	replyUsers := make([]*UserItemShort, len(users.Users))
-
-	for i, user := range users.Users {
-		replyUsers[i] = &UserItemShort{
-			UserShort: user,
-		}
-	}
-
-	return replyUsers, nil
+func (uc *BffIamUseCase) AuthByCode(ctx context.Context, req *iam_v1.AuthByCodeRequest) (*iam_v1.TokenReply, error) {
+	return uc.iam.AuthByCode(ctx, req)
 }
 
-func (uc *BffIamUseCase) UpdateOwnProfile(ctx context.Context, data data.UpdateUserDto) (*UserItem, error) {
-	user, err := uc.iam.UpdateOwnProfile(ctx, data)
-	if err != nil {
-		return nil, err
-	}
-
-	return &UserItem{
-		User: user.User,
-	}, nil
+func (uc *BffIamUseCase) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhoneRequest) (*iam_v1.AuthByPhoneReply, error) {
+	return uc.iam.AuthByPhone(ctx, req)
 }
 
-func (uc *BffIamUseCase) AuthByCode(ctx context.Context, userId int64, code string) (*TokenItem, error) {
-	token, err := uc.iam.AuthByCode(ctx, userId, code)
-	if err != nil {
-		return nil, err
-	}
-
-	return &TokenItem{
-		AccessToken:  token.AccessToken,
-		RefreshToken: token.RefreshToken,
-	}, nil
+func (uc *BffIamUseCase) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest) (*iam_v1.TokenReply, error) {
+	return uc.iam.RefreshToken(ctx, req)
 }
 
-func (uc *BffIamUseCase) AuthByPhone(ctx context.Context, phone string) (*AuthByPhoneItem, error) {
-	authReply, err := uc.iam.AuthByPhone(ctx, phone)
-	if err != nil {
-		return nil, err
-	}
-
-	return &AuthByPhoneItem{
-		UserId: authReply.UserId,
-	}, nil
+func (uc *BffIamUseCase) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
+	return uc.iam.GetPrivacy(ctx, req)
 }
 
-func (uc *BffIamUseCase) RefreshToken(ctx context.Context, tenantId int64) (*TokenItem, error) {
-	authReply, err := uc.iam.RefreshToken(ctx, tenantId)
-	if err != nil {
-		return nil, err
-	}
-
-	return &TokenItem{
-		AccessToken:  authReply.AccessToken,
-		RefreshToken: authReply.RefreshToken,
-	}, nil
+func (uc *BffIamUseCase) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyRequest) (*iam_v1.PrivacyReply, error) {
+	return uc.iam.UpdatePrivacy(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetPrivacy(ctx context.Context) (*PrivacyItem, error) {
-	privacies, err := uc.iam.GetPrivacy(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return &PrivacyItem{
-		Settings: privacies.Settings,
-	}, nil
+func (uc *BffIamUseCase) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
+	return uc.iam.GetSettings(ctx, req)
 }
 
-func (uc *BffIamUseCase) UpdatePrivacy(ctx context.Context, settings map[string]string) (*PrivacyItem, error) {
-	privacies, err := uc.iam.UpdatePrivacy(ctx, settings)
-	if err != nil {
-		return nil, err
-	}
-
-	return &PrivacyItem{
-		Settings: privacies.Settings,
-	}, nil
-}
-
-func (uc *BffIamUseCase) GetSettings(ctx context.Context) (*SettingsItem, error) {
-	settings, err := uc.iam.GetSettings(ctx)
-	if err != nil {
-		return nil, err
-	}
-
-	return &SettingsItem{
-		Settings: settings.Settings,
-	}, nil
-}
-
-func (uc *BffIamUseCase) UpdateSettings(ctx context.Context, settings map[string]string) (*SettingsItem, error) {
-	settingsReply, err := uc.iam.UpdateSettings(ctx, settings)
-	if err != nil {
-		return nil, err
-	}
-
-	return &SettingsItem{
-		Settings: settingsReply.Settings,
-	}, nil
+func (uc *BffIamUseCase) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequest) (*iam_v1.SettingsReply, error) {
+	return uc.iam.UpdateSettings(ctx, req)
 }

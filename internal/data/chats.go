@@ -35,13 +35,13 @@ func (r *ChatsRemote) GetMembersClient(ctx context.Context) (chats_v1.MembersCli
 		Conn(ctx)
 }
 
-func (r *ChatsRemote) GetDirectChatMembership(ctx context.Context, userId int64) (*chats_v1.MembershipReply, error) {
+func (r *ChatsRemote) GetDirectChatMembership(ctx context.Context, req *chats_v1.DirectChatMembershipRequest) (*chats_v1.MembershipReply, error) {
 	membersClient, err := r.GetMembersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
 	}
 
-	replyMembers, err := membersClient.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{UserId: userId})
+	replyMembers, err := membersClient.GetDirectChatMembership(ctx, req)
 	if err != nil {
 		return nil, err
 	}

@@ -39,36 +39,26 @@ func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.EmptyRe
 	return &v1.UserFullReply{User: user.User}, nil
 }
 
-func (s *BffIamService) GetUser(ctx context.Context, req *v1.GetUserRequest) (*v1.UserReply, error) {
-	user, err := s.uc.GetUser(ctx, req.UserId)
+func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
+	user, err := s.uc.GetUser(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.UserReply{User: user.UserShort}, nil
+	return user, nil
 }
 
-func (s *BffIamService) GetUserByFilter(ctx context.Context, req *v1.GetUserByFilterRequest) (*v1.UserReply, error) {
-	user, err := s.uc.GetUserByFilter(ctx,
-		data.GetUserFilterDto{
-			Phone: req.Search.GetPhone(),
-			Email: req.Search.GetEmail(),
-		},
-	)
+func (s *BffIamService) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserReply, error) {
+	user, err := s.uc.GetUserByFilter(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.UserReply{User: user.UserShort}, nil
+	return user, nil
 }
 
-func (s *BffIamService) GetUserByFilterFull(ctx context.Context, req *v1.GetUserByFilterRequest) (*v1.UserFullReply, error) {
-	user, err := s.uc.GetUserByFilterFull(ctx,
-		data.GetUserFilterDto{
-			Phone: req.Search.GetPhone(),
-			Email: req.Search.GetEmail(),
-		},
-	)
+func (s *BffIamService) GetUserByFilterFull(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*v1.UserFullReply, error) {
+	user, err := s.uc.GetUserByFilterFull(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -81,8 +71,8 @@ func (s *BffIamService) GetUserByFilterFull(ctx context.Context, req *v1.GetUser
 	}, nil
 }
 
-func (s *BffIamService) GetUserFull(ctx context.Context, req *v1.GetUserRequest) (*v1.UserFullReply, error) {
-	user, err := s.uc.GetUserFull(ctx, req.UserId)
+func (s *BffIamService) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*v1.UserFullReply, error) {
+	user, err := s.uc.GetUserFull(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -95,118 +85,79 @@ func (s *BffIamService) GetUserFull(ctx context.Context, req *v1.GetUserRequest)
 	}, nil
 }
 
-func (s *BffIamService) GetUsers(ctx context.Context, req *v1.GetUsersRequest) (*v1.GetUsersReply, error) {
-	users, err := s.uc.GetUsers(ctx, data.GetUsersFilterDto{
-		UsersIds: req.Ids,
-		Emails:   req.Emails,
-		Phones:   req.Phones,
-	})
+func (s *BffIamService) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {
+	users, err := s.uc.GetUsers(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.GetUsersReply{
-		Users: userItemsToV1ShortUser(users),
-	}, nil
+	return users, nil
 }
 
-func (s *BffIamService) UpdateOwnProfile(ctx context.Context, req *v1.UpdateOwnProfileRequest) (*v1.UserFullReply, error) {
-	user, err := s.uc.UpdateOwnProfile(ctx,
-		data.UpdateUserDto{
-			Name:     req.Name,
-			Bio:      req.Bio,
-			Avatar:   req.Avatar,
-			Timezone: req.Timezone,
-		})
+func (s *BffIamService) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnProfileRequest) (*iam_v1.UserFullReply, error) {
+	user, err := s.uc.UpdateOwnProfile(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.UserFullReply{
-		User: user.User,
-	}, nil
+	return user, nil
 }
-func (s *BffIamService) AuthByCode(ctx context.Context, req *v1.AuthByCodeRequest) (*v1.TokenReply, error) {
-	token, err := s.uc.AuthByCode(ctx, req.UserId, req.Code)
+func (s *BffIamService) AuthByCode(ctx context.Context, req *iam_v1.AuthByCodeRequest) (*iam_v1.TokenReply, error) {
+	token, err := s.uc.AuthByCode(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.TokenReply{
-		AccessToken:  token.AccessToken,
-		RefreshToken: token.RefreshToken,
-	}, nil
+	return token, nil
 }
-func (s *BffIamService) AuthByPhone(ctx context.Context, req *v1.AuthByPhoneRequest) (*v1.AuthByPhoneReply, error) {
-	authByTokenReply, err := s.uc.AuthByPhone(ctx, req.Phone)
+func (s *BffIamService) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhoneRequest) (*iam_v1.AuthByPhoneReply, error) {
+	authByTokenReply, err := s.uc.AuthByPhone(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.AuthByPhoneReply{
-		UserId: authByTokenReply.UserId,
-	}, nil
+	return authByTokenReply, nil
 }
-func (s *BffIamService) RefreshToken(ctx context.Context, req *v1.TenantRequest) (*v1.TokenReply, error) {
-	token, err := s.uc.RefreshToken(ctx, req.TenantId)
+func (s *BffIamService) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest) (*iam_v1.TokenReply, error) {
+	token, err := s.uc.RefreshToken(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.TokenReply{
-		AccessToken:  token.AccessToken,
-		RefreshToken: token.RefreshToken,
-	}, nil
+	return token, nil
 }
 
-func (s *BffIamService) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*v1.PrivacyReply, error) {
-	privacies, err := s.uc.GetPrivacy(ctx)
+func (s *BffIamService) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
+	privacies, err := s.uc.GetPrivacy(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.PrivacyReply{
-		Settings: privacies.Settings,
-	}, nil
+	return privacies, nil
 }
-func (s *BffIamService) UpdatePrivacy(ctx context.Context, req *v1.PrivacyRequest) (*v1.PrivacyReply, error) {
-	privacies, err := s.uc.UpdatePrivacy(ctx, req.Settings)
+func (s *BffIamService) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyRequest) (*iam_v1.PrivacyReply, error) {
+	privacies, err := s.uc.UpdatePrivacy(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.PrivacyReply{
-		Settings: privacies.Settings,
-	}, nil
+	return privacies, nil
 }
 
-func (s *BffIamService) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*v1.SettingsReply, error) {
-	settings, err := s.uc.GetSettings(ctx)
+func (s *BffIamService) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
+	settings, err := s.uc.GetSettings(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.SettingsReply{
-		Settings: settings.Settings,
-	}, nil
+	return settings, nil
 }
 
-func (s *BffIamService) UpdateSettings(ctx context.Context, req *v1.SettingsRequest) (*v1.SettingsReply, error) {
-	settings, err := s.uc.UpdateSettings(ctx, req.Settings)
+func (s *BffIamService) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequest) (*iam_v1.SettingsReply, error) {
+	settings, err := s.uc.UpdateSettings(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.SettingsReply{
-		Settings: settings.Settings,
-	}, nil
-}
-
-func userItemsToV1ShortUser(users []*biz.UserItemShort) []*iam_v1.UserShort {
-	replyUsers := make([]*iam_v1.UserShort, len(users))
-	for i, user := range users {
-		replyUsers[i] = user.UserShort
-	}
-
-	return replyUsers
+	return settings, nil
 }
