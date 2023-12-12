@@ -6,7 +6,6 @@ import (
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
-	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	"gitlab.calendaria.team/services/utils/v1/dialer"
 )
 
@@ -34,6 +33,20 @@ func (r *ContactsRemote) GetRelationClient(ctx context.Context) (contacts_v1.Rel
 		SetEndpoint(r.conf.Discovery.Contacts).
 		SetTimeout(r.conf.Discovery.ContactsTimeout.AsDuration()).
 		Conn(ctx)
+}
+
+func (r *ContactsRemote) GetContact(ctx context.Context, req *contacts_v1.GetContactRequest) (*contacts_v1.GetContactReply, error) {
+	contactClient, err := r.GetContactsClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
+
+	contactReply, err := contactClient.GetContact(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return contactReply, nil
 }
 
 func (r *ContactsRemote) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {
@@ -64,13 +77,13 @@ func (r *ContactsRemote) DeleteContact(ctx context.Context, req *contacts_v1.Del
 	return contactReply, nil
 }
 
-func (r *ContactsRemote) GetBlockedUsers(ctx context.Context, req *contacts_v1.EmptyRequest) (*contacts_v1.BlockedUsersReply, error) {
+func (r *ContactsRemote) ListContacts(ctx context.Context, req *contacts_v1.ListContactsRequest) (*contacts_v1.ListContactsReply, error) {
 	contactClient, err := r.GetContactsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
 	}
 
-	contactReply, err := contactClient.GetBlockedUsers(ctx, req)
+	contactReply, err := contactClient.ListContacts(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -78,16 +91,18 @@ func (r *ContactsRemote) GetBlockedUsers(ctx context.Context, req *contacts_v1.E
 	return contactReply, nil
 }
 
-func (r *ContactsRemote) ListContacts(ctx context.Context, req *contacts_v1.ListContactsRequest) (*contacts_v1.ListContactsReply, error) {
+func (r *ContactsRemote) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.EmptyReply, error) {
+	contactClient, err := r.GetContactsClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
 
-}
+	contactReply, err := contactClient.UpdateContact(ctx, req)
+	if err != nil {
+		return nil, err
+	}
 
-func (r *ContactsRemote) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*utils_v1.EmptyReply, error) {
-
-}
-
-func (r *ContactsRemote) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*utils_v1.EmptyReply, error) {
-
+	return contactReply, nil
 }
 
 func (r *ContactsRemote) GetLabelsByUserId(ctx context.Context, req *contacts_v1.GetLabelsByUserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
@@ -102,6 +117,34 @@ func (r *ContactsRemote) GetLabelsByUserId(ctx context.Context, req *contacts_v1
 	}
 
 	return labels, nil
+}
+
+func (r *ContactsRemote) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*contacts_v1.EmptyReply, error) {
+	relationsClient, err := r.GetRelationClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
+
+	relationReply, err := relationsClient.UpdateRelation(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return relationReply, nil
+}
+
+func (r *ContactsRemote) GetBlockedUsers(ctx context.Context, req *contacts_v1.EmptyRequest) (*contacts_v1.BlockedUsersReply, error) {
+	relationsClient, err := r.GetRelationClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
+
+	relationReply, err := relationsClient.GetBlockedUsers(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return relationReply, nil
 }
 
 func (r *ContactsRemote) GetRelations(ctx context.Context, req *contacts_v1.GetRelationsRequest) (*contacts_v1.UserRelationsReply, error) {

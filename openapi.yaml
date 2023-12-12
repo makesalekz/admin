@@ -457,10 +457,14 @@ components:
                     type: string
                 email:
                     type: string
-                user:
-                    $ref: '#/components/schemas/iam.v1.UserShort'
+                userId:
+                    type: string
                 createdAt:
                     type: string
+                user:
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.UserShort'
+                    description: field contains user info
         contacts.v1.ContactDto:
             type: object
             properties:

@@ -1,43 +1,104 @@
 package biz
 
 import (
-	consul "github.com/go-kratos/consul/registry"
-	"github.com/go-kratos/kratos/v2/log"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	"context"
+
+	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
-	"gitlab.calendaria.team/services/utils/v1/config"
-	"gitlab.calendaria.team/services/utils/v1/dialer"
-	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
+	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
+	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 )
 
+type ContactItem struct {
+	Contact *contacts_v1.Contact
+	User    *iam_v1.UserShort
+}
+
 type BffContactsUseCase struct {
-	conf      *conf.Bootstrap
-	log       *log.Helper
-	discovery *consul.Registry
-	jwt       *jwtp.JwtProcessor
-	dialer    *dialer.Dialer
-	iam       *data.IamRemote
-	contacts  *data.ContactsRemote
-	chats     *data.ChatsRemote
+	iam      *data.IamRemote
+	contacts *data.ContactsRemote
 }
 
 // NewGreeterUsecase new a Greeter usecase.
 func NewBffContactsUseCase(
-	logger log.Logger,
-	c *config.Config,
-	jwt *jwtp.JwtProcessor,
-	dialer *dialer.Dialer,
 	iam *data.IamRemote,
 	contacts *data.ContactsRemote,
-	chats *data.ChatsRemote,
-) (*BffIamUseCase, error) {
-	return &BffIamUseCase{
-		log:       log.NewHelper(logger),
-		discovery: c.GetRegistry(),
-		jwt:       jwt,
-		dialer:    dialer,
-		iam:       iam,
-		contacts:  contacts,
-		chats:     chats,
+) (*BffContactsUseCase, error) {
+	return &BffContactsUseCase{
+		iam:      iam,
+		contacts: contacts,
 	}, nil
+}
+
+func (uc *BffContactsUseCase) createContactItems(ctx context.Context, contacts []*contacts_v1.Contact) ([]*ContactItem, error) {
+	contactItems := make([]*ContactItem, len(contacts))
+	usersIds := make([]int64, 0, len(contacts))
+	for i, contact := range contacts {
+		if contact.UserId != nil {
+			usersIds = append(usersIds, *contact.UserId)
+		}
+		contactItems[i] = &ContactItem{Contact: contact}
+	}
+
+	if len(usersIds) == 0 {
+		return contactItems, nil
+	}
+
+	replyUsers, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: usersIds})
+	if err != nil {
+		return nil, v1.ErrorServiceFailed("usersClient.GetUsers: %s", err.Error())
+	}
+
+	users := make(map[int64]*iam_v1.UserShort, len(replyUsers.Users))
+	for _, user := range replyUsers.Users {
+		users[user.Id] = user
+	}
+
+	for _, contactItem := range contactItems {
+		if contactItem.Contact.UserId != nil {
+			if user, ok := users[*contactItem.Contact.UserId]; ok {
+				contactItem.User = user
+			}
+		}
+	}
+
+	return contactItems, nil
+}
+
+func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1.ListContactsRequest) ([]*ContactItem, error) {
+	contacts, err := uc.contacts.ListContacts(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	contactItems, err := uc.createContactItems(ctx, contacts.Contacts)
+	if err != nil {
+		return nil, err
+	}
+
+	return contactItems, nil
+}
+
+func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {
+	return uc.contacts.CreateContacts(ctx, req)
+}
+
+func (uc *BffContactsUseCase) DeleteContact(ctx context.Context, req *contacts_v1.DeleteContactRequest) (*contacts_v1.EmptyReply, error) {
+	return uc.contacts.DeleteContact(ctx, req)
+}
+
+func (uc *BffContactsUseCase) GetBlockedUsers(ctx context.Context, req *contacts_v1.EmptyRequest) (*contacts_v1.BlockedUsersReply, error) {
+	return uc.contacts.GetBlockedUsers(ctx, req)
+}
+
+func (uc *BffContactsUseCase) GetLabelsByUserId(ctx context.Context, req *contacts_v1.GetLabelsByUserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
+	return uc.contacts.GetLabelsByUserId(ctx, req)
+}
+
+func (uc *BffContactsUseCase) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.EmptyReply, error) {
+	return uc.contacts.UpdateContact(ctx, req)
+}
+
+func (uc *BffContactsUseCase) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*contacts_v1.EmptyReply, error) {
+	return uc.contacts.UpdateRelation(ctx, req)
 }

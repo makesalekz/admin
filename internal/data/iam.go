@@ -10,24 +10,6 @@ import (
 	"gitlab.calendaria.team/services/utils/v1/dialer"
 )
 
-type UpdateUserDto struct {
-	Name     string
-	Bio      string
-	Avatar   string
-	Timezone string
-}
-type GetUserFilterDto struct {
-	UserId int64
-	Phone  string
-	Email  string
-}
-
-type GetUsersFilterDto struct {
-	UsersIds []int64
-	Phones   []string
-	Emails   []string
-}
-
 type IamRemote struct {
 	dialer *dialer.Dialer
 	conf   *conf.Bootstrap
