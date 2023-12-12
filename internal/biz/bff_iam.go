@@ -4,62 +4,43 @@ import (
 	"context"
 	"slices"
 
-	consul "github.com/go-kratos/consul/registry"
-	"github.com/go-kratos/kratos/v2/log"
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	chats_v1 "gitlab.calendaria.team/services/chats/api/chats/v1"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
-	"gitlab.calendaria.team/services/utils/v1/config"
-	"gitlab.calendaria.team/services/utils/v1/dialer"
-	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
 type UserItem struct {
 	*iam_v1.User
 
 	Relation   *contacts_v1.Relation
-	Contact    *v1.Contact
+	Contact    *v1.ContactForIam
 	CommonChat *chats_v1.Membership
 }
 
 // BffUseCase is a Greeter usecase.
 type BffIamUseCase struct {
-	conf      *conf.Bootstrap
-	log       *log.Helper
-	discovery *consul.Registry
-	jwt       *jwtp.JwtProcessor
-	dialer    *dialer.Dialer
-	iam       *data.IamRemote
-	contacts  *data.ContactsRemote
-	chats     *data.ChatsRemote
+	iam      *data.IamRemote
+	contacts *data.ContactsRemote
+	chats    *data.ChatsRemote
 }
 
 // NewGreeterUsecase new a Greeter usecase.
 func NewBffIamUseCase(
-	logger log.Logger,
-	c *config.Config,
-	jwt *jwtp.JwtProcessor,
-	dialer *dialer.Dialer,
 	iam *data.IamRemote,
 	contacts *data.ContactsRemote,
 	chats *data.ChatsRemote,
 ) (*BffIamUseCase, error) {
 	return &BffIamUseCase{
-		log:       log.NewHelper(logger),
-		discovery: c.GetRegistry(),
-		jwt:       jwt,
-		dialer:    dialer,
-		iam:       iam,
-		contacts:  contacts,
-		chats:     chats,
+		iam:      iam,
+		contacts: contacts,
+		chats:    chats,
 	}, nil
 }
 
-func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) (*v1.Contact, error) {
+func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) (*v1.ContactForIam, error) {
 	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.GetLabelsByUserIdRequest{UserId: userId})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
@@ -72,7 +53,7 @@ func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) 
 		return nil, nil
 	}
 
-	contact := &v1.Contact{Label: slices.MaxFunc(labels.GetLabels(), func(a, b string) int { return len(a) - len(b) })}
+	contact := &v1.ContactForIam{Label: slices.MaxFunc(labels.GetLabels(), func(a, b string) int { return len(a) - len(b) })}
 
 	return contact, nil
 }

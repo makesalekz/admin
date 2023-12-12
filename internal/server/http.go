@@ -53,10 +53,12 @@ func NewWhiteListMatcher() selector.MatchFunc {
 }
 
 // NewHTTPServer new an HTTP server.
-func NewHTTPServer(c *conf.Bootstrap,
+func NewHTTPServer(
+	c *conf.Bootstrap,
 	jwtp *jwt.JwtProcessor,
 	media *service.BffMediaService,
 	iam *service.BffIamService,
+	contacts *service.BffContactsService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
@@ -113,6 +115,7 @@ func NewHTTPServer(c *conf.Bootstrap,
 
 	v1.RegisterBffMediaHTTPServer(srv, media)
 	v1.RegisterBffIamHTTPServer(srv, iam)
+	v1.RegisterBffContactsHTTPServer(srv, contacts)
 	registerTechRoutes(srv)
 
 	return srv

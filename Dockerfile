@@ -22,7 +22,6 @@ COPY --from=builder /src/bin /app
 WORKDIR /app
 
 EXPOSE 8000
-EXPOSE 9000
 VOLUME /data/conf
 
 CMD ["./bff-cal-mobile", "-conf", "/data/conf/config.yaml"]

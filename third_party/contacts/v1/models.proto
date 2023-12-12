@@ -30,9 +30,11 @@ message Contact {
 	string label = 3;
 	string updatedAt = 4;
 	optional string email = 5;
-	optional iam.v1.UserShort user = 6;
-  
+	optional int64 userId = 6;
 	string createdAt = 7;
+
+	// field contains user info
+	optional iam.v1.UserShort user = 8;
 }
 
 message Relation {

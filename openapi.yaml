@@ -62,6 +62,139 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/iam.v1.TokenReply'
+    /v1/contacts:
+        post:
+            tags:
+                - BffContacts
+            operationId: BffContacts_CreateContacts
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/contacts.v1.CreateContactsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/contacts.v1.EmptyReply'
+    /v1/contacts/list:
+        post:
+            tags:
+                - BffContacts
+            description: "ListContacts  \n Request: pagination request and query"
+            operationId: BffContacts_ListContacts
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/contacts.v1.ListContactsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListContactsReply'
+    /v1/contacts/user/labels:
+        post:
+            tags:
+                - BffContacts
+            description: "GetLabels  \n Request: userId of whom we need to get all labels  \n Returns: list of labels which user has in our contacts, including the empty ones"
+            operationId: BffContacts_GetLabelsByUserId
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/contacts.v1.GetLabelsByUserIdRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/contacts.v1.GetLabelsByUserIdResponse'
+    /v1/contacts/users/blocked/list:
+        get:
+            tags:
+                - BffContacts
+            operationId: BffContacts_GetBlockedUsers
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/contacts.v1.BlockedUsersReply'
+    /v1/contacts/users/{userId}/action:
+        put:
+            tags:
+                - BffContacts
+            operationId: BffContacts_UpdateRelation
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/contacts.v1.RelationUserRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/contacts.v1.EmptyReply'
+    /v1/contacts/{contactId}:
+        put:
+            tags:
+                - BffContacts
+            operationId: BffContacts_UpdateContact
+            parameters:
+                - name: contactId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/contacts.v1.UpdateContactRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/contacts.v1.EmptyReply'
+        delete:
+            tags:
+                - BffContacts
+            operationId: BffContacts_DeleteContact
+            parameters:
+                - name: contactId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/contacts.v1.EmptyReply'
     /v1/media:
         post:
             tags:
@@ -243,8 +376,24 @@ components:
         bff_cal_mobile.v1.Contact:
             type: object
             properties:
+                contact:
+                    $ref: '#/components/schemas/contacts.v1.Contact'
+                user:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
+        bff_cal_mobile.v1.ContactForIam:
+            type: object
+            properties:
                 label:
                     type: string
+        bff_cal_mobile.v1.ListContactsReply:
+            type: object
+            properties:
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/bff_cal_mobile.v1.Contact'
+                paginate:
+                    $ref: '#/components/schemas/contacts.v1.PaginateReply'
         bff_cal_mobile.v1.Relation:
             type: object
             properties:
@@ -259,7 +408,7 @@ components:
                     $ref: '#/components/schemas/iam.v1.User'
                 contact:
                     allOf:
-                        - $ref: '#/components/schemas/bff_cal_mobile.v1.Contact'
+                        - $ref: '#/components/schemas/bff_cal_mobile.v1.ContactForIam'
                     description: field contains contact info
                 relation:
                     allOf:
@@ -288,6 +437,110 @@ components:
                     type: string
                 autoSave:
                     type: boolean
+        contacts.v1.BlockedUsersReply:
+            type: object
+            properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+        contacts.v1.Contact:
+            type: object
+            properties:
+                id:
+                    type: string
+                phone:
+                    type: string
+                label:
+                    type: string
+                updatedAt:
+                    type: string
+                email:
+                    type: string
+                userId:
+                    type: string
+                createdAt:
+                    type: string
+                user:
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.UserShort'
+                    description: field contains user info
+        contacts.v1.ContactDto:
+            type: object
+            properties:
+                phone:
+                    type: string
+                email:
+                    type: string
+                label:
+                    type: string
+        contacts.v1.CreateContactsRequest:
+            type: object
+            properties:
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.ContactDto'
+        contacts.v1.EmptyReply:
+            type: object
+            properties: {}
+        contacts.v1.GetLabelsByUserIdRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+        contacts.v1.GetLabelsByUserIdResponse:
+            type: object
+            properties:
+                labels:
+                    type: array
+                    items:
+                        type: string
+        contacts.v1.ListContactsRequest:
+            type: object
+            properties:
+                query:
+                    type: string
+                    description: A general string which will be used for search, similar to DB %LIKE%
+                withBlocked:
+                    type: boolean
+                paginate:
+                    $ref: '#/components/schemas/contacts.v1.PaginateRequest'
+        contacts.v1.PaginateReply:
+            type: object
+            properties:
+                total:
+                    type: integer
+                    format: int32
+                toLabel:
+                    type: string
+                toId:
+                    type: string
+        contacts.v1.PaginateRequest:
+            type: object
+            properties:
+                limit:
+                    type: integer
+                    format: int32
+                fromId:
+                    type: string
+                fromLabel:
+                    type: string
+            description: "PaginationRequest: set both FromId and FromLabel  \n \\t use returned ToId and ToLabel in next request to get next page"
+        contacts.v1.RelationUserRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                action:
+                    type: string
+        contacts.v1.UpdateContactRequest:
+            type: object
+            properties:
+                contactId:
+                    type: string
+                label:
+                    type: string
         iam.v1.AuthByCodeRequest:
             type: object
             properties:
@@ -571,5 +824,6 @@ components:
                 descending:
                     type: boolean
 tags:
+    - name: BffContacts
     - name: BffIam
     - name: BffMedia
