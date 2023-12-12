@@ -89,29 +89,21 @@ func (uc *BffIamUseCase) getChatMembership(ctx context.Context, userId int64) (*
 	return chatMembership.GetMembership(), nil
 }
 
-func (uc *BffIamUseCase) getUsersRelations(ctx context.Context, userIds []int64) ([]*contacts_v1.Relation, error) {
-	relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{UserIds: userIds})
-	if err != nil {
-		if contacts_v1.IsNotFound(err) {
-			return nil, nil
-		}
-		return nil, err
-	}
-
-	return relations.GetRelations(), nil
-}
-
 func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserItem) error {
 	userIds := make([]int64, len(users))
 	for i, user := range users {
 		userIds[i] = user.User.Id
 	}
 
-	relations, err := uc.getUsersRelations(ctx, userIds)
+	relationsReply, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{UserIds: userIds})
 	if err != nil {
+		if contacts_v1.IsNotFound(err) {
+			return nil
+		}
 		return err
 	}
 
+	relations := relationsReply.GetRelations()
 	if relations == nil {
 		return nil
 	}
