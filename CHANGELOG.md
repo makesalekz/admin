@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Moved additional info inside contact from inner field to outside, i.e.  
+- Moved additional info inside [```/v1/contacts/list```](openapi.yaml#/BffContacts/BffContacts_ListContacts) from inner field to outside, i.e.  
   from 
   ```
   {
@@ -35,7 +35,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
     user{...}
   }
   ```
-- Moved additional info inside userFull from inner field to outside, i.e.  
+- Moved additional info inside [```/v1/users/{userId}/full```](openapi.yaml#/BffIam/BffIam_GetUserFull) from inner field to outside, i.e.  
   from 
   ```
   {
