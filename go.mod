@@ -5,13 +5,13 @@ go 1.21.3
 require (
 	github.com/gabriel-vasile/mimetype v1.4.3
 	github.com/go-kratos/consul v0.1.5
-	github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20231204033633-efac50c3d4c7
-	github.com/go-kratos/kratos/v2 v2.7.1
+	github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20231207053122-69268c573be1
+	github.com/go-kratos/kratos/v2 v2.7.2
 	github.com/golang-jwt/jwt/v4 v4.5.0
 	github.com/google/wire v0.5.0
 	github.com/prometheus/client_golang v1.17.0
 	gitlab.calendaria.team/services/chats v0.1.0
-	gitlab.calendaria.team/services/contacts v0.1.0
+	gitlab.calendaria.team/services/contacts v0.1.1
 	gitlab.calendaria.team/services/iam v0.1.2
 	gitlab.calendaria.team/services/media v0.1.0
 	gitlab.calendaria.team/services/utils v0.0.4

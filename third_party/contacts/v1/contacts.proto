@@ -27,6 +27,11 @@ service Contacts {
 			delete: "/v1/contacts/{contactId}"
 		};
 	};
+  rpc DeleteUser (DeleteUserRequest) returns (EmptyReply) {
+		option (google.api.http) = {
+			delete: "/v1/contacts/users/{userId}"
+		};
+	};
 	rpc GetContact (GetContactRequest) returns (GetContactReply);
 	rpc GetContacts (GetContactsRequest) returns (GetContactsReply);
 
@@ -69,6 +74,10 @@ message DeleteContactRequest {
   int64 contactId = 1;
 }
 
+message DeleteUserRequest {
+  int64 userId = 1;
+}
+
 message GetContactRequest {
   int64 contactId = 1;
 }
@@ -88,6 +97,7 @@ message GetContactsReply {
 message ListContactsRequest {
   // A general string which will be used for search, similar to DB %LIKE%
   optional string query = 5;
+  optional bool withBlocked = 6;
   PaginateRequest paginate = 7;
 }
 

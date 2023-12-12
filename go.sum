@@ -72,11 +72,11 @@ github.com/go-kratos/consul v0.1.5 h1:vUWyuwwczEojXee4DJG5ae+KSqZM3qWjn1sbrOixmK
 github.com/go-kratos/consul v0.1.5/go.mod h1:egsB9apqg+4BMYVnY/VuQCeC3aAmd7mpYfIMhs4ga4U=
 github.com/go-kratos/kratos/contrib/config/consul/v2 v2.0.0-20231121021043-9adece088b51 h1:MzAhjN0YvYi+P4mc7HWyLSQDFkUSS2KHSYcWvzVeEpc=
 github.com/go-kratos/kratos/contrib/config/consul/v2 v2.0.0-20231121021043-9adece088b51/go.mod h1:Cvbnv5LtFSvsqL3RMcEVCL1C+jEH3z190HKLcGU++Bw=
-github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20231204033633-efac50c3d4c7 h1:A84HsgQBATGWzJ9yIcodYjNQPT8glyGAaXBRCI98+I0=
-github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20231204033633-efac50c3d4c7/go.mod h1:tY16DZUA0Ct5nmId7oVnMbgOKnbKh6EzA67GTe8NTNk=
+github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20231207053122-69268c573be1 h1:tFAoa6QdL5II/uZUhBEoffvLKSk9RXPxWWQQOqSFx4E=
+github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20231207053122-69268c573be1/go.mod h1:6Zk5kARC1SimKz1xrP27S0TM66ZR0WjFV8DXsbAdd8Q=
 github.com/go-kratos/kratos/v2 v2.0.1/go.mod h1:Jz6fuJFF2SLczQ7Y8ocKieVGgstQKa+R9NX09bCHekU=
-github.com/go-kratos/kratos/v2 v2.7.1 h1:PNMUaWxS5ZGDp1EyID5ZosJb1OA/YiHnBxB0yUmocnc=
-github.com/go-kratos/kratos/v2 v2.7.1/go.mod h1:CPn82O93OLHjtnbuyOKhAG5TkSvw+mFnL32c4lZFDwU=
+github.com/go-kratos/kratos/v2 v2.7.2 h1:WVPGFNLKpv+0odMnCPxM4ZHa2hy9I5FOnwpG3Vv4w5c=
+github.com/go-kratos/kratos/v2 v2.7.2/go.mod h1:rppuc8+pGL2UtXA29bgFHWKqaaF6b6GB2XIYiDvFBRk=
 github.com/go-logfmt/logfmt v0.3.0/go.mod h1:Qt1PoO58o5twSAckw1HlFXLmHsOX5/0LbT9GBnD5lWE=
 github.com/go-logfmt/logfmt v0.4.0/go.mod h1:3RMwSq7FuexP4Kalkev3ejPJsZTpXXBr9+V4qmtdjCk=
 github.com/go-logr/logr v1.2.2/go.mod h1:jdQByPbusPIv2/zmleS9BjJVeZ6kBagPoEUsqbVz/1A=
@@ -326,8 +326,8 @@ github.com/yuin/goldmark v1.3.5/go.mod h1:mwnBkeHKe2W/ZEtQ+71ViKU8L12m81fl3OWwC1
 github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
 gitlab.calendaria.team/services/chats v0.1.0 h1:sGhZWUy5r5D+0DrJWXY0GoMcl6fpIOpFdgL9KcUSPC4=
 gitlab.calendaria.team/services/chats v0.1.0/go.mod h1:jg+m6sLQkueAEU0TdSIYt18heIL3RkS5ecNtJbQv8i8=
-gitlab.calendaria.team/services/contacts v0.1.0 h1:+nSfK45qNMYXnQqTqJxUA0ydRPExdOwrGUP+7sv69zI=
-gitlab.calendaria.team/services/contacts v0.1.0/go.mod h1:G5TrExMLRA+El0bo4nkNbPFL2z+iUU59WEUKjliWBrk=
+gitlab.calendaria.team/services/contacts v0.1.1 h1:jQwiIrLpC/sL6uWg3L6HPOKbyCC1YM2wByrjq6j4Ptg=
+gitlab.calendaria.team/services/contacts v0.1.1/go.mod h1:a6Ni6zrk5U4AbwJ8uHWjiFTFJUOV7L4cG6GGvPUGjbs=
 gitlab.calendaria.team/services/events v0.1.0 h1:Dl50D9jA7uqadoIB6JKdEhiJ5R1lu4G+wzSbYbtTdDM=
 gitlab.calendaria.team/services/events v0.1.0/go.mod h1:npYBDcifqrloGDUmmdwvfKdbN3O93UShZ8fBN5V7+XY=
 gitlab.calendaria.team/services/iam v0.1.2 h1:bP8C9DtFNV5AA3x9wiN0jsFvxG9Bt/EJA++592tk22M=

@@ -115,14 +115,14 @@ message UserFullReply {
 	iam.v1.User user = 1;
 
 	// field contains contact info
-	optional Contact contact = 2;
+	optional ContactForIam contact = 2;
 	// field contains relation info
 	optional Relation relation = 3;
 	// field contains commonChat info
 	optional chats.v1.Membership commonChat = 4;
 }
 
-message Contact {
+message ContactForIam {
 	string label = 1;
 }
 

@@ -22,7 +22,7 @@ type UserItem struct {
 	*iam_v1.User
 
 	Relation   *contacts_v1.Relation
-	Contact    *v1.Contact
+	Contact    *v1.ContactForIam
 	CommonChat *chats_v1.Membership
 }
 
@@ -59,7 +59,7 @@ func NewBffIamUseCase(
 	}, nil
 }
 
-func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) (*v1.Contact, error) {
+func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) (*v1.ContactForIam, error) {
 	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.GetLabelsByUserIdRequest{UserId: userId})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
@@ -72,7 +72,7 @@ func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) 
 		return nil, nil
 	}
 
-	contact := &v1.Contact{Label: slices.MaxFunc(labels.GetLabels(), func(a, b string) int { return len(a) - len(b) })}
+	contact := &v1.ContactForIam{Label: slices.MaxFunc(labels.GetLabels(), func(a, b string) int { return len(a) - len(b) })}
 
 	return contact, nil
 }
