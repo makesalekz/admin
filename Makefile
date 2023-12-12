@@ -79,7 +79,8 @@ migrations:
 # generate api proto
 api:
 	go mod vendor;
-#	find vendor/gitlab.calendaria.team -name 'models.proto' -exec sh -c 'f="{}"; d="third_party/$$(dirname "$$f" | awk -F/ "{print \$$(NF-1)\"/\"\$$NF}")"; mkdir -p "$$d"; rsync -a "$$f" "$$d"' \;
+	find vendor/gitlab.calendaria.team -name '*.proto' -exec sh -c 'f="{}"; d="third_party/$$(dirname "$$f" | awk -F/ "{print \$$(NF-1)\"/\"\$$NF}")"; mkdir -p "$$d"; rsync -a "$$f" "$$d"' \;
+	find third_party -name '*.proto' -exec sed -i '' -r 's|^import([[:space:]]+)"api/(.*)|import\1"\2|g' {} +
 	protoc --proto_path=. \
 		   --proto_path=./third_party \
  	       --go_out=paths=source_relative:. \

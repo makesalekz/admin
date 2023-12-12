@@ -3,9 +3,65 @@
 
 openapi: 3.0.3
 info:
-    title: BffMedia API
+    title: ""
     version: 0.0.1
 paths:
+    /v1/auth/code:
+        post:
+            tags:
+                - BffIam
+            description: "Auth by Code  \n after you authorized bu phone, you suppose to enter code that you've got here  \n request: id from AuthByPhone, code from message  \n returns: bearer token"
+            operationId: BffIam_AuthByCode
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/iam.v1.AuthByCodeRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.TokenReply'
+    /v1/auth/phone:
+        post:
+            tags:
+                - BffIam
+            description: "Auth by Phone  \n request: phone number  \n returns: id of newly created otp user"
+            operationId: BffIam_AuthByPhone
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/iam.v1.AuthByPhoneRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.AuthByPhoneReply'
+    /v1/auth/token:
+        post:
+            tags:
+                - BffIam
+            operationId: BffIam_RefreshToken
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/iam.v1.TenantRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.TokenReply'
     /v1/media:
         post:
             tags:
@@ -15,7 +71,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/bff_cal_mobile.v1.UploadMediaRequest'
+                            $ref: '#/components/schemas/media.v1.UploadMediaRequest'
                 required: true
             responses:
                 "200":
@@ -23,22 +79,422 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.MediaReply'
+                                $ref: '#/components/schemas/media.v1.MediaReply'
+    /v1/users/list:
+        post:
+            tags:
+                - BffIam
+            description: "search goes by all fileds  \n t.m if you declare labels,emails,ids this method will return all\n users that has these fields"
+            operationId: BffIam_GetUsers
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/iam.v1.GetUsersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.GetUsersReply'
+    /v1/users/me:
+        get:
+            tags:
+                - BffIam
+            description: "GetOwnProfile  \n This is self explanotory, returns own profile"
+            operationId: BffIam_GetOwnProfile
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
+        post:
+            tags:
+                - BffIam
+            description: "UpdateOwnProfile  \n This is self explanotory, update own profile"
+            operationId: BffIam_UpdateOwnProfile
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/iam.v1.UpdateOwnProfileRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.UserFullReply'
+        delete:
+            tags:
+                - BffIam
+            description: "DeleteOwnProfile  \n This is self explanotory, delete own profile"
+            operationId: BffIam_DeleteOwnProfile
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/users/me/privacy:
+        get:
+            tags:
+                - BffIam
+            operationId: BffIam_GetPrivacy
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.PrivacyReply'
+        put:
+            tags:
+                - BffIam
+            operationId: BffIam_UpdatePrivacy
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/iam.v1.PrivacyRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.PrivacyReply'
+    /v1/users/me/settings:
+        get:
+            tags:
+                - BffIam
+            operationId: BffIam_GetSettings
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.SettingsReply'
+        put:
+            tags:
+                - BffIam
+            operationId: BffIam_UpdateSettings
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/iam.v1.SettingsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.SettingsReply'
+    /v1/users/{userId}:
+        get:
+            tags:
+                - BffIam
+            description: "GetUser  \n get single user"
+            operationId: BffIam_GetUser
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/iam.v1.UserReply'
+    /v1/users/{userId}/full:
+        get:
+            tags:
+                - BffIam
+            description: "GetUserFull  \n Returns full information about user  \n Request: userId of seeking user"
+            operationId: BffIam_GetUserFull
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
 components:
     schemas:
-        bff_cal_mobile.v1.MediaReply:
+        bff_cal_mobile.v1.Contact:
             type: object
             properties:
-                media:
-                    $ref: '#/components/schemas/media.v1.Media'
-        bff_cal_mobile.v1.UploadMediaRequest:
+                label:
+                    type: string
+        bff_cal_mobile.v1.Relation:
             type: object
             properties:
-                content:
+                isBlocked:
+                    type: boolean
+                isMuted:
+                    type: boolean
+        bff_cal_mobile.v1.UserFullReply:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/iam.v1.User'
+                contact:
+                    allOf:
+                        - $ref: '#/components/schemas/bff_cal_mobile.v1.Contact'
+                    description: field contains contact info
+                relation:
+                    allOf:
+                        - $ref: '#/components/schemas/bff_cal_mobile.v1.Relation'
+                    description: field contains relation info
+                commonChat:
+                    allOf:
+                        - $ref: '#/components/schemas/chats.v1.Membership'
+                    description: field contains commonChat info
+        chats.v1.Membership:
+            type: object
+            properties:
+                chatId:
                     type: string
-                fileName:
+                status:
                     type: string
-                filePath:
+                role:
+                    type: string
+                isPinned:
+                    type: boolean
+                isMuted:
+                    type: boolean
+                mutedTill:
+                    type: string
+                archivedAt:
+                    type: string
+                autoSave:
+                    type: boolean
+        iam.v1.AuthByCodeRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                code:
+                    type: string
+        iam.v1.AuthByPhoneReply:
+            type: object
+            properties:
+                userId:
+                    type: string
+        iam.v1.AuthByPhoneRequest:
+            type: object
+            properties:
+                phone:
+                    type: string
+        iam.v1.CommonChat:
+            type: object
+            properties:
+                chatId:
+                    type: string
+                status:
+                    type: string
+                role:
+                    type: string
+                isPinned:
+                    type: boolean
+                isMuted:
+                    type: boolean
+                mutedTill:
+                    type: string
+                archivedAt:
+                    type: string
+                autoSave:
+                    type: boolean
+        iam.v1.Contact:
+            type: object
+            properties:
+                label:
+                    type: string
+        iam.v1.GetUsersReply:
+            type: object
+            properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+        iam.v1.GetUsersRequest:
+            type: object
+            properties:
+                ids:
+                    type: array
+                    items:
+                        type: string
+                phones:
+                    type: array
+                    items:
+                        type: string
+                emails:
+                    type: array
+                    items:
+                        type: string
+                search:
+                    type: string
+                sort:
+                    $ref: '#/components/schemas/utils.v1.SortRequest'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        iam.v1.PrivacyReply:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
+        iam.v1.PrivacyRequest:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
+        iam.v1.Relation:
+            type: object
+            properties:
+                isBlocked:
+                    type: boolean
+                isMuted:
+                    type: boolean
+        iam.v1.SettingsReply:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
+        iam.v1.SettingsRequest:
+            type: object
+            properties:
+                settings:
+                    type: object
+                    additionalProperties:
+                        type: string
+        iam.v1.TenantRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+        iam.v1.TenantShort:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+        iam.v1.TokenReply:
+            type: object
+            properties:
+                accessToken:
+                    type: string
+                refreshToken:
+                    type: string
+        iam.v1.UpdateOwnProfileRequest:
+            type: object
+            properties:
+                phone:
+                    type: string
+                email:
+                    type: string
+                name:
+                    type: string
+                bio:
+                    type: string
+                avatar:
+                    type: string
+                timezone:
+                    type: string
+                withTenants:
+                    type: boolean
+        iam.v1.User:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                bio:
+                    type: string
+                timezone:
+                    type: string
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+                lastLoginAt:
+                    type: string
+                isActive:
+                    type: boolean
+                phone:
+                    type: string
+                email:
+                    type: string
+                avatar:
+                    type: string
+                bioUpdatedAt:
+                    type: string
+                contact:
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.Contact'
+                    description: field contains contact info
+                relation:
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.Relation'
+                    description: field contains relation info
+                commonChat:
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.CommonChat'
+                    description: field contains commonChat info
+        iam.v1.UserFullReply:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/iam.v1.User'
+                tenants:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.TenantShort'
+        iam.v1.UserReply:
+            type: object
+            properties:
+                user:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
+        iam.v1.UserShort:
+            type: object
+            properties:
+                id:
+                    type: string
+                phone:
+                    type: string
+                email:
+                    type: string
+                name:
+                    type: string
+                avatar:
+                    type: string
+                lastLoginAt:
                     type: string
         media.v1.Media:
             type: object
@@ -65,5 +521,55 @@ components:
                 duration:
                     type: number
                     format: float
+        media.v1.MediaReply:
+            type: object
+            properties:
+                media:
+                    $ref: '#/components/schemas/media.v1.Media'
+        media.v1.UploadMediaRequest:
+            type: object
+            properties:
+                content:
+                    type: string
+                fileName:
+                    type: string
+                filePath:
+                    type: string
+        utils.v1.EmptyReply:
+            type: object
+            properties: {}
+        utils.v1.PaginateRequest:
+            type: object
+            properties:
+                limit:
+                    type: integer
+                    format: int32
+                fromId:
+                    type: string
+                toId:
+                    type: string
+                aroundId:
+                    type: string
+                fromDate:
+                    type: string
+                toDate:
+                    type: string
+                aroundDate:
+                    type: string
+                fromLabel:
+                    type: string
+                descending:
+                    type: boolean
+                page:
+                    type: integer
+                    format: int32
+        utils.v1.SortRequest:
+            type: object
+            properties:
+                field:
+                    type: string
+                descending:
+                    type: boolean
 tags:
+    - name: BffIam
     - name: BffMedia
