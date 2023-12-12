@@ -8,6 +8,7 @@ package bff_cal_mobile_v1
 
 import (
 	context "context"
+	v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -26,7 +27,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BffMediaClient interface {
-	UploadMedia(ctx context.Context, in *UploadMediaRequest, opts ...grpc.CallOption) (*MediaReply, error)
+	UploadMedia(ctx context.Context, in *v1.UploadMediaRequest, opts ...grpc.CallOption) (*v1.MediaReply, error)
 }
 
 type bffMediaClient struct {
@@ -37,8 +38,8 @@ func NewBffMediaClient(cc grpc.ClientConnInterface) BffMediaClient {
 	return &bffMediaClient{cc}
 }
 
-func (c *bffMediaClient) UploadMedia(ctx context.Context, in *UploadMediaRequest, opts ...grpc.CallOption) (*MediaReply, error) {
-	out := new(MediaReply)
+func (c *bffMediaClient) UploadMedia(ctx context.Context, in *v1.UploadMediaRequest, opts ...grpc.CallOption) (*v1.MediaReply, error) {
+	out := new(v1.MediaReply)
 	err := c.cc.Invoke(ctx, BffMedia_UploadMedia_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -50,7 +51,7 @@ func (c *bffMediaClient) UploadMedia(ctx context.Context, in *UploadMediaRequest
 // All implementations must embed UnimplementedBffMediaServer
 // for forward compatibility
 type BffMediaServer interface {
-	UploadMedia(context.Context, *UploadMediaRequest) (*MediaReply, error)
+	UploadMedia(context.Context, *v1.UploadMediaRequest) (*v1.MediaReply, error)
 	mustEmbedUnimplementedBffMediaServer()
 }
 
@@ -58,7 +59,7 @@ type BffMediaServer interface {
 type UnimplementedBffMediaServer struct {
 }
 
-func (UnimplementedBffMediaServer) UploadMedia(context.Context, *UploadMediaRequest) (*MediaReply, error) {
+func (UnimplementedBffMediaServer) UploadMedia(context.Context, *v1.UploadMediaRequest) (*v1.MediaReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UploadMedia not implemented")
 }
 func (UnimplementedBffMediaServer) mustEmbedUnimplementedBffMediaServer() {}
@@ -75,7 +76,7 @@ func RegisterBffMediaServer(s grpc.ServiceRegistrar, srv BffMediaServer) {
 }
 
 func _BffMedia_UploadMedia_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(UploadMediaRequest)
+	in := new(v1.UploadMediaRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -87,7 +88,7 @@ func _BffMedia_UploadMedia_Handler(srv interface{}, ctx context.Context, dec fun
 		FullMethod: BffMedia_UploadMedia_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffMediaServer).UploadMedia(ctx, req.(*UploadMediaRequest))
+		return srv.(BffMediaServer).UploadMedia(ctx, req.(*v1.UploadMediaRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

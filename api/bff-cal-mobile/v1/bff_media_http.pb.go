@@ -10,6 +10,7 @@ import (
 	context "context"
 	http "github.com/go-kratos/kratos/v2/transport/http"
 	binding "github.com/go-kratos/kratos/v2/transport/http/binding"
+	v1 "gitlab.calendaria.team/services/media/api/media/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -22,7 +23,7 @@ const _ = http.SupportPackageIsVersion1
 const OperationBffMediaUploadMedia = "/bff_cal_mobile.v1.BffMedia/UploadMedia"
 
 type BffMediaHTTPServer interface {
-	UploadMedia(context.Context, *UploadMediaRequest) (*MediaReply, error)
+	UploadMedia(context.Context, *v1.UploadMediaRequest) (*v1.MediaReply, error)
 }
 
 func RegisterBffMediaHTTPServer(s *http.Server, srv BffMediaHTTPServer) {
@@ -32,7 +33,7 @@ func RegisterBffMediaHTTPServer(s *http.Server, srv BffMediaHTTPServer) {
 
 func _BffMedia_UploadMedia0_HTTP_Handler(srv BffMediaHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in UploadMediaRequest
+		var in v1.UploadMediaRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -41,19 +42,19 @@ func _BffMedia_UploadMedia0_HTTP_Handler(srv BffMediaHTTPServer) func(ctx http.C
 		}
 		http.SetOperation(ctx, OperationBffMediaUploadMedia)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UploadMedia(ctx, req.(*UploadMediaRequest))
+			return srv.UploadMedia(ctx, req.(*v1.UploadMediaRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
 			return err
 		}
-		reply := out.(*MediaReply)
+		reply := out.(*v1.MediaReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 type BffMediaHTTPClient interface {
-	UploadMedia(ctx context.Context, req *UploadMediaRequest, opts ...http.CallOption) (rsp *MediaReply, err error)
+	UploadMedia(ctx context.Context, req *v1.UploadMediaRequest, opts ...http.CallOption) (rsp *v1.MediaReply, err error)
 }
 
 type BffMediaHTTPClientImpl struct {
@@ -64,8 +65,8 @@ func NewBffMediaHTTPClient(client *http.Client) BffMediaHTTPClient {
 	return &BffMediaHTTPClientImpl{client}
 }
 
-func (c *BffMediaHTTPClientImpl) UploadMedia(ctx context.Context, in *UploadMediaRequest, opts ...http.CallOption) (*MediaReply, error) {
-	var out MediaReply
+func (c *BffMediaHTTPClientImpl) UploadMedia(ctx context.Context, in *v1.UploadMediaRequest, opts ...http.CallOption) (*v1.MediaReply, error) {
+	var out v1.MediaReply
 	pattern := "/v1/media"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffMediaUploadMedia))
