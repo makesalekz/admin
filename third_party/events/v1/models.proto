@@ -3,7 +3,7 @@ syntax = "proto3";
 package events.v1;
 
 import "iam/v1/models.proto";
-import "media/v1/media.proto";
+import "media/v1/models.proto";
 import "errors/errors.proto";
 
 option go_package = "gitlab.calendaria.team/services/events/api/events/v1;events_v1";
