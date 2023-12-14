@@ -93,11 +93,13 @@ func NewHTTPServer(
 				contentType = r.Header.Get("Content-Type")
 			}
 
-			v.(*media_v1.UploadMediaRequest).FileName = r.Header.Get("X-File-Name")
-			v.(*media_v1.UploadMediaRequest).FilePath = r.Header.Get("X-File-Path")
-			v.(*media_v1.UploadMediaRequest).Content = &httpbody.HttpBody{
-				ContentType: contentType,
-				Data:        file,
+			if _, ok := v.(*media_v1.UploadMediaRequest); ok {
+				v.(*media_v1.UploadMediaRequest).FileName = r.Header.Get("X-File-Name")
+				v.(*media_v1.UploadMediaRequest).FilePath = r.Header.Get("X-File-Path")
+				v.(*media_v1.UploadMediaRequest).Content = &httpbody.HttpBody{
+					ContentType: contentType,
+					Data:        file,
+				}
 			}
 			return nil
 		}),
