@@ -9,11 +9,6 @@ import (
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 )
 
-type ContactItem struct {
-	Contact *contacts_v1.Contact
-	User    *iam_v1.UserShort
-}
-
 type BffContactsUseCase struct {
 	iam      *data.IamRemote
 	contacts *data.ContactsRemote
@@ -30,14 +25,14 @@ func NewBffContactsUseCase(
 	}, nil
 }
 
-func (uc *BffContactsUseCase) createContactItems(ctx context.Context, contacts []*contacts_v1.Contact) ([]*ContactItem, error) {
-	contactItems := make([]*ContactItem, len(contacts))
+func (uc *BffContactsUseCase) createContactItems(ctx context.Context, contacts []*contacts_v1.Contact) ([]*v1.Contact, error) {
+	contactItems := make([]*v1.Contact, len(contacts))
 	usersIds := make([]int64, 0, len(contacts))
 	for i, contact := range contacts {
 		if contact.UserId != nil {
 			usersIds = append(usersIds, *contact.UserId)
 		}
-		contactItems[i] = &ContactItem{Contact: contact}
+		contactItems[i] = &v1.Contact{Contact: contact}
 	}
 
 	if len(usersIds) == 0 {
@@ -65,7 +60,7 @@ func (uc *BffContactsUseCase) createContactItems(ctx context.Context, contacts [
 	return contactItems, nil
 }
 
-func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1.ListContactsRequest) ([]*ContactItem, error) {
+func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1.ListContactsRequest) (*v1.ListContactsReply, error) {
 	contacts, err := uc.contacts.ListContacts(ctx, req)
 	if err != nil {
 		return nil, err
@@ -76,7 +71,10 @@ func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1
 		return nil, err
 	}
 
-	return contactItems, nil
+	return &v1.ListContactsReply{
+		Contacts: contactItems,
+		Paginate: contacts.Paginate,
+	}, nil
 }
 
 func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {
