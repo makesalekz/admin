@@ -11,8 +11,7 @@ import (
 
 type ContactItem struct {
 	Contact *contacts_v1.Contact
-
-	User *iam_v1.UserShort
+	User    *iam_v1.UserShort
 }
 
 type ContactsList struct {
