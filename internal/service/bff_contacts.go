@@ -26,10 +26,7 @@ func (s *BffContactsService) ListContacts(ctx context.Context, req *contacts_v1.
 		return nil, err
 	}
 
-	return &v1.ListContactsReply{
-		Contacts: replyContacts(contacts.Contacts),
-		Paginate: contacts.Paginate,
-	}, nil
+	return contacts, nil
 }
 
 func (s *BffContactsService) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {
@@ -84,15 +81,4 @@ func (s *BffContactsService) UpdateRelation(ctx context.Context, req *contacts_v
 	}
 
 	return relationReply, nil
-}
-
-func replyContacts(contacts []*biz.ContactItem) []*v1.Contact {
-	reply := make([]*v1.Contact, len(contacts))
-	for i, contact := range contacts {
-		reply[i] = &v1.Contact{
-			Contact: contact.Contact,
-			User:    contact.User,
-		}
-	}
-	return reply
 }
