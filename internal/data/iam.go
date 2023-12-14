@@ -26,28 +26,28 @@ func (r *IamRemote) GetUsersClient(ctx context.Context) (iam_v1.UsersClient, err
 	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewUsersClient).
 		SetEndpoint(r.conf.Discovery.Iam).
 		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *IamRemote) GetAuthClient(ctx context.Context) (iam_v1.AuthClient, error) {
 	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewAuthClient).
 		SetEndpoint(r.conf.Discovery.Iam).
 		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *IamRemote) GetSettingsClient(ctx context.Context) (iam_v1.SettingsClient, error) {
 	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewSettingsClient).
 		SetEndpoint(r.conf.Discovery.Iam).
 		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *IamRemote) GetPrivacyClient(ctx context.Context) (iam_v1.PrivacyClient, error) {
 	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewPrivacyClient).
 		SetEndpoint(r.conf.Discovery.Iam).
 		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *IamRemote) DeleteOwnProfile(ctx context.Context) error {

@@ -28,12 +28,6 @@ service Members {
       body: "*"
     };
   };
-  rpc LeaveChat (ChatRequest) returns (EmptyReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/leave"
-      body: "*"
-    };
-  };
   rpc KickMember (ChatMemberRequest) returns (EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/member/kick"

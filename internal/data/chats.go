@@ -25,14 +25,14 @@ func (r *ChatsRemote) GetChatsClient(ctx context.Context) (chats_v1.ChatsClient,
 	return dialer.NewDialerBuilder(r.dialer, chats_v1.NewChatsClient).
 		SetEndpoint(r.conf.Discovery.Chats).
 		SetTimeout(r.conf.Discovery.ChatsTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *ChatsRemote) GetMembersClient(ctx context.Context) (chats_v1.MembersClient, error) {
 	return dialer.NewDialerBuilder(r.dialer, chats_v1.NewMembersClient).
 		SetEndpoint(r.conf.Discovery.Chats).
 		SetTimeout(r.conf.Discovery.ChatsTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *ChatsRemote) GetDirectChatMembership(ctx context.Context, req *chats_v1.DirectChatMembershipRequest) (*chats_v1.MembershipReply, error) {

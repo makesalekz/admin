@@ -25,7 +25,7 @@ func (r *MediaRemote) GetClient(ctx context.Context) (media_v1.MediaServiceClien
 	return dialer.NewDialerBuilder(r.dialer, media_v1.NewMediaServiceClient).
 		SetEndpoint(r.conf.Discovery.Media).
 		SetTimeout(r.conf.Discovery.MediaTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *MediaRemote) UploadMedia(ctx context.Context, req *media_v1.UploadMediaRequest) (*media_v1.MediaReply, error) {

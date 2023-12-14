@@ -25,14 +25,14 @@ func (r *ContactsRemote) GetContactsClient(ctx context.Context) (contacts_v1.Con
 	return dialer.NewDialerBuilder(r.dialer, contacts_v1.NewContactsClient).
 		SetEndpoint(r.conf.Discovery.Contacts).
 		SetTimeout(r.conf.Discovery.ContactsTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *ContactsRemote) GetRelationClient(ctx context.Context) (contacts_v1.RelationsClient, error) {
 	return dialer.NewDialerBuilder(r.dialer, contacts_v1.NewRelationsClient).
 		SetEndpoint(r.conf.Discovery.Contacts).
 		SetTimeout(r.conf.Discovery.ContactsTimeout.AsDuration()).
-		Conn(ctx)
+		Conn(ctx, nil)
 }
 
 func (r *ContactsRemote) GetContact(ctx context.Context, req *contacts_v1.GetContactRequest) (*contacts_v1.GetContactReply, error) {

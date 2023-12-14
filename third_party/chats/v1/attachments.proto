@@ -17,7 +17,7 @@ service Attachments {
   };
   rpc ListAttachments (ListAttachmentsRequest) returns (ListAttachmentsReply) {
     option (google.api.http) = {
-      post: "/v1/chats/{chatId}/attachments/list"
+      post: "/v1/chats/{chatId}/attachments"
       body: "*"
     };
   };
@@ -30,7 +30,7 @@ message DeleteAttachmentReply {}
 
 message ListAttachmentsRequest {
   int64 chatId = 1;
-  string type = 2;
+  repeated string types = 2;
   PaginateRequest paginate = 3;
 }
 message ListAttachmentsReply {
