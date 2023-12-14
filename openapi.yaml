@@ -427,6 +427,9 @@ components:
                     type: string
                 role:
                     type: string
+                unreadCount:
+                    type: integer
+                    format: int32
                 isPinned:
                     type: boolean
                 isMuted:
@@ -434,6 +437,10 @@ components:
                 mutedTill:
                     type: string
                 archivedAt:
+                    type: string
+                firstMessageId:
+                    type: string
+                lastReadId:
                     type: string
                 autoSave:
                     type: boolean
@@ -558,30 +565,6 @@ components:
             properties:
                 phone:
                     type: string
-        iam.v1.CommonChat:
-            type: object
-            properties:
-                chatId:
-                    type: string
-                status:
-                    type: string
-                role:
-                    type: string
-                isPinned:
-                    type: boolean
-                isMuted:
-                    type: boolean
-                mutedTill:
-                    type: string
-                archivedAt:
-                    type: string
-                autoSave:
-                    type: boolean
-        iam.v1.Contact:
-            type: object
-            properties:
-                label:
-                    type: string
         iam.v1.GetUsersReply:
             type: object
             properties:
@@ -606,6 +589,10 @@ components:
                         type: string
                 search:
                     type: string
+                withRelation:
+                    type: boolean
+                withPrivacies:
+                    type: boolean
                 sort:
                     $ref: '#/components/schemas/utils.v1.SortRequest'
                 paginate:
@@ -708,18 +695,6 @@ components:
                     type: string
                 bioUpdatedAt:
                     type: string
-                contact:
-                    allOf:
-                        - $ref: '#/components/schemas/iam.v1.Contact'
-                    description: field contains contact info
-                relation:
-                    allOf:
-                        - $ref: '#/components/schemas/iam.v1.Relation'
-                    description: field contains relation info
-                commonChat:
-                    allOf:
-                        - $ref: '#/components/schemas/iam.v1.CommonChat'
-                    description: field contains commonChat info
         iam.v1.UserFullReply:
             type: object
             properties:
@@ -749,6 +724,12 @@ components:
                     type: string
                 lastLoginAt:
                     type: string
+                relation:
+                    $ref: '#/components/schemas/iam.v1.Relation'
+                privacies:
+                    type: object
+                    additionalProperties:
+                        type: string
         media.v1.Media:
             type: object
             properties:

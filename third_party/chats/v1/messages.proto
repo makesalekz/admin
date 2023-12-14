@@ -11,7 +11,7 @@ option java_multiple_files = true;
 option java_package = "chats.v1";
 
 service Messages {
-  rpc SendMessage (SendMessageRequest) returns (SendMessageReply) {
+  rpc SendMessage (SendMessageRequest) returns (MessageReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/messages"
       body: "*"
@@ -28,9 +28,9 @@ service Messages {
       delete: "/v1/chats/messages/{messageId}"
     };
   };
-  rpc DoActionOnMessage (MessageActionRequest) returns (EmptyReply) {
+  rpc DoActionOnMessage (MessageActionRequest) returns (MessageReply) {
     option (google.api.http) = {
-      put: "/v1/chats/messages/{messageId}/{action}"
+      put: "/v1/chats/messages/{messageId}/action"
       body: "*"
     };
   };
@@ -42,14 +42,14 @@ message SendMessageRequest {
   string text = 3;
   optional int64 replyTo = 4;
   optional int64 eventId = 5;
-  optional int64  contactId = 6;
+  optional int64 contactId = 6;
   repeated int64 mediaIds = 7;
   optional LocationDto location = 8;
   repeated MessageAdditions additions = 9;
 }
-message SendMessageReply {
+message MessageReply {
   Message message = 1;
-  iam.v1.UserShort user = 2;
+  repeated iam.v1.UserShort users = 2;
 }
 
 message ListMessagesRequest {

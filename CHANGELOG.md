@@ -9,6 +9,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [0.3.1] - 14-12-2023
 
+### Changed
+- Updated dependencies, iam and utils
+
+## [0.3.1] - 14-12-2023
+
 ### Fixed
 - Fixed bug of trying to transfrom request into MediaUploadRequest
 
