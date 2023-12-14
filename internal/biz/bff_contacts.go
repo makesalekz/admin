@@ -11,7 +11,13 @@ import (
 
 type ContactItem struct {
 	Contact *contacts_v1.Contact
-	User    *iam_v1.UserShort
+
+	User *iam_v1.UserShort
+}
+
+type ContactsList struct {
+	Contacts []*ContactItem
+	Paginate *contacts_v1.PaginateReply
 }
 
 type BffContactsUseCase struct {
@@ -65,7 +71,7 @@ func (uc *BffContactsUseCase) createContactItems(ctx context.Context, contacts [
 	return contactItems, nil
 }
 
-func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1.ListContactsRequest) ([]*ContactItem, error) {
+func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1.ListContactsRequest) (*ContactsList, error) {
 	contacts, err := uc.contacts.ListContacts(ctx, req)
 	if err != nil {
 		return nil, err
@@ -76,7 +82,10 @@ func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1
 		return nil, err
 	}
 
-	return contactItems, nil
+	return &ContactsList{
+		Contacts: contactItems,
+		Paginate: contacts.Paginate,
+	}, nil
 }
 
 func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {

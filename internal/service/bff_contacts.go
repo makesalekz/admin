@@ -27,7 +27,8 @@ func (s *BffContactsService) ListContacts(ctx context.Context, req *contacts_v1.
 	}
 
 	return &v1.ListContactsReply{
-		Contacts: replyContacts(contacts),
+		Contacts: replyContacts(contacts.Contacts),
+		Paginate: contacts.Paginate,
 	}, nil
 }
 
