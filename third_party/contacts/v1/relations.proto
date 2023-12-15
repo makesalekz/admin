@@ -11,7 +11,7 @@ option java_multiple_files = true;
 option java_package = "contacts.v1";
 
 service Relations {
-  rpc GetBlockedUsers(EmptyRequest) returns (BlockedUsersReply){
+  rpc GetBlockedUsers(UserRequest) returns (UsersReply){
     option (google.api.http) = {
       get: "/v1/contacts/users/blocked/list"
     };
@@ -23,6 +23,7 @@ service Relations {
     };
   }
 
+  rpc GetBlockingUsers(UserRequest) returns (UsersReply);
   rpc GetRelations(GetRelationsRequest) returns (UserRelationsReply);
 }
 
@@ -31,7 +32,11 @@ message RelationUserRequest {
   string action = 2;
 }
 
-message BlockedUsersReply {
+message UserRequest {
+  int64 userId = 1;
+}
+
+message UsersReply {
   repeated iam.v1.UserShort users = 1;
 }
 

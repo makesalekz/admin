@@ -120,6 +120,8 @@ message UserFullReply {
 	optional Relation relation = 3;
 	// field contains commonChat info
 	optional chats.v1.Membership commonChat = 4;
+
+	repeated iam.v1.TenantShort tenants = 5;
 }
 
 message ContactForIam {

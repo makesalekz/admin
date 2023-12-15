@@ -36,7 +36,10 @@ func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.EmptyRe
 		return nil, err
 	}
 
-	return &v1.UserFullReply{User: user.User}, nil
+	return &v1.UserFullReply{
+		User:    user.User,
+		Tenants: user.Tenants,
+	}, nil
 }
 
 func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {

@@ -133,7 +133,7 @@ func (r *ContactsRemote) UpdateRelation(ctx context.Context, req *contacts_v1.Re
 	return relationReply, nil
 }
 
-func (r *ContactsRemote) GetBlockedUsers(ctx context.Context, req *contacts_v1.EmptyRequest) (*contacts_v1.BlockedUsersReply, error) {
+func (r *ContactsRemote) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*contacts_v1.UsersReply, error) {
 	relationsClient, err := r.GetRelationClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
