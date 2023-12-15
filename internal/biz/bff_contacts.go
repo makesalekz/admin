@@ -85,7 +85,7 @@ func (uc *BffContactsUseCase) DeleteContact(ctx context.Context, req *contacts_v
 	return uc.contacts.DeleteContact(ctx, req)
 }
 
-func (uc *BffContactsUseCase) GetBlockedUsers(ctx context.Context, req *contacts_v1.EmptyRequest) (*contacts_v1.BlockedUsersReply, error) {
+func (uc *BffContactsUseCase) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*contacts_v1.UsersReply, error) {
 	return uc.contacts.GetBlockedUsers(ctx, req)
 }
 

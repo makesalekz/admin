@@ -10,7 +10,7 @@ require (
 	github.com/google/wire v0.5.0
 	github.com/prometheus/client_golang v1.17.0
 	gitlab.calendaria.team/services/chats v0.2.2
-	gitlab.calendaria.team/services/contacts v0.2.0
+	gitlab.calendaria.team/services/contacts v0.3.0
 	gitlab.calendaria.team/services/iam v1.0.0
 	gitlab.calendaria.team/services/media v1.0.0
 	gitlab.calendaria.team/services/utils v0.0.5

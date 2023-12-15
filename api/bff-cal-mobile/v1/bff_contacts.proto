@@ -47,7 +47,7 @@ service BffContacts {
 			body: "*"
     };
   };
-  rpc GetBlockedUsers(contacts.v1.EmptyRequest) returns (contacts.v1.BlockedUsersReply){
+  rpc GetBlockedUsers(contacts.v1.UserRequest) returns (contacts.v1.UsersReply){
     option (google.api.http) = {
       get: "/v1/contacts/users/blocked/list"
     };

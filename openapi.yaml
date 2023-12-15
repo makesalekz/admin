@@ -123,13 +123,18 @@ paths:
             tags:
                 - BffContacts
             operationId: BffContacts_GetBlockedUsers
+            parameters:
+                - name: userId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/contacts.v1.BlockedUsersReply'
+                                $ref: '#/components/schemas/contacts.v1.UsersReply'
     /v1/contacts/users/{userId}/action:
         put:
             tags:
@@ -418,6 +423,10 @@ components:
                     allOf:
                         - $ref: '#/components/schemas/chats.v1.Membership'
                     description: field contains commonChat info
+                tenants:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.TenantShort'
         chats.v1.Membership:
             type: object
             properties:
@@ -444,13 +453,6 @@ components:
                     type: string
                 autoSave:
                     type: boolean
-        contacts.v1.BlockedUsersReply:
-            type: object
-            properties:
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
         contacts.v1.Contact:
             type: object
             properties:
@@ -548,6 +550,13 @@ components:
                     type: string
                 label:
                     type: string
+        contacts.v1.UsersReply:
+            type: object
+            properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
         iam.v1.AuthByCodeRequest:
             type: object
             properties:

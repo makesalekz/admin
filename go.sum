@@ -326,8 +326,8 @@ github.com/yuin/goldmark v1.3.5/go.mod h1:mwnBkeHKe2W/ZEtQ+71ViKU8L12m81fl3OWwC1
 github.com/yuin/goldmark v1.4.13/go.mod h1:6yULJ656Px+3vBD8DxQVa3kxgyrAnzto9xy5taEt/CY=
 gitlab.calendaria.team/services/chats v0.2.2 h1:9vB9424ipnePrPr0XvcGhdZhjyd9qvIkIbtWfZqKMwM=
 gitlab.calendaria.team/services/chats v0.2.2/go.mod h1:tGAV7zrIOjW6/MRfTGL2e8FMHSttlGKWD9w2oE/knao=
-gitlab.calendaria.team/services/contacts v0.2.0 h1:cTr8GN21K4V6KX6yMx8oPavJHmcJJEznd4k4RQzI1NA=
-gitlab.calendaria.team/services/contacts v0.2.0/go.mod h1:a6Ni6zrk5U4AbwJ8uHWjiFTFJUOV7L4cG6GGvPUGjbs=
+gitlab.calendaria.team/services/contacts v0.3.0 h1:f1Vzhiz+ex+5OgKGPGXcFxqqqkcJ46JaOYS/XSqFzxc=
+gitlab.calendaria.team/services/contacts v0.3.0/go.mod h1:MD5s7FoaSvoFmUoH4xS+vh1RNxchoDzbzJjGpusU4Q0=
 gitlab.calendaria.team/services/events v0.1.0 h1:Dl50D9jA7uqadoIB6JKdEhiJ5R1lu4G+wzSbYbtTdDM=
 gitlab.calendaria.team/services/events v0.1.0/go.mod h1:npYBDcifqrloGDUmmdwvfKdbN3O93UShZ8fBN5V7+XY=
 gitlab.calendaria.team/services/iam v1.0.0 h1:n+8BLRs7MeWgtEV/uSjSxI8hJQZVVqjY76K6KAmzc6E=

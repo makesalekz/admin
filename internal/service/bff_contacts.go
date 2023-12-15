@@ -65,7 +65,7 @@ func (s *BffContactsService) UpdateContact(ctx context.Context, req *contacts_v1
 	return contactReply, nil
 }
 
-func (s *BffContactsService) GetBlockedUsers(ctx context.Context, req *contacts_v1.EmptyRequest) (*contacts_v1.BlockedUsersReply, error) {
+func (s *BffContactsService) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*contacts_v1.UsersReply, error) {
 	blockedUsers, err := s.uc.GetBlockedUsers(ctx, req)
 	if err != nil {
 		return nil, err
