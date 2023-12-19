@@ -9,6 +9,7 @@ package bff_cal_mobile_v1
 import (
 	context "context"
 	v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
+	v11 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -33,9 +34,9 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BffContactsClient interface {
-	CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
-	UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
-	DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	// ListContacts
 	// Request: pagination request and query
 	ListContacts(ctx context.Context, in *v1.ListContactsRequest, opts ...grpc.CallOption) (*ListContactsReply, error)
@@ -44,7 +45,7 @@ type BffContactsClient interface {
 	// Returns: list of labels which user has in our contacts, including the empty ones
 	GetLabelsByUserId(ctx context.Context, in *v1.GetLabelsByUserIdRequest, opts ...grpc.CallOption) (*v1.GetLabelsByUserIdResponse, error)
 	GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...grpc.CallOption) (*v1.UsersReply, error)
-	UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 }
 
 type bffContactsClient struct {
@@ -55,8 +56,8 @@ func NewBffContactsClient(cc grpc.ClientConnInterface) BffContactsClient {
 	return &bffContactsClient{cc}
 }
 
-func (c *bffContactsClient) CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffContactsClient) CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffContacts_CreateContacts_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -64,8 +65,8 @@ func (c *bffContactsClient) CreateContacts(ctx context.Context, in *v1.CreateCon
 	return out, nil
 }
 
-func (c *bffContactsClient) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffContactsClient) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffContacts_UpdateContact_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -73,8 +74,8 @@ func (c *bffContactsClient) UpdateContact(ctx context.Context, in *v1.UpdateCont
 	return out, nil
 }
 
-func (c *bffContactsClient) DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffContactsClient) DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffContacts_DeleteContact_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -109,8 +110,8 @@ func (c *bffContactsClient) GetBlockedUsers(ctx context.Context, in *v1.UserRequ
 	return out, nil
 }
 
-func (c *bffContactsClient) UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffContactsClient) UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffContacts_UpdateRelation_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -122,9 +123,9 @@ func (c *bffContactsClient) UpdateRelation(ctx context.Context, in *v1.RelationU
 // All implementations must embed UnimplementedBffContactsServer
 // for forward compatibility
 type BffContactsServer interface {
-	CreateContacts(context.Context, *v1.CreateContactsRequest) (*v1.EmptyReply, error)
-	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v1.EmptyReply, error)
-	DeleteContact(context.Context, *v1.DeleteContactRequest) (*v1.EmptyReply, error)
+	CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error)
+	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v11.EmptyReply, error)
+	DeleteContact(context.Context, *v1.DeleteContactRequest) (*v11.EmptyReply, error)
 	// ListContacts
 	// Request: pagination request and query
 	ListContacts(context.Context, *v1.ListContactsRequest) (*ListContactsReply, error)
@@ -133,7 +134,7 @@ type BffContactsServer interface {
 	// Returns: list of labels which user has in our contacts, including the empty ones
 	GetLabelsByUserId(context.Context, *v1.GetLabelsByUserIdRequest) (*v1.GetLabelsByUserIdResponse, error)
 	GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error)
-	UpdateRelation(context.Context, *v1.RelationUserRequest) (*v1.EmptyReply, error)
+	UpdateRelation(context.Context, *v1.RelationUserRequest) (*v11.EmptyReply, error)
 	mustEmbedUnimplementedBffContactsServer()
 }
 
@@ -141,13 +142,13 @@ type BffContactsServer interface {
 type UnimplementedBffContactsServer struct {
 }
 
-func (UnimplementedBffContactsServer) CreateContacts(context.Context, *v1.CreateContactsRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffContactsServer) CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateContacts not implemented")
 }
-func (UnimplementedBffContactsServer) UpdateContact(context.Context, *v1.UpdateContactRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffContactsServer) UpdateContact(context.Context, *v1.UpdateContactRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateContact not implemented")
 }
-func (UnimplementedBffContactsServer) DeleteContact(context.Context, *v1.DeleteContactRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffContactsServer) DeleteContact(context.Context, *v1.DeleteContactRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteContact not implemented")
 }
 func (UnimplementedBffContactsServer) ListContacts(context.Context, *v1.ListContactsRequest) (*ListContactsReply, error) {
@@ -159,7 +160,7 @@ func (UnimplementedBffContactsServer) GetLabelsByUserId(context.Context, *v1.Get
 func (UnimplementedBffContactsServer) GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBlockedUsers not implemented")
 }
-func (UnimplementedBffContactsServer) UpdateRelation(context.Context, *v1.RelationUserRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffContactsServer) UpdateRelation(context.Context, *v1.RelationUserRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateRelation not implemented")
 }
 func (UnimplementedBffContactsServer) mustEmbedUnimplementedBffContactsServer() {}

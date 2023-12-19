@@ -42,7 +42,7 @@ const (
 type BffIamClient interface {
 	// GetOwnProfile
 	// This is self explanotory, returns own profile
-	GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*UserFullReply, error)
+	GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error)
 	// UpdateOwnProfile
 	// This is self explanotory, update own profile
 	UpdateOwnProfile(ctx context.Context, in *v11.UpdateOwnProfileRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error)
@@ -84,8 +84,8 @@ func NewBffIamClient(cc grpc.ClientConnInterface) BffIamClient {
 	return &bffIamClient{cc}
 }
 
-func (c *bffIamClient) GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*UserFullReply, error) {
-	out := new(UserFullReply)
+func (c *bffIamClient) GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error) {
+	out := new(v11.UserFullReply)
 	err := c.cc.Invoke(ctx, BffIam_GetOwnProfile_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -207,7 +207,7 @@ func (c *bffIamClient) RefreshToken(ctx context.Context, in *v11.TenantRequest, 
 type BffIamServer interface {
 	// GetOwnProfile
 	// This is self explanotory, returns own profile
-	GetOwnProfile(context.Context, *v1.EmptyRequest) (*UserFullReply, error)
+	GetOwnProfile(context.Context, *v1.EmptyRequest) (*v11.UserFullReply, error)
 	// UpdateOwnProfile
 	// This is self explanotory, update own profile
 	UpdateOwnProfile(context.Context, *v11.UpdateOwnProfileRequest) (*v11.UserFullReply, error)
@@ -246,7 +246,7 @@ type BffIamServer interface {
 type UnimplementedBffIamServer struct {
 }
 
-func (UnimplementedBffIamServer) GetOwnProfile(context.Context, *v1.EmptyRequest) (*UserFullReply, error) {
+func (UnimplementedBffIamServer) GetOwnProfile(context.Context, *v1.EmptyRequest) (*v11.UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetOwnProfile not implemented")
 }
 func (UnimplementedBffIamServer) UpdateOwnProfile(context.Context, *v11.UpdateOwnProfileRequest) (*v11.UserFullReply, error) {

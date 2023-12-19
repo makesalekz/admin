@@ -6,6 +6,7 @@ import (
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
+	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	"gitlab.calendaria.team/services/utils/v1/dialer"
 )
 
@@ -49,7 +50,7 @@ func (r *ContactsRemote) GetContact(ctx context.Context, req *contacts_v1.GetCon
 	return contactReply, nil
 }
 
-func (r *ContactsRemote) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {
+func (r *ContactsRemote) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*utils_v1.EmptyReply, error) {
 	contactClient, err := r.GetContactsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
@@ -63,7 +64,7 @@ func (r *ContactsRemote) CreateContacts(ctx context.Context, req *contacts_v1.Cr
 	return contactReply, nil
 }
 
-func (r *ContactsRemote) DeleteContact(ctx context.Context, req *contacts_v1.DeleteContactRequest) (*contacts_v1.EmptyReply, error) {
+func (r *ContactsRemote) DeleteContact(ctx context.Context, req *contacts_v1.DeleteContactRequest) (*utils_v1.EmptyReply, error) {
 	contactClient, err := r.GetContactsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
@@ -91,7 +92,7 @@ func (r *ContactsRemote) ListContacts(ctx context.Context, req *contacts_v1.List
 	return contactReply, nil
 }
 
-func (r *ContactsRemote) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.EmptyReply, error) {
+func (r *ContactsRemote) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*utils_v1.EmptyReply, error) {
 	contactClient, err := r.GetContactsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
@@ -119,7 +120,21 @@ func (r *ContactsRemote) GetLabelsByUserId(ctx context.Context, req *contacts_v1
 	return labels, nil
 }
 
-func (r *ContactsRemote) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*contacts_v1.EmptyReply, error) {
+func (r *ContactsRemote) GetContacts(ctx context.Context, req *contacts_v1.GetContactsRequest) (*contacts_v1.GetContactsReply, error) {
+	contactClient, err := r.GetContactsClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
+
+	contacts, err := contactClient.GetContacts(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return contacts, nil
+}
+
+func (r *ContactsRemote) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*utils_v1.EmptyReply, error) {
 	relationsClient, err := r.GetRelationClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())

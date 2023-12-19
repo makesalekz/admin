@@ -6,6 +6,7 @@ import (
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
+	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
 type BffContactsService struct {
@@ -29,7 +30,7 @@ func (s *BffContactsService) ListContacts(ctx context.Context, req *contacts_v1.
 	return contacts, nil
 }
 
-func (s *BffContactsService) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {
+func (s *BffContactsService) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*utils_v1.EmptyReply, error) {
 	contact, err := s.uc.CreateContacts(ctx, req)
 	if err != nil {
 		return nil, err
@@ -38,7 +39,7 @@ func (s *BffContactsService) CreateContacts(ctx context.Context, req *contacts_v
 	return contact, nil
 }
 
-func (s *BffContactsService) DeleteContact(ctx context.Context, req *contacts_v1.DeleteContactRequest) (*contacts_v1.EmptyReply, error) {
+func (s *BffContactsService) DeleteContact(ctx context.Context, req *contacts_v1.DeleteContactRequest) (*utils_v1.EmptyReply, error) {
 	contact, err := s.uc.DeleteContact(ctx, req)
 	if err != nil {
 		return nil, err
@@ -56,7 +57,7 @@ func (s *BffContactsService) GetLabelsByUserId(ctx context.Context, req *contact
 	return contactReply, nil
 }
 
-func (s *BffContactsService) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.EmptyReply, error) {
+func (s *BffContactsService) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*utils_v1.EmptyReply, error) {
 	contactReply, err := s.uc.UpdateContact(ctx, req)
 	if err != nil {
 		return nil, err
@@ -74,7 +75,7 @@ func (s *BffContactsService) GetBlockedUsers(ctx context.Context, req *contacts_
 	return blockedUsers, nil
 }
 
-func (s *BffContactsService) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*contacts_v1.EmptyReply, error) {
+func (s *BffContactsService) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*utils_v1.EmptyReply, error) {
 	relationReply, err := s.uc.UpdateRelation(ctx, req)
 	if err != nil {
 		return nil, err

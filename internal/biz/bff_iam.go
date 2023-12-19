@@ -12,14 +12,6 @@ import (
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
-type UserItem struct {
-	*iam_v1.User
-
-	Relation   *contacts_v1.Relation
-	Contact    *v1.ContactForIam
-	CommonChat *chats_v1.Membership
-}
-
 // BffUseCase is a Greeter usecase.
 type BffIamUseCase struct {
 	iam      *data.IamRemote
@@ -70,7 +62,7 @@ func (uc *BffIamUseCase) getChatMembership(ctx context.Context, userId int64) (*
 	return chatMembership.GetMembership(), nil
 }
 
-func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserItem) error {
+func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*v1.UserFullReply) error {
 	userIds := make([]int64, len(users))
 	for i, user := range users {
 		userIds[i] = user.User.Id
@@ -100,7 +92,7 @@ func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserIte
 			continue
 		}
 
-		user.Relation = &contacts_v1.Relation{
+		user.Relation = &v1.Relation{
 			IsBlocked: relation.GetIsBlocked(),
 			IsMuted:   relation.GetIsMuted(),
 		}
@@ -109,14 +101,15 @@ func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*UserIte
 	return nil
 }
 
-func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*UserItem, error) {
+func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*v1.UserFullReply, error) {
 	user, err := uc.iam.GetUserFull(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	replyUser := &UserItem{
-		User: user.GetUser(),
+	replyUser := &v1.UserFullReply{
+		User:    user.GetUser(),
+		Tenants: user.Tenants,
 	}
 
 	contactLabel, err := uc.getUserContactLabel(ctx, user.User.Id)

@@ -35,4 +35,8 @@ message Discovery {
   google.protobuf.Duration contacts_timeout = 6;
   string chats = 7;
   google.protobuf.Duration chats_timeout = 8;
+  string notifications = 9;
+  google.protobuf.Duration notifications_timeout = 10;
+  string events = 11;
+  google.protobuf.Duration events_timeout = 12;
 }

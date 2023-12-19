@@ -18,7 +18,7 @@ option java_package = "bff_cal_mobile.v1";
 service BffIam {
 	// GetOwnProfile  
 	// This is self explanotory, returns own profile
-	rpc GetOwnProfile (utils.v1.EmptyRequest) returns (UserFullReply) {
+	rpc GetOwnProfile (utils.v1.EmptyRequest) returns (iam.v1.UserFullReply) {
 		option (google.api.http) = {
 			get: "/v1/users/me"
 		};

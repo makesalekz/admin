@@ -7,6 +7,7 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
+	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
 type BffContactsUseCase struct {
@@ -77,11 +78,11 @@ func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1
 	}, nil
 }
 
-func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*contacts_v1.EmptyReply, error) {
+func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*utils_v1.EmptyReply, error) {
 	return uc.contacts.CreateContacts(ctx, req)
 }
 
-func (uc *BffContactsUseCase) DeleteContact(ctx context.Context, req *contacts_v1.DeleteContactRequest) (*contacts_v1.EmptyReply, error) {
+func (uc *BffContactsUseCase) DeleteContact(ctx context.Context, req *contacts_v1.DeleteContactRequest) (*utils_v1.EmptyReply, error) {
 	return uc.contacts.DeleteContact(ctx, req)
 }
 
@@ -93,10 +94,10 @@ func (uc *BffContactsUseCase) GetLabelsByUserId(ctx context.Context, req *contac
 	return uc.contacts.GetLabelsByUserId(ctx, req)
 }
 
-func (uc *BffContactsUseCase) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.EmptyReply, error) {
+func (uc *BffContactsUseCase) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*utils_v1.EmptyReply, error) {
 	return uc.contacts.UpdateContact(ctx, req)
 }
 
-func (uc *BffContactsUseCase) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*contacts_v1.EmptyReply, error) {
+func (uc *BffContactsUseCase) UpdateRelation(ctx context.Context, req *contacts_v1.RelationUserRequest) (*utils_v1.EmptyReply, error) {
 	return uc.contacts.UpdateRelation(ctx, req)
 }
