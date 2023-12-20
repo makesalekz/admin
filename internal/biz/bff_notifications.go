@@ -32,62 +32,6 @@ func NewBffNotificaionsUseCase(
 	}, nil
 }
 
-func (uc *BffNotificationsUseCase) getContacts(
-	ctx context.Context,
-	notifications []*notifications_v1.Notification,
-) ([]*contacts_v1.Contact, error) {
-	contactsIds := make(map[int64]struct{})
-	for _, notification := range notifications {
-		if notification == nil {
-			continue
-		}
-		if notification.ContactId == 0 {
-			continue
-		}
-
-		contactsIds[notification.ContactId] = struct{}{}
-	}
-
-	replyContacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: maps.Keys(contactsIds)})
-	if err != nil {
-		if contacts_v1.IsNotFound(err) {
-			return nil, nil
-		}
-
-		return nil, err
-	}
-
-	return replyContacts.GetContacts(), nil
-}
-
-func (uc *BffNotificationsUseCase) getEvents(
-	ctx context.Context,
-	notifications []*notifications_v1.Notification,
-) ([]*events_v1.Event, error) {
-	eventIds := make(map[int64]struct{})
-	for _, notification := range notifications {
-		if notification == nil {
-			continue
-		}
-		if notification.EventId == 0 {
-			continue
-		}
-
-		eventIds[notification.EventId] = struct{}{}
-	}
-
-	replyEvents, err := uc.events.GetEvents(ctx, &events_v1.GetEventsRequest{EventsIds: maps.Keys(eventIds)})
-	if err != nil {
-		if events_v1.IsEventNotFound(err) {
-			return nil, nil
-		}
-
-		return nil, err
-	}
-
-	return replyEvents.GetEvents(), nil
-}
-
 func (uc *BffNotificationsUseCase) ListNotifications(
 	ctx context.Context,
 	req *notifications_v1.ListNotificationsRequest,
@@ -97,20 +41,36 @@ func (uc *BffNotificationsUseCase) ListNotifications(
 		return nil, err
 	}
 
-	events, err := uc.getEvents(ctx, notifications.Notifications)
+	eventIds := make(map[int64]struct{})
+	contactsIds := make(map[int64]struct{})
+	for _, notification := range notifications.Notifications {
+		if notification == nil {
+			continue
+		}
+
+		if notification.ContactId != 0 {
+			contactsIds[notification.ContactId] = struct{}{}
+		}
+
+		if notification.EventId != 0 {
+			eventIds[notification.EventId] = struct{}{}
+		}
+	}
+
+	replyEvents, err := uc.events.GetEvents(ctx, &events_v1.GetEventsRequest{EventsIds: maps.Keys(eventIds)})
 	if err != nil {
 		return nil, err
 	}
 
-	contacts, err := uc.getContacts(ctx, notifications.Notifications)
+	replyContacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: maps.Keys(contactsIds)})
 	if err != nil {
 		return nil, err
 	}
 
 	return &v1.ListNotificationsReply{
 		Notifications: notifications.Notifications,
-		Events:        events,
-		Contacts:      contacts,
+		Events:        replyEvents.Events,
+		Contacts:      replyContacts.Contacts,
 		Paginate:      notifications.Paginate,
 	}, nil
 }

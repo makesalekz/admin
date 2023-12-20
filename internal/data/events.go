@@ -31,7 +31,7 @@ func (r *EventsRemote) GetEventsClient(ctx context.Context) (events_v1.EventsCli
 func (r *EventsRemote) GetEvents(ctx context.Context, req *events_v1.GetEventsRequest) (*events_v1.GetEventsReply, error) {
 	mediaClient, err := r.GetEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to media: %v", err)
+		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
 	}
 
 	replyEvents, err := mediaClient.GetEvents(ctx, req)
