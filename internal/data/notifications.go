@@ -44,6 +44,7 @@ func (r *NotificationsRemote) ListNotifications(
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to notifications: %v", err)
 	}
+	defer r.dialer.Close()
 
 	replyNotifications, err := notificationsClient.ListNotifications(ctx, req)
 	if err != nil {
@@ -61,6 +62,7 @@ func (r *NotificationsRemote) GetNotificationsCounters(
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to notifications: %v", err)
 	}
+	defer r.dialer.Close()
 
 	replyNotifications, err := notificationsClient.GetNotificationsCounters(ctx, req)
 	if err != nil {
@@ -78,6 +80,7 @@ func (r *NotificationsRemote) DoActionOnNotification(
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to notifications: %v", err)
 	}
+	defer r.dialer.Close()
 
 	replyNotifications, err := notificationsClient.DoActionOnNotification(ctx, req)
 	if err != nil {
@@ -95,6 +98,7 @@ func (r *NotificationsRemote) CreateFcmDevice(
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to notifications: %v", err)
 	}
+	defer r.dialer.Close()
 
 	replyNotifications, err := senderClient.CreateFcmDevice(ctx, req)
 	if err != nil {
@@ -112,6 +116,7 @@ func (r *NotificationsRemote) DeleteFcmDevice(
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to notifications: %v", err)
 	}
+	defer r.dialer.Close()
 
 	replyNotifications, err := senderClient.DeleteFcmDevice(ctx, req)
 	if err != nil {

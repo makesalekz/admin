@@ -336,8 +336,8 @@ gitlab.calendaria.team/services/media v1.0.0 h1:1bYdOBBJLS7NZQat1ka78D9RKAEJ1nrT
 gitlab.calendaria.team/services/media v1.0.0/go.mod h1:eQqMHGdTB4BaIqg4uxQ7xLgQVYxnElMuwUUCd6sntgo=
 gitlab.calendaria.team/services/notifications v0.1.1 h1:h25XyCwErU6AMVZWJSFyye+TAhTbcbpWK9wez7W+giY=
 gitlab.calendaria.team/services/notifications v0.1.1/go.mod h1:aGpvNZrfId9ccDA2d3wT30AKqk92i64Y8h+mGqB1mEQ=
-gitlab.calendaria.team/services/utils v0.0.6 h1:XV1pWUYEBmQiikH3JBCccxA/kPVUbh1AnlhAgg4/YhQ=
-gitlab.calendaria.team/services/utils v0.0.6/go.mod h1:4ZTX7fE6sXMLfvjUXctOf+fbo7NAaS96s0Wwsr1m5EQ=
+gitlab.calendaria.team/services/utils v0.0.7 h1:VXQrX67NB50BIFRYNy0yrerFjbBLMvhx3pGJasEH6+s=
+gitlab.calendaria.team/services/utils v0.0.7/go.mod h1:4ZTX7fE6sXMLfvjUXctOf+fbo7NAaS96s0Wwsr1m5EQ=
 go.opentelemetry.io/otel v1.0.0-RC1/go.mod h1:x9tRa9HK4hSSq7jf2TKbqFbtt58/TGk0f9XiEYISI1I=
 go.opentelemetry.io/otel v1.16.0 h1:Z7GVAX/UkAXPKsy94IU+i6thsQS4nb7LviLpnaNeW8s=
 go.opentelemetry.io/otel v1.16.0/go.mod h1:vl0h9NUa1D5s1nv3A5vZOYWn8av4K8Ml6JDeHrT/bx4=

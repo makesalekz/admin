@@ -14,7 +14,7 @@ require (
 	gitlab.calendaria.team/services/iam v1.0.0
 	gitlab.calendaria.team/services/media v1.0.0
 	gitlab.calendaria.team/services/notifications v0.1.1
-	gitlab.calendaria.team/services/utils v0.0.6
+	gitlab.calendaria.team/services/utils v0.0.7
 	go.uber.org/automaxprocs v1.5.3
 	golang.org/x/exp v0.0.0-20230905200255-921286631fa9
 	google.golang.org/genproto/googleapis/api v0.0.0-20231106174013-bbf56f31fb17

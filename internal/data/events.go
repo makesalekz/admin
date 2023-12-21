@@ -29,12 +29,13 @@ func (r *EventsRemote) GetEventsClient(ctx context.Context) (events_v1.EventsCli
 }
 
 func (r *EventsRemote) GetEvents(ctx context.Context, req *events_v1.GetEventsRequest) (*events_v1.GetEventsReply, error) {
-	mediaClient, err := r.GetEventsClient(ctx)
+	eventClient, err := r.GetEventsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
 	}
+	defer r.dialer.Close()
 
-	replyEvents, err := mediaClient.GetEvents(ctx, req)
+	replyEvents, err := eventClient.GetEvents(ctx, req)
 	if err != nil {
 		return nil, err
 	}
