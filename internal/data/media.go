@@ -33,6 +33,7 @@ func (r *MediaRemote) UploadMedia(ctx context.Context, req *media_v1.UploadMedia
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to media: %v", err)
 	}
+	defer r.dialer.Close()
 
 	replyMedia, err := mediaClient.UploadMedia(ctx, req)
 	if err != nil {

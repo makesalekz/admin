@@ -55,6 +55,7 @@ func (r *IamRemote) DeleteOwnProfile(ctx context.Context) error {
 	if err != nil {
 		return v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	_, err = userClient.DeleteOwnProfile(ctx, &utils_v1.EmptyRequest{})
 	if err != nil {
@@ -69,6 +70,7 @@ func (r *IamRemote) GetOwnProfile(ctx context.Context) (*iam_v1.UserFullReply, e
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	user, err := userClient.GetOwnProfile(ctx, &utils_v1.EmptyRequest{})
 	if err != nil {
@@ -83,6 +85,7 @@ func (r *IamRemote) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*i
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	user, err := userClient.GetUser(ctx, req)
 	if err != nil {
@@ -97,6 +100,7 @@ func (r *IamRemote) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	user, err := userClient.GetUserFull(ctx, req)
 	if err != nil {
@@ -111,6 +115,7 @@ func (r *IamRemote) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	users, err := userClient.GetUsers(ctx, req)
 	if err != nil {
@@ -125,6 +130,7 @@ func (r *IamRemote) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnP
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	user, err := userClient.UpdateOwnProfile(ctx, req)
 	if err != nil {
@@ -139,6 +145,7 @@ func (r *IamRemote) AuthByCode(ctx context.Context, req *iam_v1.AuthByCodeReques
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	token, err := authCient.AuthByCode(ctx, req)
 	if err != nil {
@@ -153,6 +160,7 @@ func (r *IamRemote) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhoneRequ
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	authReply, err := authCient.AuthByPhone(ctx, req)
 	if err != nil {
@@ -167,6 +175,7 @@ func (r *IamRemote) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	authReply, err := authCient.RefreshToken(ctx, req)
 	if err != nil {
@@ -181,6 +190,7 @@ func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) 
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	privacies, err := privacyClient.GetPrivacy(ctx, req)
 	if err != nil {
@@ -195,6 +205,7 @@ func (r *IamRemote) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyReques
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	privaciesReply, err := privacyClient.UpdatePrivacy(ctx, req)
 	if err != nil {
@@ -209,6 +220,7 @@ func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	settings, err := settingsClient.GetSettings(ctx, req)
 	if err != nil {
@@ -223,6 +235,7 @@ func (r *IamRemote) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequ
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	settingsReply, err := settingsClient.UpdateSettings(ctx, req)
 	if err != nil {

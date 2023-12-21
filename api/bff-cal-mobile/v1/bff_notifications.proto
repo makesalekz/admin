@@ -1,0 +1,53 @@
+syntax = "proto3";
+
+package bff_cal_mobile.v1;
+
+import "google/api/annotations.proto";
+import "notifications/v1/models.proto";
+import "notifications/v1/notifications.proto";
+import "notifications/v1/sender.proto";
+import "contacts/v1/models.proto";
+import "events/v1/models.proto";
+import "utils/v1/models.proto";
+
+option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
+option java_multiple_files = true;
+option java_package = "bff_cal_mobile.v1";
+
+service BffNotifications {
+    rpc ListNotifications (notifications.v1.ListNotificationsRequest) returns (ListNotificationsReply) {
+        option (google.api.http) = {
+            post: "/v1/notifications/list"
+            body: "*"
+        };
+    };
+    rpc GetNotificationsCounters(utils.v1.EmptyRequest) returns (notifications.v1.NotificationCountersReply){
+        option (google.api.http) = {
+            get: "/v1/notifications/counters"
+        };
+    };
+    rpc DoActionOnNotification(notifications.v1.DoActionOnNotificationRequest) returns (utils.v1.EmptyReply){
+        option (google.api.http) = {
+            post: "/v1/notifications/{notificationId}/action"
+            body: "*"
+        };
+    };
+    rpc CreateFcmDevice (notifications.v1.FcmDeviceRequest) returns (utils.v1.EmptyReply) {
+		option (google.api.http) = {
+			post: "/v1/notifications/fcm/devices"
+			body: "*"
+		};
+	};
+	rpc DeleteFcmDevice (notifications.v1.FcmDeviceRequest) returns (utils.v1.EmptyReply) {
+		option (google.api.http) = {
+			delete: "/v1/notifications/fcm/devices"
+		};
+	};
+}
+
+message ListNotificationsReply {
+	repeated notifications.v1.Notification notifications = 1;
+	repeated contacts.v1.Contact contacts = 2;
+	repeated events.v1.Event events = 3;
+	utils.v1.PaginateReply paginate = 4;
+}

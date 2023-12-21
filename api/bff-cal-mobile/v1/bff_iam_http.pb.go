@@ -50,7 +50,7 @@ type BffIamHTTPServer interface {
 	DeleteOwnProfile(context.Context, *v1.EmptyRequest) (*v1.EmptyReply, error)
 	// GetOwnProfile GetOwnProfile
 	// This is self explanotory, returns own profile
-	GetOwnProfile(context.Context, *v1.EmptyRequest) (*UserFullReply, error)
+	GetOwnProfile(context.Context, *v1.EmptyRequest) (*v11.UserFullReply, error)
 	GetPrivacy(context.Context, *v1.EmptyRequest) (*v11.PrivacyReply, error)
 	GetSettings(context.Context, *v1.EmptyRequest) (*v11.SettingsReply, error)
 	// GetUser GetUser
@@ -103,7 +103,7 @@ func _BffIam_GetOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Con
 		if err != nil {
 			return err
 		}
-		reply := out.(*UserFullReply)
+		reply := out.(*v11.UserFullReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -367,7 +367,7 @@ type BffIamHTTPClient interface {
 	AuthByCode(ctx context.Context, req *v11.AuthByCodeRequest, opts ...http.CallOption) (rsp *v11.TokenReply, err error)
 	AuthByPhone(ctx context.Context, req *v11.AuthByPhoneRequest, opts ...http.CallOption) (rsp *v11.AuthByPhoneReply, err error)
 	DeleteOwnProfile(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
-	GetOwnProfile(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
+	GetOwnProfile(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.UserFullReply, err error)
 	GetPrivacy(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.PrivacyReply, err error)
 	GetSettings(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.SettingsReply, err error)
 	GetUser(ctx context.Context, req *v11.GetUserRequest, opts ...http.CallOption) (rsp *v11.UserReply, err error)
@@ -426,8 +426,8 @@ func (c *BffIamHTTPClientImpl) DeleteOwnProfile(ctx context.Context, in *v1.Empt
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*UserFullReply, error) {
-	var out UserFullReply
+func (c *BffIamHTTPClientImpl) GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*v11.UserFullReply, error) {
+	var out v11.UserFullReply
 	pattern := "/v1/users/me"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffIamGetOwnProfile))

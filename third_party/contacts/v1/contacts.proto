@@ -2,57 +2,29 @@ syntax = "proto3";
 
 package contacts.v1;
 
-import "google/api/annotations.proto";
 import "contacts/v1/models.proto";
+import "utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/contacts/api/contacts/v1;contacts_v1";
 option java_multiple_files = true;
 option java_package = "contacts.v1";
 
 service Contacts {
-	rpc CreateContacts (CreateContactsRequest) returns (EmptyReply) {
-		option (google.api.http) = {
-			post: "/v1/contacts"
-			body: "*"
-		};
-	};
-	rpc UpdateContact (UpdateContactRequest) returns (EmptyReply) {
-		option (google.api.http) = {
-			put: "/v1/contacts/{contactId}"
-			body: "*"
-		};
-	};
-	rpc DeleteContact (DeleteContactRequest) returns (EmptyReply) {
-		option (google.api.http) = {
-			delete: "/v1/contacts/{contactId}"
-		};
-	};
-  rpc DeleteUser (DeleteUserRequest) returns (EmptyReply) {
-		option (google.api.http) = {
-			delete: "/v1/contacts/users/{userId}"
-		};
-	};
+	rpc CreateContacts (CreateContactsRequest) returns (utils.v1.EmptyReply);
+	rpc UpdateContact (UpdateContactRequest) returns (utils.v1.EmptyReply);
+	rpc DeleteContact (DeleteContactRequest) returns (utils.v1.EmptyReply);
+  rpc DeleteUser (DeleteUserRequest) returns (utils.v1.EmptyReply);
 	rpc GetContact (GetContactRequest) returns (GetContactReply);
 	rpc GetContacts (GetContactsRequest) returns (GetContactsReply);
 
   // ListContacts  
   // Request: pagination request and query
-  rpc ListContacts (ListContactsRequest) returns (ListContactsReply) {
-    option (google.api.http) = {
-      post: "/v1/contacts/list"
-			body: "*"
-    };
-  };
+  rpc ListContacts (ListContactsRequest) returns (ListContactsReply);
 
   // GetLabels  
   // Request: userId of whom we need to get all labels  
   // Returns: list of labels which user has in our contacts, including the empty ones
-  rpc GetLabelsByUserId (GetLabelsByUserIdRequest) returns (GetLabelsByUserIdResponse) {
-    option (google.api.http) = {
-      post: "/v1/contacts/user/labels"
-			body: "*"
-    };
-  };
+  rpc GetLabelsByUserId (GetLabelsByUserIdRequest) returns (GetLabelsByUserIdResponse);
 }
 
 message CreateContactsRequest {

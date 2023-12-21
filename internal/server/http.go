@@ -8,13 +8,10 @@ import (
 	"github.com/gabriel-vasile/mimetype"
 	prom "github.com/go-kratos/kratos/contrib/metrics/prometheus/v2"
 	"github.com/go-kratos/kratos/v2/errors"
-	kjwt "github.com/go-kratos/kratos/v2/middleware/auth/jwt"
 	"github.com/go-kratos/kratos/v2/middleware/metadata"
-	"github.com/go-kratos/kratos/v2/middleware/metrics"
 	"github.com/go-kratos/kratos/v2/middleware/recovery"
 	"github.com/go-kratos/kratos/v2/middleware/selector"
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
-	jwtv4 "github.com/golang-jwt/jwt/v4"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
@@ -22,6 +19,8 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
+	auth "gitlab.calendaria.team/services/utils/v1/middlewares/auth"
+	metrics "gitlab.calendaria.team/services/utils/v1/middlewares/metrics"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 )
 
@@ -39,6 +38,13 @@ var _metricRequests = prometheus.NewCounterVec(prometheus.CounterOpts{
 	Name:      "code_total",
 	Help:      "The total number of processed requests",
 }, []string{"kind", "operation", "code", "reason"})
+
+var _activeRequests = prometheus.NewGaugeVec(prometheus.GaugeOpts{
+	Namespace: "server",
+	Subsystem: "requests",
+	Name:      "active_requests",
+	Help:      "The total number of active requests",
+}, []string{"kind", "operation"})
 
 func NewWhiteListMatcher() selector.MatchFunc {
 	whiteList := make(map[string]struct{})
@@ -59,21 +65,21 @@ func NewHTTPServer(
 	media *service.BffMediaService,
 	iam *service.BffIamService,
 	contacts *service.BffContactsService,
+	notifications *service.BffNotificationsService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
 			recovery.Recovery(),
 			metadata.Server(),
 			selector.Server(
-				kjwt.Server(func(token *jwtv4.Token) (interface{}, error) {
-					return jwtp.GetSecret(), nil
-				}, kjwt.WithSigningMethod(jwtv4.SigningMethodHS256), kjwt.WithClaims(func() jwtv4.Claims { return &jwt.TenantClaims{} })),
+				auth.Server(jwtp),
 			).
 				Match(NewWhiteListMatcher()).
 				Build(),
 			metrics.Server(
 				metrics.WithSeconds(prom.NewHistogram(_metricSeconds)),
 				metrics.WithRequests(prom.NewCounter(_metricRequests)),
+				metrics.WithGauge(prom.NewGauge(_activeRequests)),
 			),
 		),
 		khttp.RequestDecoder(func(r *http.Request, v interface{}) error {
@@ -118,6 +124,8 @@ func NewHTTPServer(
 	v1.RegisterBffMediaHTTPServer(srv, media)
 	v1.RegisterBffIamHTTPServer(srv, iam)
 	v1.RegisterBffContactsHTTPServer(srv, contacts)
+	v1.RegisterBffNotificationsHTTPServer(srv, notifications)
+
 	registerTechRoutes(srv)
 
 	return srv

@@ -11,6 +11,7 @@ import (
 	http "github.com/go-kratos/kratos/v2/transport/http"
 	binding "github.com/go-kratos/kratos/v2/transport/http/binding"
 	v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
+	v11 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
 // This is a compile-time assertion to ensure that this generated file
@@ -29,8 +30,8 @@ const OperationBffContactsUpdateContact = "/bff_cal_mobile.v1.BffContacts/Update
 const OperationBffContactsUpdateRelation = "/bff_cal_mobile.v1.BffContacts/UpdateRelation"
 
 type BffContactsHTTPServer interface {
-	CreateContacts(context.Context, *v1.CreateContactsRequest) (*v1.EmptyReply, error)
-	DeleteContact(context.Context, *v1.DeleteContactRequest) (*v1.EmptyReply, error)
+	CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error)
+	DeleteContact(context.Context, *v1.DeleteContactRequest) (*v11.EmptyReply, error)
 	GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error)
 	// GetLabelsByUserId GetLabels
 	// Request: userId of whom we need to get all labels
@@ -39,8 +40,8 @@ type BffContactsHTTPServer interface {
 	// ListContacts ListContacts
 	// Request: pagination request and query
 	ListContacts(context.Context, *v1.ListContactsRequest) (*ListContactsReply, error)
-	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v1.EmptyReply, error)
-	UpdateRelation(context.Context, *v1.RelationUserRequest) (*v1.EmptyReply, error)
+	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v11.EmptyReply, error)
+	UpdateRelation(context.Context, *v1.RelationUserRequest) (*v11.EmptyReply, error)
 }
 
 func RegisterBffContactsHTTPServer(s *http.Server, srv BffContactsHTTPServer) {
@@ -71,7 +72,7 @@ func _BffContacts_CreateContacts0_HTTP_Handler(srv BffContactsHTTPServer) func(c
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.EmptyReply)
+		reply := out.(*v11.EmptyReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -96,7 +97,7 @@ func _BffContacts_UpdateContact0_HTTP_Handler(srv BffContactsHTTPServer) func(ct
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.EmptyReply)
+		reply := out.(*v11.EmptyReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -118,7 +119,7 @@ func _BffContacts_DeleteContact0_HTTP_Handler(srv BffContactsHTTPServer) func(ct
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.EmptyReply)
+		reply := out.(*v11.EmptyReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -206,19 +207,19 @@ func _BffContacts_UpdateRelation0_HTTP_Handler(srv BffContactsHTTPServer) func(c
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.EmptyReply)
+		reply := out.(*v11.EmptyReply)
 		return ctx.Result(200, reply)
 	}
 }
 
 type BffContactsHTTPClient interface {
-	CreateContacts(ctx context.Context, req *v1.CreateContactsRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
-	DeleteContact(ctx context.Context, req *v1.DeleteContactRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
+	CreateContacts(ctx context.Context, req *v1.CreateContactsRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
+	DeleteContact(ctx context.Context, req *v1.DeleteContactRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	GetBlockedUsers(ctx context.Context, req *v1.UserRequest, opts ...http.CallOption) (rsp *v1.UsersReply, err error)
 	GetLabelsByUserId(ctx context.Context, req *v1.GetLabelsByUserIdRequest, opts ...http.CallOption) (rsp *v1.GetLabelsByUserIdResponse, err error)
 	ListContacts(ctx context.Context, req *v1.ListContactsRequest, opts ...http.CallOption) (rsp *ListContactsReply, err error)
-	UpdateContact(ctx context.Context, req *v1.UpdateContactRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
-	UpdateRelation(ctx context.Context, req *v1.RelationUserRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
+	UpdateContact(ctx context.Context, req *v1.UpdateContactRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
+	UpdateRelation(ctx context.Context, req *v1.RelationUserRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 }
 
 type BffContactsHTTPClientImpl struct {
@@ -229,8 +230,8 @@ func NewBffContactsHTTPClient(client *http.Client) BffContactsHTTPClient {
 	return &BffContactsHTTPClientImpl{client}
 }
 
-func (c *BffContactsHTTPClientImpl) CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...http.CallOption) (*v1.EmptyReply, error) {
-	var out v1.EmptyReply
+func (c *BffContactsHTTPClientImpl) CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
+	var out v11.EmptyReply
 	pattern := "/v1/contacts"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffContactsCreateContacts))
@@ -242,8 +243,8 @@ func (c *BffContactsHTTPClientImpl) CreateContacts(ctx context.Context, in *v1.C
 	return &out, err
 }
 
-func (c *BffContactsHTTPClientImpl) DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...http.CallOption) (*v1.EmptyReply, error) {
-	var out v1.EmptyReply
+func (c *BffContactsHTTPClientImpl) DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
+	var out v11.EmptyReply
 	pattern := "/v1/contacts/{contactId}"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffContactsDeleteContact))
@@ -294,8 +295,8 @@ func (c *BffContactsHTTPClientImpl) ListContacts(ctx context.Context, in *v1.Lis
 	return &out, err
 }
 
-func (c *BffContactsHTTPClientImpl) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...http.CallOption) (*v1.EmptyReply, error) {
-	var out v1.EmptyReply
+func (c *BffContactsHTTPClientImpl) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
+	var out v11.EmptyReply
 	pattern := "/v1/contacts/{contactId}"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffContactsUpdateContact))
@@ -307,8 +308,8 @@ func (c *BffContactsHTTPClientImpl) UpdateContact(ctx context.Context, in *v1.Up
 	return &out, err
 }
 
-func (c *BffContactsHTTPClientImpl) UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...http.CallOption) (*v1.EmptyReply, error) {
-	var out v1.EmptyReply
+func (c *BffContactsHTTPClientImpl) UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
+	var out v11.EmptyReply
 	pattern := "/v1/contacts/users/{userId}/action"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffContactsUpdateRelation))

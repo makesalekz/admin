@@ -40,6 +40,7 @@ func (r *ChatsRemote) GetDirectChatMembership(ctx context.Context, req *chats_v1
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
 	}
+	defer r.dialer.Close()
 
 	replyMembers, err := membersClient.GetDirectChatMembership(ctx, req)
 	if err != nil {

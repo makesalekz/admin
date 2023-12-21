@@ -5,7 +5,6 @@ import (
 
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
@@ -30,16 +29,13 @@ func (s *BffIamService) DeleteOwnProfile(ctx context.Context, req *utils_v1.Empt
 
 	return &utils_v1.EmptyReply{}, nil
 }
-func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) (*v1.UserFullReply, error) {
+func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.UserFullReply, error) {
 	user, err := s.uc.GetOwnProfile(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	return &v1.UserFullReply{
-		User:    user.User,
-		Tenants: user.Tenants,
-	}, nil
+	return user, nil
 }
 
 func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
@@ -57,12 +53,7 @@ func (s *BffIamService) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequ
 		return nil, err
 	}
 
-	return &v1.UserFullReply{
-		User:       user.User,
-		Relation:   data.FromContactsToV1(user.Relation),
-		Contact:    user.Contact,
-		CommonChat: user.CommonChat,
-	}, nil
+	return user, nil
 }
 
 func (s *BffIamService) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {
