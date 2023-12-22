@@ -33,7 +33,6 @@ func (r *EventsRemote) GetEvents(ctx context.Context, req *events_v1.GetEventsRe
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
 	}
-	defer r.dialer.Close()
 
 	replyEvents, err := eventClient.GetEvents(ctx, req)
 	if err != nil {

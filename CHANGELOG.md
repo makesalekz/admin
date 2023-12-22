@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.4.1] - 22-12-2023
+
+### Changed
+- Introdused goroutine leak back by not closing connection. This is due to reusage of connection when creating new.  
+**TODO**: fix this when utils.Dialer will be changed
+
 ## [0.4.0] - 20-12-2023
 
 ### Added 
