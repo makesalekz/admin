@@ -2,30 +2,32 @@ syntax = "proto3";
 
 package contacts.v1;
 
-import "contacts/v1/models.proto";
-import "utils/v1/models.proto";
+import "api/contacts/v1/models.proto";
+import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/contacts/api/contacts/v1;contacts_v1";
 option java_multiple_files = true;
 option java_package = "contacts.v1";
 
 service Contacts {
-  rpc CreateContact (CreateContactRequest) returns (ContactReply);
-	rpc CreateContacts (CreateContactsRequest) returns (utils.v1.EmptyReply);
-	rpc UpdateContact (UpdateContactRequest) returns (utils.v1.EmptyReply);
-	rpc DeleteContact (DeleteContactRequest) returns (utils.v1.EmptyReply);
-  rpc DeleteUser (DeleteUserRequest) returns (utils.v1.EmptyReply);
-	rpc GetContact (GetContactRequest) returns (ContactReply);
-	rpc GetContacts (GetContactsRequest) returns (GetContactsReply);
+  rpc CreateContact(CreateContactRequest) returns (ContactReply);
+  rpc CreateContacts(CreateContactsRequest) returns (utils.v1.EmptyReply);
+  rpc UpdateContact(UpdateContactRequest) returns (utils.v1.EmptyReply);
+  rpc DeleteContact(DeleteContactRequest) returns (utils.v1.EmptyReply);
+  rpc DeleteUser(DeleteUserRequest) returns (utils.v1.EmptyReply);
+  rpc GetContact(GetContactRequest) returns (ContactReply);
+  rpc GetContacts(GetContactsRequest) returns (GetContactsReply);
 
-  // ListContacts  
+  // ListContacts
   // Request: pagination request and query
-  rpc ListContacts (ListContactsRequest) returns (ListContactsReply);
+  rpc ListContacts(ListContactsRequest) returns (ListContactsReply);
 
-  // GetLabels  
-  // Request: userId of whom we need to get all labels  
-  // Returns: list of labels which user has in our contacts, including the empty ones
-  rpc GetLabelsByUserId (GetLabelsByUserIdRequest) returns (GetLabelsByUserIdResponse);
+  // GetLabels
+  // Request: userId of whom we need to get all labels
+  // Returns: list of labels which user has in our contacts, including the empty
+  // ones
+  rpc GetLabelsByUserId(GetLabelsByUserIdRequest)
+      returns (GetLabelsByUserIdResponse);
 }
 
 message CreateContactRequest {

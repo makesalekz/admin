@@ -3,25 +3,26 @@ syntax = "proto3";
 package events.v1;
 
 import "google/api/annotations.proto";
-import "events/v1/models.proto";
+import "api/events/v1/models.proto";
+import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/events/api/events/v1;events_v1";
 option java_multiple_files = true;
 option java_package = "events.v1";
 
 service Attachments {
-  rpc CreateAttachments (CreateAttachmentsRequest) returns (AttachmentsReply) {
+  rpc CreateAttachments(CreateAttachmentsRequest) returns (AttachmentsReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/attachments"
       body: "*"
     };
   };
-  rpc DeleteAttachment (DeleteAttachmentRequest) returns (EmptyReply) {
+  rpc DeleteAttachment(DeleteAttachmentRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/events/{eventId}/attachments/{attachmentId}"
     };
   };
-  rpc ListAttachments (ListAttachmentsRequest) returns (ListAttachmentsReply) {
+  rpc ListAttachments(ListAttachmentsRequest) returns (ListAttachmentsReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/attachments/list"
       body: "*"
@@ -46,12 +47,12 @@ message DeleteAttachmentRequest {
 message ListAttachmentsRequest {
   int64 eventId = 1;
   repeated string types = 2;
-  PaginateRequest paginate = 3;
+  utils.v1.PaginateRequest paginate = 3;
 }
 
 message ListAttachmentsReply {
   repeated Attachment attachments = 1;
   repeated Member members = 2;
 
-  PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }

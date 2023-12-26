@@ -2,9 +2,9 @@ syntax = "proto3";
 
 package contacts.v1;
 
-import "contacts/v1/models.proto";
-import "iam/v1/models.proto";
-import "utils/v1/models.proto";
+import "api/contacts/v1/models.proto";
+import "api/iam/v1/models.proto";
+import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/contacts/api/contacts/v1;contacts_v1";
 option java_multiple_files = true;
@@ -12,7 +12,7 @@ option java_package = "contacts.v1";
 
 service Relations {
   rpc GetBlockedUsers(UserRequest) returns (UsersReply);
-  rpc UpdateRelation (RelationUserRequest) returns (utils.v1.EmptyReply);
+  rpc UpdateRelation(RelationUserRequest) returns (utils.v1.EmptyReply);
   rpc GetBlockingUsers(UserRequest) returns (UsersReply);
   rpc GetRelations(GetRelationsRequest) returns (UserRelationsReply);
 }

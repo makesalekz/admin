@@ -3,56 +3,60 @@ syntax = "proto3";
 package events.v1;
 
 import "google/api/annotations.proto";
-import "events/v1/models.proto";
-import "iam/v1/models.proto";
+import "api/events/v1/models.proto";
+import "api/iam/v1/models.proto";
+import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/events/api/events/v1;events_v1";
 option java_multiple_files = true;
 option java_package = "events.v1";
 
 service Members {
-  rpc InviteMembers (InviteMembersRequest) returns (InviteMembersReply) {
+  rpc InviteMembers(InviteMembersRequest) returns (InviteMembersReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/members"
       body: "*"
     };
   };
-  rpc UpdateMemberStatus (UpdateMemberStatusRequest) returns (EmptyReply) {
+  rpc UpdateMemberStatus(UpdateMemberStatusRequest)
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/events/{eventId}/members/status"
       body: "*"
     };
   };
-  rpc UpdateMemberRemind (UpdateMemberRemindRequest) returns (EmptyReply) {
+  rpc UpdateMemberRemind(UpdateMemberRemindRequest)
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/events/{eventId}/members/remind"
       body: "*"
     };
   };
-  rpc UpdateMemberRole (UpdateMemberRoleRequest) returns (EmptyReply) {
+  rpc UpdateMemberRole(UpdateMemberRoleRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/events/{eventId}/members/role"
       body: "*"
     };
   };
-  rpc KickMember (KickMemberRequest) returns (EmptyReply) {
+  rpc KickMember(KickMemberRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/events/{eventId}/members/kick"
       body: "*"
     };
   };
-  rpc GetMember (GetMemberRequest) returns (GetMemberReply) {
+  rpc GetMember(GetMemberRequest) returns (GetMemberReply) {
     option (google.api.http) = {
       get: "/v1/events/{eventId}/members/{userId}"
     };
   };
-  rpc ListMembers (ListMembersRequest) returns (ListMembersReply) {
+  rpc ListMembers(ListMembersRequest) returns (ListMembersReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/members/list"
       body: "*"
     };
   };
-  rpc GetMemberHistory (GetMemberHistoryRequest) returns (GetMemberHistoryReply) {
+  rpc GetMemberHistory(GetMemberHistoryRequest)
+      returns (GetMemberHistoryReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/members/history"
       body: "*"
@@ -102,21 +106,21 @@ message GetMemberReply {
 message ListMembersRequest {
   int64 eventId = 1;
   repeated string statuses = 2;
-  PaginateRequest paginate = 3;
+  utils.v1.PaginateRequest paginate = 3;
 }
 
 message ListMembersReply {
   repeated Member members = 1;
-  PaginateReply paginate = 2;
+  utils.v1.PaginateReply paginate = 2;
 }
 
 message GetMemberHistoryRequest {
   int64 eventId = 1;
-  PaginateRequest paginate = 2;
+  utils.v1.PaginateRequest paginate = 2;
 }
 
 message GetMemberHistoryReply {
   repeated MemberHistory history = 1;
   repeated iam.v1.UserShort users = 2;
-  PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }

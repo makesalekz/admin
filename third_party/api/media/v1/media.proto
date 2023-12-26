@@ -3,7 +3,7 @@ syntax = "proto3";
 package media.v1;
 
 import "google/api/httpbody.proto";
-import "media/v1/models.proto";
+import "api/media/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/media/api/media/v1;media_v1";
 option java_multiple_files = true;

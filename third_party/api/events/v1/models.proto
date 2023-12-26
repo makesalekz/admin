@@ -2,8 +2,8 @@ syntax = "proto3";
 
 package events.v1;
 
-import "iam/v1/models.proto";
-import "media/v1/models.proto";
+import "api/iam/v1/models.proto";
+import "api/media/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/events/api/events/v1;events_v1";
 option java_package = "events.v1";
@@ -16,9 +16,6 @@ message EventRequest {
 message EventReply {
   Event event = 1;
 }
-
-// empty
-message EmptyReply {}
 
 // dto
 message EventDto {
@@ -112,26 +109,4 @@ message MemberHistory {
   optional string statusFrom = 3;
   string statusTo = 4;
   string createdAt = 5;
-}
-
-//---------------------------------- Pagination ----------------------------------
-message PaginateRequest {
-  int32 limit = 1;
-  int64 fromId = 2;
-  int64 toId = 3;
-  int64 aroundId = 4;
-  optional string fromDate = 5;
-  optional string toDate = 6;
-  optional string aroundDate = 7;
-  string fromLabel = 8;
-  bool descending = 9;
-}
-
-message PaginateReply {
-  optional int32 total = 1;
-  optional int64 fromId = 2;
-  optional int64 toId = 3;
-  optional string fromDate = 4;
-  optional string toDate = 5;
-  optional string fromLabel = 6;
 }

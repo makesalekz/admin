@@ -3,10 +3,10 @@ syntax = "proto3";
 package chats.v1;
 
 import "errors/errors.proto";
-import "iam/v1/models.proto";
-import "contacts/v1/models.proto";
-import "media/v1/models.proto";
-import "events/v1/models.proto";
+import "api/iam/v1/models.proto";
+import "api/contacts/v1/models.proto";
+import "api/media/v1/models.proto";
+import "api/events/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/chats/api/chats/v1;chats_v1";
 option java_package = "chats.v1";
@@ -67,7 +67,8 @@ message Chat {
   int32 membersCount = 6;
   string createdAt = 7;
   string updatedAt = 8;
-  optional int64 companionId = 9; // companion of the direct chat OR owner of other chats
+  optional int64 companionId =
+      9;  // companion of the direct chat OR owner of other chats
 
   Membership membership = 10;
   optional Message lastMessage = 11;
@@ -99,7 +100,7 @@ message Membership {
 message Message {
   int64 id = 1;
   optional string cid = 2;
-  string type = 3; // REGULAR/SYSTEM
+  string type = 3;  // REGULAR/SYSTEM
   bool pinned = 4;
   string createdAt = 5;
   string updatedAt = 6;
@@ -122,7 +123,7 @@ message MessageContent {
 }
 
 message MessageAction {
-  string type = 1; // System message actions/type
+  string type = 1;  // System message actions/type
   repeated int64 targetUsersIds = 2;
   optional string changedFrom = 3;
   optional string changedTo = 4;
@@ -130,7 +131,8 @@ message MessageAction {
   optional Message message = 5;
 }
 
-//---------------------------------- Pagination ----------------------------------
+//---------------------------------- Pagination
+//----------------------------------
 message PaginateRequest {
   int32 limit = 1;
   int64 fromId = 2;
