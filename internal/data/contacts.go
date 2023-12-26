@@ -36,7 +36,21 @@ func (r *ContactsRemote) GetRelationClient(ctx context.Context) (contacts_v1.Rel
 		Conn(ctx, nil)
 }
 
-func (r *ContactsRemote) GetContact(ctx context.Context, req *contacts_v1.GetContactRequest) (*contacts_v1.GetContactReply, error) {
+func (r *ContactsRemote) CreateContact(ctx context.Context, req *contacts_v1.CreateContactRequest) (*contacts_v1.ContactReply, error) {
+	contactClient, err := r.GetContactsClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
+
+	contactReply, err := contactClient.CreateContact(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return contactReply, nil
+}
+
+func (r *ContactsRemote) GetContact(ctx context.Context, req *contacts_v1.GetContactRequest) (*contacts_v1.ContactReply, error) {
 	contactClient, err := r.GetContactsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())

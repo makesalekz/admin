@@ -80,6 +80,24 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/contacts/contact:
+        post:
+            tags:
+                - BffContacts
+            operationId: BffContacts_CreateContact
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/contacts.v1.CreateContactRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/contacts.v1.ContactReply'
     /v1/contacts/list:
         post:
             tags:
@@ -584,6 +602,16 @@ components:
                     type: string
                 label:
                     type: string
+        contacts.v1.ContactReply:
+            type: object
+            properties:
+                contact:
+                    $ref: '#/components/schemas/contacts.v1.Contact'
+        contacts.v1.CreateContactRequest:
+            type: object
+            properties:
+                contact:
+                    $ref: '#/components/schemas/contacts.v1.ContactDto'
         contacts.v1.CreateContactsRequest:
             type: object
             properties:
@@ -619,9 +647,11 @@ components:
                 total:
                     type: integer
                     format: int32
-                toLabel:
+                fromLabel:
                     type: string
-                toId:
+                fromId:
+                    type: string
+                fromUserId:
                     type: string
         contacts.v1.PaginateRequest:
             type: object
@@ -632,6 +662,8 @@ components:
                 fromId:
                     type: string
                 fromLabel:
+                    type: string
+                fromUserId:
                     type: string
             description: "PaginationRequest: set both FromId and FromLabel  \n \\t use returned ToId and ToLabel in next request to get next page"
         contacts.v1.RelationUserRequest:
@@ -711,6 +743,8 @@ components:
         events.v1.Membership:
             type: object
             properties:
+                id:
+                    type: string
                 status:
                     type: string
                 role:

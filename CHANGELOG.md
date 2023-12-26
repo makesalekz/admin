@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.0] - 26-12-2023
+
+### Changed
+- Reworked ListContact in contacts service. Now it firstly sort by userId
+
+### Added 
+- Added new method CreateContact. Which creates single contact
+
 ## [0.4.1] - 22-12-2023
 
 ### Changed

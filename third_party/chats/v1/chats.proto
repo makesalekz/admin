@@ -125,8 +125,9 @@ message DeleteChatRequest {
 
 message ChatActionRequest {
   int64 chatId = 1;
-  string action = 2;
-  string muteTill = 3;
+  int64 ownerId = 2;
+  string action = 3;
+  string muteTill = 4;
 }
 
 message ListChatsRequest {

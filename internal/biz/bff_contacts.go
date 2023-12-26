@@ -78,6 +78,10 @@ func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1
 	}, nil
 }
 
+func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v1.CreateContactRequest) (*contacts_v1.ContactReply, error) {
+	return uc.contacts.CreateContact(ctx, req)
+}
+
 func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*utils_v1.EmptyReply, error) {
 	return uc.contacts.CreateContacts(ctx, req)
 }

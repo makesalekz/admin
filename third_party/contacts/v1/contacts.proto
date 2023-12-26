@@ -10,11 +10,12 @@ option java_multiple_files = true;
 option java_package = "contacts.v1";
 
 service Contacts {
+  rpc CreateContact (CreateContactRequest) returns (ContactReply);
 	rpc CreateContacts (CreateContactsRequest) returns (utils.v1.EmptyReply);
 	rpc UpdateContact (UpdateContactRequest) returns (utils.v1.EmptyReply);
 	rpc DeleteContact (DeleteContactRequest) returns (utils.v1.EmptyReply);
   rpc DeleteUser (DeleteUserRequest) returns (utils.v1.EmptyReply);
-	rpc GetContact (GetContactRequest) returns (GetContactReply);
+	rpc GetContact (GetContactRequest) returns (ContactReply);
 	rpc GetContacts (GetContactsRequest) returns (GetContactsReply);
 
   // ListContacts  
@@ -25,6 +26,10 @@ service Contacts {
   // Request: userId of whom we need to get all labels  
   // Returns: list of labels which user has in our contacts, including the empty ones
   rpc GetLabelsByUserId (GetLabelsByUserIdRequest) returns (GetLabelsByUserIdResponse);
+}
+
+message CreateContactRequest {
+  ContactDto contact = 1;
 }
 
 message CreateContactsRequest {
@@ -54,7 +59,7 @@ message GetContactRequest {
   int64 contactId = 1;
 }
 
-message GetContactReply {
+message ContactReply {
   Contact contact = 1;
 }
 
