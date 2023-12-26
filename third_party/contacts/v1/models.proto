@@ -12,13 +12,15 @@ option java_package = "contacts.v1";
 message PaginateRequest {
   int32 limit = 1;
   int64 fromId = 2;
-  string fromLabel = 4;
+  string fromLabel = 3;
+  optional int64 fromUserId = 4;
 }
 
 message PaginateReply {
   optional int32 total = 1;
-  optional string toLabel = 4;
-  optional int64 toId = 6;
+  optional string fromLabel = 2;
+  optional int64 fromId = 3;
+  optional int64 fromUserId = 4;
 }
 
 message Contact {

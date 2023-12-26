@@ -60,6 +60,7 @@ message ListMembersRequest {
   bool ownersOnly = 3;
   PaginateRequest paginate = 4;
 }
+
 message ListMembersReply {
   repeated Member members = 1;
   PaginateReply paginate = 2;
@@ -82,8 +83,10 @@ message ChangeMemberAutosaveRequest {
 }
 
 message DirectChatMembershipRequest {
-  int64 userId = 1;
+  int64 ownerId = 1;
+  int64 userId = 2;
 }
+
 message MembershipReply {
   Membership membership = 1;
 }

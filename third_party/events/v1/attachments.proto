@@ -10,7 +10,7 @@ option java_multiple_files = true;
 option java_package = "events.v1";
 
 service Attachments {
-  rpc CreateAttachment (CreateAttachmentsRequest) returns (EmptyReply) {
+  rpc CreateAttachments (CreateAttachmentsRequest) returns (AttachmentsReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/attachments"
       body: "*"
@@ -34,6 +34,10 @@ message CreateAttachmentsRequest {
   repeated int64 mediaIds = 2;
 }
 
+message AttachmentsReply {
+  repeated AttachmentShort attachments = 1;
+}
+
 message DeleteAttachmentRequest {
   int64 eventId = 1;
   int64 attachmentId = 2;
@@ -41,11 +45,13 @@ message DeleteAttachmentRequest {
 
 message ListAttachmentsRequest {
   int64 eventId = 1;
-  PaginateRequest paginate = 2;
+  repeated string types = 2;
+  PaginateRequest paginate = 3;
 }
+
 message ListAttachmentsReply {
   repeated Attachment attachments = 1;
-  repeated MemberShort members = 2;
+  repeated Member members = 2;
 
   PaginateReply paginate = 3;
 }

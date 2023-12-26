@@ -14,7 +14,13 @@ option java_multiple_files = true;
 option java_package = "bff_cal_mobile.v1";
 
 service BffContacts {
-    rpc CreateContacts (contacts.v1.CreateContactsRequest) returns (utils.v1.EmptyReply) {
+  rpc CreateContact (contacts.v1.CreateContactRequest) returns (contacts.v1.ContactReply){
+    option (google.api.http) = {
+      post: "/v1/contacts/contact"
+      body: "*"
+    };
+  };
+  rpc CreateContacts (contacts.v1.CreateContactsRequest) returns (utils.v1.EmptyReply) {
 		option (google.api.http) = {
 			post: "/v1/contacts"
 			body: "*"

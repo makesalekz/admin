@@ -74,13 +74,16 @@ message ListEventsRequest {
   optional string fromDateTime = 5;
   optional string toDateTime = 6;
   optional bool byMemberId = 7;
+  string search = 8;
 
-  PaginateRequest paginate = 8;
+  PaginateRequest paginate = 9;
 }
+
 message CommonEventsRequest {
   int64 userId = 1;
   PaginateRequest paginate = 2;
 }
+
 message ListEventsReply {
   repeated Event events = 1;
   PaginateReply paginate = 2;
@@ -89,6 +92,7 @@ message ListEventsReply {
 message GetEventsRequest {
   repeated int64 eventsIds = 1;
 }
+
 message GetEventsReply {
   repeated Event events = 1;
 }

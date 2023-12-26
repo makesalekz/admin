@@ -30,6 +30,15 @@ func (s *BffContactsService) ListContacts(ctx context.Context, req *contacts_v1.
 	return contacts, nil
 }
 
+func (s *BffContactsService) CreateContact(ctx context.Context, req *contacts_v1.CreateContactRequest) (*contacts_v1.ContactReply, error) {
+	contact, err := s.uc.CreateContact(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return contact, nil
+}
+
 func (s *BffContactsService) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*utils_v1.EmptyReply, error) {
 	contact, err := s.uc.CreateContacts(ctx, req)
 	if err != nil {

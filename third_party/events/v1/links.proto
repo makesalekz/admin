@@ -34,6 +34,7 @@ message CreateLinksRequest {
   int64 eventId = 1;
   repeated LinkDto links = 2;
 }
+
 message CreateLinksReply {
   repeated Link links = 1;
 }
@@ -47,6 +48,7 @@ message ListLinksRequest {
   int64 eventId = 1;
   PaginateRequest paginate = 2;
 }
+
 message ListLinksReply {
   repeated Link links = 1;
   repeated iam.v1.UserShort users = 2;
