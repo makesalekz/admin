@@ -9,12 +9,12 @@ require (
 	github.com/google/wire v0.5.0
 	github.com/prometheus/client_golang v1.17.0
 	gitlab.calendaria.team/services/chats v0.3.0
-	gitlab.calendaria.team/services/contacts v1.1.0
-	gitlab.calendaria.team/services/events v0.2.0
+	gitlab.calendaria.team/services/contacts v1.1.1
+	gitlab.calendaria.team/services/events v0.2.1
 	gitlab.calendaria.team/services/iam v1.1.0
 	gitlab.calendaria.team/services/media v1.0.0
 	gitlab.calendaria.team/services/notifications v0.1.1
-	gitlab.calendaria.team/services/utils v0.0.7
+	gitlab.calendaria.team/services/utils v0.0.8
 	go.uber.org/automaxprocs v1.5.3
 	golang.org/x/exp v0.0.0-20230905200255-921286631fa9
 	google.golang.org/genproto/googleapis/api v0.0.0-20231106174013-bbf56f31fb17

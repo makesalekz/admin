@@ -44,7 +44,8 @@ type BffContactsClient interface {
 	ListContacts(ctx context.Context, in *v1.ListContactsRequest, opts ...grpc.CallOption) (*ListContactsReply, error)
 	// GetLabels
 	// Request: userId of whom we need to get all labels
-	// Returns: list of labels which user has in our contacts, including the empty ones
+	// Returns: list of labels which user has in our contacts, including the empty
+	// ones
 	GetLabelsByUserId(ctx context.Context, in *v1.GetLabelsByUserIdRequest, opts ...grpc.CallOption) (*v1.GetLabelsByUserIdResponse, error)
 	GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...grpc.CallOption) (*v1.UsersReply, error)
 	UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -143,7 +144,8 @@ type BffContactsServer interface {
 	ListContacts(context.Context, *v1.ListContactsRequest) (*ListContactsReply, error)
 	// GetLabels
 	// Request: userId of whom we need to get all labels
-	// Returns: list of labels which user has in our contacts, including the empty ones
+	// Returns: list of labels which user has in our contacts, including the empty
+	// ones
 	GetLabelsByUserId(context.Context, *v1.GetLabelsByUserIdRequest) (*v1.GetLabelsByUserIdResponse, error)
 	GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error)
 	UpdateRelation(context.Context, *v1.RelationUserRequest) (*v11.EmptyReply, error)

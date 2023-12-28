@@ -37,7 +37,8 @@ type BffContactsHTTPServer interface {
 	GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error)
 	// GetLabelsByUserId GetLabels
 	// Request: userId of whom we need to get all labels
-	// Returns: list of labels which user has in our contacts, including the empty ones
+	// Returns: list of labels which user has in our contacts, including the empty
+	// ones
 	GetLabelsByUserId(context.Context, *v1.GetLabelsByUserIdRequest) (*v1.GetLabelsByUserIdResponse, error)
 	// ListContacts ListContacts
 	// Request: pagination request and query

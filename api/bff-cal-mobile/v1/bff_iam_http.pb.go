@@ -37,9 +37,8 @@ const OperationBffIamUpdateSettings = "/bff_cal_mobile.v1.BffIam/UpdateSettings"
 
 type BffIamHTTPServer interface {
 	// AuthByCode Auth by Code
-	// after you authorized bu phone, you suppose to enter code that you've got here
-	// request: id from AuthByPhone, code from message
-	// returns: bearer token
+	// after you authorized bu phone, you suppose to enter code that you've got
+	// here request: id from AuthByPhone, code from message returns: bearer token
 	AuthByCode(context.Context, *v11.AuthByCodeRequest) (*v11.TokenReply, error)
 	// AuthByPhone Auth by Phone
 	// request: phone number

@@ -3,63 +3,72 @@ syntax = "proto3";
 package bff_cal_mobile.v1;
 
 import "google/api/annotations.proto";
-import "contacts/v1/models.proto";
-import "contacts/v1/contacts.proto";
-import "contacts/v1/relations.proto";
-import "iam/v1/models.proto";
-import "utils/v1/models.proto";
+import "api/contacts/v1/models.proto";
+import "api/contacts/v1/contacts.proto";
+import "api/contacts/v1/relations.proto";
+import "api/iam/v1/models.proto";
+import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
 option java_multiple_files = true;
 option java_package = "bff_cal_mobile.v1";
 
 service BffContacts {
-  rpc CreateContact (contacts.v1.CreateContactRequest) returns (contacts.v1.ContactReply){
+  rpc CreateContact(contacts.v1.CreateContactRequest)
+      returns (contacts.v1.ContactReply) {
     option (google.api.http) = {
       post: "/v1/contacts/contact"
       body: "*"
     };
   };
-  rpc CreateContacts (contacts.v1.CreateContactsRequest) returns (utils.v1.EmptyReply) {
-		option (google.api.http) = {
-			post: "/v1/contacts"
-			body: "*"
-		};
-	};
-	rpc UpdateContact (contacts.v1.UpdateContactRequest) returns (utils.v1.EmptyReply) {
-		option (google.api.http) = {
-			put: "/v1/contacts/{contactId}"
-			body: "*"
-		};
-	};
-	rpc DeleteContact (contacts.v1.DeleteContactRequest) returns (utils.v1.EmptyReply) {
-		option (google.api.http) = {
-			delete: "/v1/contacts/{contactId}"
-		};
-	};
-  // ListContacts  
+  rpc CreateContacts(contacts.v1.CreateContactsRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/contacts"
+      body: "*"
+    };
+  };
+  rpc UpdateContact(contacts.v1.UpdateContactRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/contacts/{contactId}"
+      body: "*"
+    };
+  };
+  rpc DeleteContact(contacts.v1.DeleteContactRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/contacts/{contactId}"
+    };
+  };
+  // ListContacts
   // Request: pagination request and query
-  rpc ListContacts (contacts.v1.ListContactsRequest) returns (ListContactsReply) {
+  rpc ListContacts(contacts.v1.ListContactsRequest)
+      returns (ListContactsReply) {
     option (google.api.http) = {
       post: "/v1/contacts/list"
-			body: "*"
+      body: "*"
     };
   };
-  // GetLabels  
-  // Request: userId of whom we need to get all labels  
-  // Returns: list of labels which user has in our contacts, including the empty ones
-  rpc GetLabelsByUserId (contacts.v1.GetLabelsByUserIdRequest) returns (contacts.v1.GetLabelsByUserIdResponse) {
+  // GetLabels
+  // Request: userId of whom we need to get all labels
+  // Returns: list of labels which user has in our contacts, including the empty
+  // ones
+  rpc GetLabelsByUserId(contacts.v1.GetLabelsByUserIdRequest)
+      returns (contacts.v1.GetLabelsByUserIdResponse) {
     option (google.api.http) = {
       post: "/v1/contacts/user/labels"
-			body: "*"
+      body: "*"
     };
   };
-  rpc GetBlockedUsers(contacts.v1.UserRequest) returns (contacts.v1.UsersReply){
+  rpc GetBlockedUsers(contacts.v1.UserRequest)
+      returns (contacts.v1.UsersReply) {
     option (google.api.http) = {
       get: "/v1/contacts/users/blocked/list"
     };
   };
-  rpc UpdateRelation (contacts.v1.RelationUserRequest) returns (utils.v1.EmptyReply){
+  rpc UpdateRelation(contacts.v1.RelationUserRequest)
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/contacts/users/{userId}/action"
       body: "*"
@@ -75,5 +84,5 @@ message ListContactsReply {
 message Contact {
   contacts.v1.Contact contact = 1;
 
-	optional iam.v1.UserShort user = 6;
+  optional iam.v1.UserShort user = 6;
 }
