@@ -14,8 +14,7 @@ option java_multiple_files = true;
 option java_package = "bff_cal_mobile.v1";
 
 service BffContacts {
-  rpc CreateContact(contacts.v1.CreateContactRequest)
-      returns (contacts.v1.ContactReply) {
+  rpc CreateContact(contacts.v1.CreateContactRequest) returns (ContactReply) {
     option (google.api.http) = {
       post: "/v1/contacts/contact"
       body: "*"
@@ -77,11 +76,11 @@ service BffContacts {
 }
 
 message ListContactsReply {
-  repeated Contact contacts = 1;
+  repeated ContactReply contacts = 1;
   contacts.v1.PaginateReply paginate = 2;
 }
 
-message Contact {
+message ContactReply {
   contacts.v1.Contact contact = 1;
 
   optional iam.v1.UserShort user = 6;

@@ -35,7 +35,7 @@ const (
 //
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BffContactsClient interface {
-	CreateContact(ctx context.Context, in *v1.CreateContactRequest, opts ...grpc.CallOption) (*v1.ContactReply, error)
+	CreateContact(ctx context.Context, in *v1.CreateContactRequest, opts ...grpc.CallOption) (*ContactReply, error)
 	CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v1.ContactReply, error)
 	DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -59,8 +59,8 @@ func NewBffContactsClient(cc grpc.ClientConnInterface) BffContactsClient {
 	return &bffContactsClient{cc}
 }
 
-func (c *bffContactsClient) CreateContact(ctx context.Context, in *v1.CreateContactRequest, opts ...grpc.CallOption) (*v1.ContactReply, error) {
-	out := new(v1.ContactReply)
+func (c *bffContactsClient) CreateContact(ctx context.Context, in *v1.CreateContactRequest, opts ...grpc.CallOption) (*ContactReply, error) {
+	out := new(ContactReply)
 	err := c.cc.Invoke(ctx, BffContacts_CreateContact_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -135,7 +135,7 @@ func (c *bffContactsClient) UpdateRelation(ctx context.Context, in *v1.RelationU
 // All implementations must embed UnimplementedBffContactsServer
 // for forward compatibility
 type BffContactsServer interface {
-	CreateContact(context.Context, *v1.CreateContactRequest) (*v1.ContactReply, error)
+	CreateContact(context.Context, *v1.CreateContactRequest) (*ContactReply, error)
 	CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error)
 	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v1.ContactReply, error)
 	DeleteContact(context.Context, *v1.DeleteContactRequest) (*v11.EmptyReply, error)
@@ -156,7 +156,7 @@ type BffContactsServer interface {
 type UnimplementedBffContactsServer struct {
 }
 
-func (UnimplementedBffContactsServer) CreateContact(context.Context, *v1.CreateContactRequest) (*v1.ContactReply, error) {
+func (UnimplementedBffContactsServer) CreateContact(context.Context, *v1.CreateContactRequest) (*ContactReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateContact not implemented")
 }
 func (UnimplementedBffContactsServer) CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error) {
