@@ -11,6 +11,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added 
 - added ContactReply to UpdateContact
+- added userShort to CreateContact
 
 ### Fixed
 - now when contact posted second time, it will be updated.
