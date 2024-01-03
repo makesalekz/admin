@@ -1,0 +1,165 @@
+syntax = "proto3";
+
+package chats.v1;
+
+import "google/api/annotations.proto";
+import "api/chats/v1/models.proto";
+import "api/iam/v1/models.proto";
+import "api/events/v1/models.proto";
+import "api/contacts/v1/models.proto";
+
+option go_package = "gitlab.calendaria.team/services/chats/api/chats/v1;chats_v1";
+option java_multiple_files = true;
+option java_package = "chats.v1";
+
+service Chats {
+  rpc CreateDirectChat(CreateDirectChatRequest) returns (ChatReply) {
+    option (google.api.http) = {
+      post: "/v1/chats"
+      body: "*"
+    };
+  };
+  rpc CreateGroupChat(CreateGroupChatRequest) returns (ChatReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/group"
+      body: "*"
+    };
+  };
+  rpc CreateEventChat(CreateEventChatRequest) returns (ChatReply);
+  rpc UpdateGroupChat(UpdateGroupChatRequest) returns (EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/chats/{chatId}"
+      body: "*"
+    };
+  };
+  rpc GetChat(ChatRequest) returns (ChatReply) {
+    option (google.api.http) = {
+      get: "/v1/chats/{chatId}"
+    };
+  };
+  rpc ClearChat(ClearChatRequest) returns (EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/clear"
+      body: "*"
+    };
+  };
+  rpc DeleteChat(DeleteChatRequest) returns (EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/chats/{chatId}"
+    };
+  };
+  rpc DoActionOnChat(ChatActionRequest) returns (EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/chats/{chatId}/action"
+      body: "*"
+    };
+  };
+  rpc ListChats(ListChatsRequest) returns (ListChatsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/list"
+      body: "*"
+    };
+  };
+  // Lists where mentioned in the chat messages (not in the chat details itself)
+  rpc ListChatLocations(ChatListRequest) returns (ListChatLocationsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/locations"
+      body: "*"
+    };
+  };
+  rpc ListChatLinks(ChatListRequest) returns (ListChatLinksReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/links"
+      body: "*"
+    };
+  };
+  rpc ListChatEvents(ChatListRequest) returns (ListChatEventsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/events"
+      body: "*"
+    };
+  };
+  rpc ListChatContacts(ChatListRequest) returns (ListChatContactsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/contacts"
+      body: "*"
+    };
+  };
+}
+
+message CreateDirectChatRequest {
+  int64 userId = 1;
+}
+
+message CreateGroupChatRequest {
+  string title = 1;
+  string description = 2;
+  string coverImage = 3;
+}
+
+message CreateEventChatRequest {
+  int64 eventId = 1;
+}
+
+message ChatReply {
+  Chat chat = 1;
+  repeated iam.v1.UserShort users = 2;
+}
+
+message UpdateGroupChatRequest {
+  int64 chatId = 1;
+  string title = 2;
+  string description = 3;
+  string coverImage = 4;
+}
+
+message ClearChatRequest {
+  int64 chatId = 1;
+  optional bool isHard = 2;
+}
+
+message DeleteChatRequest {
+  int64 chatId = 1;
+  optional bool isHard = 2;
+}
+
+message ChatActionRequest {
+  int64 chatId = 1;
+  int64 ownerId = 2;
+  string action = 3;
+  string muteTill = 4;
+}
+
+message ListChatsRequest {
+  PaginateRequest paginate = 1;
+}
+message ListChatsReply {
+  repeated Chat chats = 1;
+  repeated iam.v1.UserShort users = 2;
+  PaginateReply paginate = 3;
+}
+
+message ChatListRequest {
+  int64 chatId = 1;
+  PaginateRequest paginate = 2;
+}
+message ListChatLocationsReply {
+  repeated Location locations = 1;
+  PaginateReply paginate = 2;
+}
+
+message ListChatLinksReply {
+  repeated Link links = 1;
+  repeated iam.v1.UserShort users = 2;
+  PaginateReply paginate = 3;
+}
+
+message ListChatEventsReply {
+  repeated events.v1.Event events = 1;
+  PaginateReply paginate = 2;
+}
+
+message ListChatContactsReply {
+  repeated contacts.v1.Contact contacts = 1;
+  PaginateReply paginate = 2;
+}

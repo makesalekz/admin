@@ -3,132 +3,132 @@ syntax = "proto3";
 package bff_cal_mobile.v1;
 
 import "google/api/annotations.proto";
-import "iam/v1/models.proto";
-import "iam/v1/auth.proto";
-import "iam/v1/privacy.proto";
-import "iam/v1/settings.proto";
-import "iam/v1/users.proto";
-import "chats/v1/models.proto";
-import "utils/v1/models.proto";
+import "api/iam/v1/models.proto";
+import "api/iam/v1/auth.proto";
+import "api/iam/v1/privacy.proto";
+import "api/iam/v1/settings.proto";
+import "api/iam/v1/users.proto";
+import "api/chats/v1/models.proto";
+import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
 option java_multiple_files = true;
 option java_package = "bff_cal_mobile.v1";
 
 service BffIam {
-	// GetOwnProfile  
-	// This is self explanotory, returns own profile
-	rpc GetOwnProfile (utils.v1.EmptyRequest) returns (iam.v1.UserFullReply) {
-		option (google.api.http) = {
-			get: "/v1/users/me"
-		};
-	};
-	// UpdateOwnProfile  
-	// This is self explanotory, update own profile
-	rpc UpdateOwnProfile (iam.v1.UpdateOwnProfileRequest) returns (iam.v1.UserFullReply) {
-		option (google.api.http) = {
-			post: "/v1/users/me"
-			body: "*"
-		};
-	};
-	// DeleteOwnProfile  
-	// This is self explanotory, delete own profile
-	rpc DeleteOwnProfile (utils.v1.EmptyRequest) returns (utils.v1.EmptyReply) {
-		option (google.api.http) = {
-			delete: "/v1/users/me"
-		};
-	};
-	// GetUserFull  
-	// Returns full information about user  
-	// Request: userId of seeking user
-	rpc GetUserFull (iam.v1.GetUserRequest) returns (UserFullReply) {
-		option (google.api.http) = {
-			get: "/v1/users/{userId}/full"
-		};
-	};
-	// GetUser  
-	// get single user
-	rpc GetUser (iam.v1.GetUserRequest) returns (iam.v1.UserReply) {
-		option (google.api.http) = {
-			get: "/v1/users/{userId}"
-		};
-	}; 
-	// search goes by all fileds  
-	// t.m if you declare labels,emails,ids this method will return all
-	// users that has these fields
-	rpc GetUsers (iam.v1.GetUsersRequest) returns (iam.v1.GetUsersReply) {
-		option (google.api.http) = {
-			post: "/v1/users/list"
-			body: "*"
-		};
-	};
-    rpc GetSettings (utils.v1.EmptyRequest) returns (iam.v1.SettingsReply) {
-		option (google.api.http) = {
-			get: "/v1/users/me/settings"
-		};
-	};
-	rpc UpdateSettings (iam.v1.SettingsRequest) returns (iam.v1.SettingsReply) {
-		option (google.api.http) = {
-			put: "/v1/users/me/settings"
-			body: "*"
-		};
-	};
-    rpc GetPrivacy (utils.v1.EmptyRequest) returns (iam.v1.PrivacyReply) {
-		option (google.api.http) = {
-			get: "/v1/users/me/privacy"
-		};
-	};
-	rpc UpdatePrivacy (iam.v1.PrivacyRequest) returns (iam.v1.PrivacyReply) {
-		option (google.api.http) = {
-			put: "/v1/users/me/privacy"
-			body: "*"
-		};
-	};
-    // Auth by Phone  
-	// request: phone number  
-	// returns: id of newly created otp user
-	rpc AuthByPhone (iam.v1.AuthByPhoneRequest) returns (iam.v1.AuthByPhoneReply) {
-		option (google.api.http) = {
-			post: "/v1/auth/phone"
-			body: "*"
-		};
-	};
-	// Auth by Code  
-	// after you authorized bu phone, you suppose to enter code that you've got here  
-	// request: id from AuthByPhone, code from message  
-	// returns: bearer token
-	rpc AuthByCode (iam.v1.AuthByCodeRequest) returns (iam.v1.TokenReply) {
-		option (google.api.http) = {
-			post: "/v1/auth/code"
-			body: "*"
-		};
-	};
-	rpc RefreshToken (iam.v1.TenantRequest) returns (iam.v1.TokenReply) {
-		option (google.api.http) = {
-			post: "/v1/auth/token"
-			body: "*"
-		};
-	};
+  // GetOwnProfile
+  // This is self explanotory, returns own profile
+  rpc GetOwnProfile(utils.v1.EmptyRequest) returns (iam.v1.UserFullReply) {
+    option (google.api.http) = {
+      get: "/v1/users/me"
+    };
+  };
+  // UpdateOwnProfile
+  // This is self explanotory, update own profile
+  rpc UpdateOwnProfile(iam.v1.UpdateOwnProfileRequest)
+      returns (iam.v1.UserFullReply) {
+    option (google.api.http) = {
+      post: "/v1/users/me"
+      body: "*"
+    };
+  };
+  // DeleteOwnProfile
+  // This is self explanotory, delete own profile
+  rpc DeleteOwnProfile(utils.v1.EmptyRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/users/me"
+    };
+  };
+  // GetUserFull
+  // Returns full information about user
+  // Request: userId of seeking user
+  rpc GetUserFull(iam.v1.GetUserRequest) returns (UserFullReply) {
+    option (google.api.http) = {
+      get: "/v1/users/{userId}/full"
+    };
+  };
+  // GetUser
+  // get single user
+  rpc GetUser(iam.v1.GetUserRequest) returns (iam.v1.UserReply) {
+    option (google.api.http) = {
+      get: "/v1/users/{userId}"
+    };
+  };
+  // search goes by all fileds
+  // t.m if you declare labels,emails,ids this method will return all
+  // users that has these fields
+  rpc GetUsers(iam.v1.GetUsersRequest) returns (iam.v1.GetUsersReply) {
+    option (google.api.http) = {
+      post: "/v1/users/list"
+      body: "*"
+    };
+  };
+  rpc GetSettings(utils.v1.EmptyRequest) returns (iam.v1.SettingsReply) {
+    option (google.api.http) = {
+      get: "/v1/users/me/settings"
+    };
+  };
+  rpc UpdateSettings(iam.v1.SettingsRequest) returns (iam.v1.SettingsReply) {
+    option (google.api.http) = {
+      put: "/v1/users/me/settings"
+      body: "*"
+    };
+  };
+  rpc GetPrivacy(utils.v1.EmptyRequest) returns (iam.v1.PrivacyReply) {
+    option (google.api.http) = {
+      get: "/v1/users/me/privacy"
+    };
+  };
+  rpc UpdatePrivacy(iam.v1.PrivacyRequest) returns (iam.v1.PrivacyReply) {
+    option (google.api.http) = {
+      put: "/v1/users/me/privacy"
+      body: "*"
+    };
+  };
+  // Auth by Phone
+  // request: phone number
+  // returns: id of newly created otp user
+  rpc AuthByPhone(iam.v1.AuthByPhoneRequest) returns (iam.v1.AuthByPhoneReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/phone"
+      body: "*"
+    };
+  };
+  // Auth by Code
+  // after you authorized bu phone, you suppose to enter code that you've got
+  // here request: id from AuthByPhone, code from message returns: bearer token
+  rpc AuthByCode(iam.v1.AuthByCodeRequest) returns (iam.v1.TokenReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/code"
+      body: "*"
+    };
+  };
+  rpc RefreshToken(iam.v1.TenantRequest) returns (iam.v1.TokenReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/token"
+      body: "*"
+    };
+  };
 }
 
 message UserFullReply {
-	iam.v1.User user = 1;
+  iam.v1.User user = 1;
 
-	// field contains contact info
-	optional ContactForIam contact = 2;
-	// field contains relation info
-	optional Relation relation = 3;
-	// field contains commonChat info
-	optional chats.v1.Membership commonChat = 4;
+  // field contains contact info
+  optional ContactForIam contact = 2;
+  // field contains relation info
+  optional Relation relation = 3;
+  // field contains commonChat info
+  optional chats.v1.Membership commonChat = 4;
 
-	repeated iam.v1.TenantShort tenants = 5;
+  repeated iam.v1.TenantShort tenants = 5;
 }
 
 message ContactForIam {
-	string label = 1;
+  string label = 1;
 }
 
 message Relation {
-	bool isBlocked = 1;
-	bool isMuted = 2;
+  bool isBlocked = 1;
+  bool isMuted = 2;
 }

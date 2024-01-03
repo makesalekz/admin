@@ -83,7 +83,12 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 		return nil, nil, err
 	}
 	bffNotificationsService := service.NewBffNotificationsService(bffNotificationsUseCase)
-	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService, bffContactsService, bffNotificationsService)
+	bffChatsUseCase, err := biz.NewBffChatsUseCase(chatsRemote)
+	if err != nil {
+		return nil, nil, err
+	}
+	bffChatsService := service.NewBffChatsService(bffChatsUseCase)
+	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService, bffContactsService, bffNotificationsService, bffChatsService)
 	app := newApp(logger, configConfig, httpServer)
 	return app, func() {
 	}, nil

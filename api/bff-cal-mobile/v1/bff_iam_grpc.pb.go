@@ -69,9 +69,8 @@ type BffIamClient interface {
 	// returns: id of newly created otp user
 	AuthByPhone(ctx context.Context, in *v11.AuthByPhoneRequest, opts ...grpc.CallOption) (*v11.AuthByPhoneReply, error)
 	// Auth by Code
-	// after you authorized bu phone, you suppose to enter code that you've got here
-	// request: id from AuthByPhone, code from message
-	// returns: bearer token
+	// after you authorized bu phone, you suppose to enter code that you've got
+	// here request: id from AuthByPhone, code from message returns: bearer token
 	AuthByCode(ctx context.Context, in *v11.AuthByCodeRequest, opts ...grpc.CallOption) (*v11.TokenReply, error)
 	RefreshToken(ctx context.Context, in *v11.TenantRequest, opts ...grpc.CallOption) (*v11.TokenReply, error)
 }
@@ -234,9 +233,8 @@ type BffIamServer interface {
 	// returns: id of newly created otp user
 	AuthByPhone(context.Context, *v11.AuthByPhoneRequest) (*v11.AuthByPhoneReply, error)
 	// Auth by Code
-	// after you authorized bu phone, you suppose to enter code that you've got here
-	// request: id from AuthByPhone, code from message
-	// returns: bearer token
+	// after you authorized bu phone, you suppose to enter code that you've got
+	// here request: id from AuthByPhone, code from message returns: bearer token
 	AuthByCode(context.Context, *v11.AuthByCodeRequest) (*v11.TokenReply, error)
 	RefreshToken(context.Context, *v11.TenantRequest) (*v11.TokenReply, error)
 	mustEmbedUnimplementedBffIamServer()

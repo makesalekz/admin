@@ -3,11 +3,11 @@ syntax = "proto3";
 package bff_cal_mobile.v1;
 
 import "google/api/annotations.proto";
-import "chats/v1/attachments.proto";
-import "chats/v1/chats.proto";
-import "chats/v1/members.proto";
-import "chats/v1/messages.proto";
-import "chats/v1/models.proto";
+import "api/chats/v1/attachments.proto";
+import "api/chats/v1/chats.proto";
+import "api/chats/v1/members.proto";
+import "api/chats/v1/messages.proto";
+import "api/chats/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
 option java_multiple_files = true;
@@ -170,4 +170,10 @@ service BffChats {
       body: "*"
     };
   };
+}
+
+message ListChatsReply {
+  repeated Chat chats = 1;
+  repeated iam.v1.UserShort users = 2;
+  PaginateReply paginate = 3;
 }
