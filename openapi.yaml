@@ -151,7 +151,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/messages/{messageId}/action:
         put:
             tags:
@@ -216,7 +216,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
         delete:
             tags:
                 - BffChats
@@ -237,7 +237,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/action:
         put:
             tags:
@@ -261,7 +261,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/attachments:
         post:
             tags:
@@ -309,7 +309,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/contacts:
         post:
             tags:
@@ -381,7 +381,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/links:
         post:
             tags:
@@ -454,7 +454,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/member/kick:
         post:
             tags:
@@ -478,7 +478,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/member/role:
         put:
             tags:
@@ -502,7 +502,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/members:
         post:
             tags:
@@ -526,7 +526,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.EmptyReply'
     /v1/chats/{chatId}/members/list:
         post:
             tags:
@@ -1207,6 +1207,10 @@ components:
         chats.v1.DeleteAttachmentReply:
             type: object
             properties: {}
+        chats.v1.EmptyReply:
+            type: object
+            properties: {}
+            description: empty
         chats.v1.InviteMembersRequest:
             type: object
             properties:

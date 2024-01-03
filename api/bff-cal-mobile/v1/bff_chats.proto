@@ -8,157 +8,166 @@ import "chats/v1/chats.proto";
 import "chats/v1/members.proto";
 import "chats/v1/messages.proto";
 import "chats/v1/models.proto";
-import "utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
 option java_multiple_files = true;
 option java_package = "bff_cal_mobile.v1";
 
 service BffChats {
-    rpc CreateDirectChat (chats.v1.CreateDirectChatRequest) returns (ChatReply) {
-        option (google.api.http) = {
-          post: "/v1/chats"
-          body: "*"
-        };
-      };
-      rpc CreateGroupChat (chats.v1.CreateGroupChatRequest) returns (ChatReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/group"
-          body: "*"
-        };
-      };
-      rpc UpdateGroupChat (chats.v1.UpdateGroupChatRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          put: "/v1/chats/{chatId}"
-          body: "*"
-        };
-      };
-      rpc GetChat (chats.v1.ChatRequest) returns (ChatReply) {
-        option (google.api.http) = {
-          get: "/v1/chats/{chatId}"
-        };
-      };
-      rpc ClearChat (chats.v1.ClearChatRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/clear"
-          body: "*"
-        };
-      };
-      rpc DeleteChat (chats.v1.DeleteChatRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          delete: "/v1/chats/{chatId}"
-        };
-      };
-      rpc DoActionOnChat (chats.v1.ChatActionRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          put: "/v1/chats/{chatId}/action"
-          body: "*"
-        };
-      };
-      rpc ListChats (chats.v1.ListChatsRequest) returns (chats.v1.ListChatsReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/list"
-          body: "*"
-        };
-      };
-      // Lists where mentioned in the chat messages (not in the chat details itself)
-      rpc ListChatLocations (chats.v1.ChatListRequest) returns (chats.v1.ListChatLocationsReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/locations"
-          body: "*"
-        };
-      };
-      rpc ListChatLinks (chats.v1.ChatListRequest) returns (chats.v1.ListChatLinksReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/links"
-          body: "*"
-        };
-      };
-      rpc ListChatEvents (chats.v1.ChatListRequest) returns (chats.v1.ListChatEventsReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/events"
-          body: "*"
-        };
-      };
-      rpc ListChatContacts (chats.v1.ChatListRequest) returns (chats.v1.ListChatContactsReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/contacts"
-          body: "*"
-        };
-      };
-      rpc DeleteAttachment (chats.v1.DeleteAttachmentRequest) returns (chats.v1.DeleteAttachmentReply) {
-        option (google.api.http) = {
-          delete: "/v1/chats/attachments/{attachmentId}"
-        };
-      };
-      rpc ListAttachments (chats.v1.ListAttachmentsRequest) returns (chats.v1.ListAttachmentsReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/attachments"
-          body: "*"
-        };
-      };
-      rpc InviteMembers (chats.v1.InviteMembersRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/members"
-          body: "*"
-        };
-      };
-      rpc ListMembers (chats.v1.ListMembersRequest) returns (chats.v1.ListMembersReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/members/list"
-          body: "*"
-        };
-      };
-      rpc JoinChat (chats.v1.ChatRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/join"
-          body: "*"
-        };
-      };
-      rpc KickMember (chats.v1.ChatMemberRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/member/kick"
-          body: "*"
-        };
-      };
-      rpc ChangeMemberRole (chats.v1.ChangeMemberRoleRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          put: "/v1/chats/{chatId}/member/role"
-          body: "*"
-        };
-      };
-      rpc ChangeMemberAutosave (chats.v1.ChangeMemberAutosaveRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          put: "/v1/chats/{chatId}/member/autosave"
-          body: "*"
-        };
-      };
-      rpc SendMessage (chats.v1.SendMessageRequest) returns (chats.v1.MessageReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/messages"
-          body: "*"
-        };
-      };
-      rpc ListMessages (chats.v1.ListMessagesRequest) returns (chats.v1.ListMessagesReply) {
-        option (google.api.http) = {
-          post: "/v1/chats/{chatId}/messages/list"
-          body: "*"
-        };
-      };
-      rpc DeleteMessage (chats.v1.MessageRequest) returns (utils.v1.EmptyReply) {
-        option (google.api.http) = {
-          delete: "/v1/chats/messages/{messageId}"
-        };
-      };
-      rpc DoActionOnMessage (chats.v1.MessageActionRequest) returns (chats.v1.MessageReply) {
-        option (google.api.http) = {
-          put: "/v1/chats/messages/{messageId}/action"
-          body: "*"
-        };
-      };
+  rpc CreateDirectChat(chats.v1.CreateDirectChatRequest)
+      returns (chats.v1.ChatReply) {
+    option (google.api.http) = {
+      post: "/v1/chats"
+      body: "*"
+    };
+  };
+  rpc CreateGroupChat(chats.v1.CreateGroupChatRequest)
+      returns (chats.v1.ChatReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/group"
+      body: "*"
+    };
+  };
+  rpc UpdateGroupChat(chats.v1.UpdateGroupChatRequest)
+      returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/chats/{chatId}"
+      body: "*"
+    };
+  };
+  rpc GetChat(chats.v1.ChatRequest) returns (chats.v1.ChatReply) {
+    option (google.api.http) = {
+      get: "/v1/chats/{chatId}"
+    };
+  };
+  rpc ClearChat(chats.v1.ClearChatRequest) returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/clear"
+      body: "*"
+    };
+  };
+  rpc DeleteChat(chats.v1.DeleteChatRequest) returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/chats/{chatId}"
+    };
+  };
+  rpc DoActionOnChat(chats.v1.ChatActionRequest) returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/chats/{chatId}/action"
+      body: "*"
+    };
+  };
+  rpc ListChats(chats.v1.ListChatsRequest) returns (chats.v1.ListChatsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/list"
+      body: "*"
+    };
+  };
+  // Lists where mentioned in the chat messages (not in the chat details itself)
+  rpc ListChatLocations(chats.v1.ChatListRequest)
+      returns (chats.v1.ListChatLocationsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/locations"
+      body: "*"
+    };
+  };
+  rpc ListChatLinks(chats.v1.ChatListRequest)
+      returns (chats.v1.ListChatLinksReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/links"
+      body: "*"
+    };
+  };
+  rpc ListChatEvents(chats.v1.ChatListRequest)
+      returns (chats.v1.ListChatEventsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/events"
+      body: "*"
+    };
+  };
+  rpc ListChatContacts(chats.v1.ChatListRequest)
+      returns (chats.v1.ListChatContactsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/contacts"
+      body: "*"
+    };
+  };
+  rpc DeleteAttachment(chats.v1.DeleteAttachmentRequest)
+      returns (chats.v1.DeleteAttachmentReply) {
+    option (google.api.http) = {
+      delete: "/v1/chats/attachments/{attachmentId}"
+    };
+  };
+  rpc ListAttachments(chats.v1.ListAttachmentsRequest)
+      returns (chats.v1.ListAttachmentsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/attachments"
+      body: "*"
+    };
+  };
+  rpc InviteMembers(chats.v1.InviteMembersRequest)
+      returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/members"
+      body: "*"
+    };
+  };
+  rpc ListMembers(chats.v1.ListMembersRequest)
+      returns (chats.v1.ListMembersReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/members/list"
+      body: "*"
+    };
+  };
+  rpc JoinChat(chats.v1.ChatRequest) returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/join"
+      body: "*"
+    };
+  };
+  rpc KickMember(chats.v1.ChatMemberRequest) returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/member/kick"
+      body: "*"
+    };
+  };
+  rpc ChangeMemberRole(chats.v1.ChangeMemberRoleRequest)
+      returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/chats/{chatId}/member/role"
+      body: "*"
+    };
+  };
+  rpc ChangeMemberAutosave(chats.v1.ChangeMemberAutosaveRequest)
+      returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/chats/{chatId}/member/autosave"
+      body: "*"
+    };
+  };
+  rpc SendMessage(chats.v1.SendMessageRequest) returns (chats.v1.MessageReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/messages"
+      body: "*"
+    };
+  };
+  rpc ListMessages(chats.v1.ListMessagesRequest)
+      returns (chats.v1.ListMessagesReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/{chatId}/messages/list"
+      body: "*"
+    };
+  };
+  rpc DeleteMessage(chats.v1.MessageRequest) returns (chats.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/chats/messages/{messageId}"
+    };
+  };
+  rpc DoActionOnMessage(chats.v1.MessageActionRequest)
+      returns (chats.v1.MessageReply) {
+    option (google.api.http) = {
+      put: "/v1/chats/messages/{messageId}/action"
+      body: "*"
+    };
+  };
 }
-
-message ChatReply {
-    Chat chat = 1;
-    repeated iam.v1.UserShort users = 2;
-  }

@@ -8,4 +8,5 @@ var ProviderSet = wire.NewSet(
 	NewBffIamUseCase,
 	NewBffContactsUseCase,
 	NewBffNotificaionsUseCase,
+	NewBffChatsUseCase,
 )
