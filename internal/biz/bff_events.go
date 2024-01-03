@@ -1,0 +1,121 @@
+package biz
+
+import (
+	"context"
+
+	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
+	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
+	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+)
+
+type BffEventsUseCase struct {
+	iam    *data.IamRemote
+	events *data.EventsRemote
+}
+
+// NewGreeterUsecase new a Greeter usecase.
+func NewBffEventsUseCase(
+	iam *data.IamRemote,
+	events *data.EventsRemote,
+) (*BffEventsUseCase, error) {
+	return &BffEventsUseCase{
+		iam:    iam,
+		events: events,
+	}, nil
+}
+
+func (uc *BffEventsUseCase) CreateEvent(ctx context.Context, req *events_v1.CreateEventsRequest) (*v1.EventReply, error) {
+	reply, err := uc.events.CreateEvent(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return &v1.EventReply{
+		Event: reply.Event,
+	}, nil
+}
+
+func (uc *BffEventsUseCase) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventsRequest) (*events_v1.EventReply, error) {
+	return uc.events.UpdateEvent(ctx, req)
+}
+
+func (uc *BffEventsUseCase) DeleteEvent(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.DeleteEvent(ctx, req)
+}
+
+func (uc *BffEventsUseCase) DeleteEventCover(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.DeleteEventCover(ctx, req)
+}
+
+func (uc *BffEventsUseCase) GetEvent(ctx context.Context, req *events_v1.EventRequest) (*events_v1.EventReply, error) {
+	return uc.events.GetEvent(ctx, req)
+}
+
+func (uc *BffEventsUseCase) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*events_v1.ListEventsReply, error) {
+	return uc.events.ListEvents(ctx, req)
+}
+
+func (uc *BffEventsUseCase) CommonEvents(ctx context.Context, req *events_v1.CommonEventsRequest) (*events_v1.ListEventsReply, error) {
+	return uc.events.CommonEvents(ctx, req)
+}
+
+func (uc *BffEventsUseCase) CreateAttachments(ctx context.Context, req *events_v1.CreateAttachmentsRequest) (*events_v1.AttachmentsReply, error) {
+	return uc.events.CreateAttachments(ctx, req)
+}
+
+func (uc *BffEventsUseCase) DeleteAttachment(ctx context.Context, req *events_v1.DeleteAttachmentRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.DeleteAttachment(ctx, req)
+}
+
+func (uc *BffEventsUseCase) ListAttachments(ctx context.Context, req *events_v1.ListAttachmentsRequest) (*events_v1.ListAttachmentsReply, error) {
+	return uc.events.ListAttachments(ctx, req)
+}
+
+func (uc *BffEventsUseCase) CreateLinks(ctx context.Context, req *events_v1.CreateLinksRequest) (*events_v1.CreateLinksReply, error) {
+	return uc.events.CreateLinks(ctx, req)
+}
+
+func (uc *BffEventsUseCase) DeleteLinks(ctx context.Context, req *events_v1.DeleteLinksRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.DeleteLinks(ctx, req)
+}
+
+func (uc *BffEventsUseCase) ListLinks(ctx context.Context, req *events_v1.ListLinksRequest) (*events_v1.ListLinksReply, error) {
+	return uc.events.ListLinks(ctx, req)
+}
+
+func (uc *BffEventsUseCase) DeleteEventLocation(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.DeleteEventLocation(ctx, req)
+}
+
+func (uc *BffEventsUseCase) InviteMembers(ctx context.Context, req *events_v1.InviteMembersRequest) (*events_v1.InviteMembersReply, error) {
+	return uc.events.InviteMembers(ctx, req)
+}
+
+func (uc *BffEventsUseCase) UpdateMemberStatus(ctx context.Context, req *events_v1.UpdateMemberStatusRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.UpdateMemberStatus(ctx, req)
+}
+
+func (uc *BffEventsUseCase) UpdateMemberRemind(ctx context.Context, req *events_v1.UpdateMemberRemindRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.UpdateMemberRemind(ctx, req)
+}
+
+func (uc *BffEventsUseCase) UpdateMemberRole(ctx context.Context, req *events_v1.UpdateMemberRoleRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.UpdateMemberRole(ctx, req)
+}
+
+func (uc *BffEventsUseCase) KickMember(ctx context.Context, req *events_v1.KickMemberRequest) (*utils_v1.EmptyReply, error) {
+	return uc.events.KickMember(ctx, req)
+}
+
+func (uc *BffEventsUseCase) GetMember(ctx context.Context, req *events_v1.GetMemberRequest) (*events_v1.GetMemberReply, error) {
+	return uc.events.GetMember(ctx, req)
+}
+
+func (uc *BffEventsUseCase) ListMembers(ctx context.Context, req *events_v1.ListMembersRequest) (*events_v1.ListMembersReply, error) {
+	return uc.events.ListMembers(ctx, req)
+}
+
+func (uc *BffEventsUseCase) GetMemberHistory(ctx context.Context, req *events_v1.GetMemberHistoryRequest) (*events_v1.GetMemberHistoryReply, error) {
+	return uc.events.GetMemberHistory(ctx, req)
+}

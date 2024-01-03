@@ -1,0 +1,171 @@
+syntax = "proto3";
+
+package bff_cal_mobile.v1;
+
+import "google/api/annotations.proto";
+import "api/events/v1/models.proto";
+import "api/events/v1/attachments.proto";
+import "api/events/v1/events.proto";
+import "api/events/v1/links.proto";
+import "api/events/v1/members.proto";
+import "api/iam/v1/models.proto";
+import "api/utils/v1/models.proto";
+
+option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
+option java_multiple_files = true;
+option java_package = "bff_cal_mobile.v1";
+
+service BffEvents {
+  // events
+  rpc CreateEvent(events.v1.CreateEventsRequest) returns (EventReply) {
+    option (google.api.http) = {
+      post: "/v1/events"
+      body: "*"
+    };
+  };
+  rpc UpdateEvent(events.v1.UpdateEventsRequest) returns (EventReply) {
+    option (google.api.http) = {
+      put: "/v1/events/{eventId}"
+      body: "*"
+    };
+  };
+  rpc DeleteEvent(events.v1.EventRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/events/{eventId}"
+    };
+  };
+  rpc DeleteEventCover(events.v1.EventRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/events/{eventId}/cover"
+    };
+  };
+  rpc GetEvent(events.v1.EventRequest) returns (EventReply) {
+    option (google.api.http) = {
+      get: "/v1/events/{eventId}"
+    };
+  };
+  rpc ListEvents(events.v1.ListEventsRequest)
+      returns (events.v1.ListEventsReply) {
+    option (google.api.http) = {
+      post: "/v1/events/list"
+      body: "*"
+    };
+  };
+  rpc CommonEvents(events.v1.CommonEventsRequest)
+      returns (events.v1.ListEventsReply) {
+    option (google.api.http) = {
+      post: "/v1/events/common/{userId}"
+      body: "*"
+    };
+  };
+
+  // attachments
+  rpc CreateAttachments(events.v1.CreateAttachmentsRequest)
+      returns (events.v1.AttachmentsReply) {
+    option (google.api.http) = {
+      post: "/v1/events/{eventId}/attachments"
+      body: "*"
+    };
+  };
+  rpc DeleteAttachment(events.v1.DeleteAttachmentRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/events/{eventId}/attachments/{attachmentId}"
+    };
+  };
+  rpc ListAttachments(events.v1.ListAttachmentsRequest)
+      returns (events.v1.ListAttachmentsReply) {
+    option (google.api.http) = {
+      post: "/v1/events/{eventId}/attachments/list"
+      body: "*"
+    };
+  };
+
+  // links
+  rpc CreateLinks(events.v1.CreateLinksRequest)
+      returns (events.v1.CreateLinksReply) {
+    option (google.api.http) = {
+      post: "/v1/events/{eventId}/links"
+      body: "*"
+    };
+  };
+  rpc DeleteLinks(events.v1.DeleteLinksRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/events/{eventId}/links/{linkId}"
+    };
+  };
+  rpc ListLinks(events.v1.ListLinksRequest) returns (events.v1.ListLinksReply) {
+    option (google.api.http) = {
+      post: "/v1/events/{eventId}/links/list"
+      body: "*"
+    };
+  };
+
+  // locations
+  rpc DeleteEventLocation(events.v1.EventRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/events/{eventId}/location"
+    };
+  };
+
+  // members
+  rpc InviteMembers(events.v1.InviteMembersRequest)
+      returns (events.v1.InviteMembersReply) {
+    option (google.api.http) = {
+      post: "/v1/events/{eventId}/members"
+      body: "*"
+    };
+  };
+  rpc UpdateMemberStatus(events.v1.UpdateMemberStatusRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/events/{eventId}/members/status"
+      body: "*"
+    };
+  };
+  rpc UpdateMemberRemind(events.v1.UpdateMemberRemindRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/events/{eventId}/members/remind"
+      body: "*"
+    };
+  };
+  rpc UpdateMemberRole(events.v1.UpdateMemberRoleRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/events/{eventId}/members/role"
+      body: "*"
+    };
+  };
+  rpc KickMember(events.v1.KickMemberRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/events/{eventId}/members/kick"
+      body: "*"
+    };
+  };
+  rpc GetMember(events.v1.GetMemberRequest) returns (events.v1.GetMemberReply) {
+    option (google.api.http) = {
+      get: "/v1/events/{eventId}/members/{userId}"
+    };
+  };
+  rpc ListMembers(events.v1.ListMembersRequest)
+      returns (events.v1.ListMembersReply) {
+    option (google.api.http) = {
+      post: "/v1/events/{eventId}/members/list"
+      body: "*"
+    };
+  };
+  rpc GetMemberHistory(events.v1.GetMemberHistoryRequest)
+      returns (events.v1.GetMemberHistoryReply) {
+    option (google.api.http) = {
+      post: "/v1/events/{eventId}/members/history"
+      body: "*"
+    };
+  };
+}
+
+message EventReply {
+  events.v1.Event event = 1;
+  optional iam.v1.UserShort owner = 2;
+}
