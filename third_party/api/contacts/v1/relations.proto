@@ -15,6 +15,7 @@ service Relations {
   rpc UpdateRelation(RelationUserRequest) returns (utils.v1.EmptyReply);
   rpc GetBlockingUsers(UserRequest) returns (UsersReply);
   rpc GetRelations(GetRelationsRequest) returns (UserRelationsReply);
+  rpc GetIncomingRelations(GetRelationsRequest) returns (UserRelationsReply);
 }
 
 message RelationUserRequest {

@@ -212,7 +212,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/contacts.v1.ContactReply'
         delete:
             tags:
                 - BffContacts

@@ -66,7 +66,7 @@ func (s *BffContactsService) GetLabelsByUserId(ctx context.Context, req *contact
 	return contactReply, nil
 }
 
-func (s *BffContactsService) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*utils_v1.EmptyReply, error) {
+func (s *BffContactsService) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.ContactReply, error) {
 	contactReply, err := s.uc.UpdateContact(ctx, req)
 	if err != nil {
 		return nil, err

@@ -29,7 +29,7 @@ service BffContacts {
     };
   };
   rpc UpdateContact(contacts.v1.UpdateContactRequest)
-      returns (utils.v1.EmptyReply) {
+      returns (contacts.v1.ContactReply) {
     option (google.api.http) = {
       put: "/v1/contacts/{contactId}"
       body: "*"

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.5.1] - 03-01-2024
+
+### Added 
+- added ContactReply to UpdateContact
+
+### Fixed
+- now when contact posted second time, it will be updated.
+- fixed a bug, when label is null and method posts already existing contact
+
+### Changed
+- Updated dependencies
+
 ## [0.5.0] - 26-12-2023
 
 ### Changed

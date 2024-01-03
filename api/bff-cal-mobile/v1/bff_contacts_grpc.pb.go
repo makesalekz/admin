@@ -37,7 +37,7 @@ const (
 type BffContactsClient interface {
 	CreateContact(ctx context.Context, in *v1.CreateContactRequest, opts ...grpc.CallOption) (*v1.ContactReply, error)
 	CreateContacts(ctx context.Context, in *v1.CreateContactsRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
-	UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v1.ContactReply, error)
 	DeleteContact(ctx context.Context, in *v1.DeleteContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	// ListContacts
 	// Request: pagination request and query
@@ -77,8 +77,8 @@ func (c *bffContactsClient) CreateContacts(ctx context.Context, in *v1.CreateCon
 	return out, nil
 }
 
-func (c *bffContactsClient) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
-	out := new(v11.EmptyReply)
+func (c *bffContactsClient) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...grpc.CallOption) (*v1.ContactReply, error) {
+	out := new(v1.ContactReply)
 	err := c.cc.Invoke(ctx, BffContacts_UpdateContact_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -137,7 +137,7 @@ func (c *bffContactsClient) UpdateRelation(ctx context.Context, in *v1.RelationU
 type BffContactsServer interface {
 	CreateContact(context.Context, *v1.CreateContactRequest) (*v1.ContactReply, error)
 	CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error)
-	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v11.EmptyReply, error)
+	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v1.ContactReply, error)
 	DeleteContact(context.Context, *v1.DeleteContactRequest) (*v11.EmptyReply, error)
 	// ListContacts
 	// Request: pagination request and query
@@ -162,7 +162,7 @@ func (UnimplementedBffContactsServer) CreateContact(context.Context, *v1.CreateC
 func (UnimplementedBffContactsServer) CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateContacts not implemented")
 }
-func (UnimplementedBffContactsServer) UpdateContact(context.Context, *v1.UpdateContactRequest) (*v11.EmptyReply, error) {
+func (UnimplementedBffContactsServer) UpdateContact(context.Context, *v1.UpdateContactRequest) (*v1.ContactReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateContact not implemented")
 }
 func (UnimplementedBffContactsServer) DeleteContact(context.Context, *v1.DeleteContactRequest) (*v11.EmptyReply, error) {

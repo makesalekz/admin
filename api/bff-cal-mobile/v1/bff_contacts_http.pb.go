@@ -43,7 +43,7 @@ type BffContactsHTTPServer interface {
 	// ListContacts ListContacts
 	// Request: pagination request and query
 	ListContacts(context.Context, *v1.ListContactsRequest) (*ListContactsReply, error)
-	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v11.EmptyReply, error)
+	UpdateContact(context.Context, *v1.UpdateContactRequest) (*v1.ContactReply, error)
 	UpdateRelation(context.Context, *v1.RelationUserRequest) (*v11.EmptyReply, error)
 }
 
@@ -123,7 +123,7 @@ func _BffContacts_UpdateContact0_HTTP_Handler(srv BffContactsHTTPServer) func(ct
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.EmptyReply)
+		reply := out.(*v1.ContactReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -245,7 +245,7 @@ type BffContactsHTTPClient interface {
 	GetBlockedUsers(ctx context.Context, req *v1.UserRequest, opts ...http.CallOption) (rsp *v1.UsersReply, err error)
 	GetLabelsByUserId(ctx context.Context, req *v1.GetLabelsByUserIdRequest, opts ...http.CallOption) (rsp *v1.GetLabelsByUserIdResponse, err error)
 	ListContacts(ctx context.Context, req *v1.ListContactsRequest, opts ...http.CallOption) (rsp *ListContactsReply, err error)
-	UpdateContact(ctx context.Context, req *v1.UpdateContactRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
+	UpdateContact(ctx context.Context, req *v1.UpdateContactRequest, opts ...http.CallOption) (rsp *v1.ContactReply, err error)
 	UpdateRelation(ctx context.Context, req *v1.RelationUserRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 }
 
@@ -335,8 +335,8 @@ func (c *BffContactsHTTPClientImpl) ListContacts(ctx context.Context, in *v1.Lis
 	return &out, err
 }
 
-func (c *BffContactsHTTPClientImpl) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
-	var out v11.EmptyReply
+func (c *BffContactsHTTPClientImpl) UpdateContact(ctx context.Context, in *v1.UpdateContactRequest, opts ...http.CallOption) (*v1.ContactReply, error) {
+	var out v1.ContactReply
 	pattern := "/v1/contacts/{contactId}"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffContactsUpdateContact))

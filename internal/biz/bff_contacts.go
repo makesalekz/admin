@@ -98,7 +98,7 @@ func (uc *BffContactsUseCase) GetLabelsByUserId(ctx context.Context, req *contac
 	return uc.contacts.GetLabelsByUserId(ctx, req)
 }
 
-func (uc *BffContactsUseCase) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*utils_v1.EmptyReply, error) {
+func (uc *BffContactsUseCase) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.ContactReply, error) {
 	return uc.contacts.UpdateContact(ctx, req)
 }
 
