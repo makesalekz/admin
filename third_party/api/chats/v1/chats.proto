@@ -115,23 +115,25 @@ message UpdateGroupChatRequest {
 
 message ClearChatRequest {
   int64 chatId = 1;
-  optional bool isHard = 2;
+  bool isHard = 2;
 }
 
 message DeleteChatRequest {
   int64 chatId = 1;
-  optional bool isHard = 2;
+  bool isHard = 2;
 }
 
 message ChatActionRequest {
   int64 chatId = 1;
-  int64 ownerId = 2;
-  string action = 3;
-  string muteTill = 4;
+  string action = 2;
+  string muteTill = 3;
 }
 
 message ListChatsRequest {
-  PaginateRequest paginate = 1;
+  bool unreadOnly = 1;
+  bool isArchived = 2;
+  repeated string types = 3;
+  PaginateRequest paginate = 4;
 }
 message ListChatsReply {
   repeated Chat chats = 1;
@@ -155,11 +157,13 @@ message ListChatLinksReply {
 }
 
 message ListChatEventsReply {
-  repeated events.v1.Event events = 1;
-  PaginateReply paginate = 2;
+  repeated int64 eventIds = 1;
+  repeated events.v1.Event events = 2;
+  PaginateReply paginate = 3;
 }
 
 message ListChatContactsReply {
-  repeated contacts.v1.Contact contacts = 1;
-  PaginateReply paginate = 2;
+  repeated int64 contactIds = 1;
+  repeated contacts.v1.Contact contacts = 2;
+  PaginateReply paginate = 3;
 }
