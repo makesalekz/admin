@@ -1783,10 +1783,15 @@ components:
         contacts.v1.UsersReply:
             type: object
             properties:
+                userIds:
+                    type: array
+                    items:
+                        type: string
                 users:
                     type: array
                     items:
                         $ref: '#/components/schemas/iam.v1.UserShort'
+                    description: DEPRECATED. Marked for removal. Breaks convention. Will be moved to Bff
         events.v1.Event:
             type: object
             properties:
