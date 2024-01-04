@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.6.1] - 03-01-2024
+
+### Fixed
+- fixed absence of ShortUser in CreateContact
+
 ## [0.6.0] - 03-01-2024
 
 ### Added 
