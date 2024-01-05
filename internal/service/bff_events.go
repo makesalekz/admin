@@ -102,7 +102,7 @@ func (s *BffEventsService) GetEvent(ctx context.Context, req *events_v1.EventReq
 	return reply, nil
 }
 
-func (s *BffEventsService) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*events_v1.ListEventsReply, error) {
+func (s *BffEventsService) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*v1.ListEventsReply, error) {
 	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
 	if req.ActorId == 0 {
 		return nil, v1.ErrorUnauthorized("invalid token")
@@ -116,7 +116,7 @@ func (s *BffEventsService) ListEvents(ctx context.Context, req *events_v1.ListEv
 	return reply, nil
 }
 
-func (s *BffEventsService) CommonEvents(ctx context.Context, req *events_v1.CommonEventsRequest) (*events_v1.ListEventsReply, error) {
+func (s *BffEventsService) CommonEvents(ctx context.Context, req *events_v1.CommonEventsRequest) (*v1.ListEventsReply, error) {
 	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
 	if req.ActorId == 0 {
 		return nil, v1.ErrorUnauthorized("invalid token")

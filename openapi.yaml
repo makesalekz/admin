@@ -272,7 +272,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/events.v1.ListEventsReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListEventsReply'
     /v1/events/list:
         post:
             tags:
@@ -290,7 +290,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/events.v1.ListEventsReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListEventsReply'
     /v1/events/{eventId}:
         get:
             tags:
@@ -1046,6 +1046,19 @@ components:
                         $ref: '#/components/schemas/bff_cal_mobile.v1.ContactReply'
                 paginate:
                     $ref: '#/components/schemas/contacts.v1.PaginateReply'
+        bff_cal_mobile.v1.ListEventsReply:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Event'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListNotificationsReply:
             type: object
             properties:
@@ -1457,15 +1470,6 @@ components:
                         type: string
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateRequest'
-        events.v1.ListEventsReply:
-            type: object
-            properties:
-                events:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/events.v1.Event'
-                paginate:
-                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         events.v1.ListEventsRequest:
             type: object
             properties:

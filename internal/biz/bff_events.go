@@ -8,19 +8,25 @@ import (
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+
+	"github.com/go-kratos/kratos/v2/log"
+	"golang.org/x/exp/maps"
 )
 
 type BffEventsUseCase struct {
+	log    *log.Helper
 	iam    *data.IamRemote
 	events *data.EventsRemote
 }
 
 // NewGreeterUsecase new a Greeter usecase.
 func NewBffEventsUseCase(
+	logger log.Logger,
 	iam *data.IamRemote,
 	events *data.EventsRemote,
 ) (*BffEventsUseCase, error) {
 	return &BffEventsUseCase{
+		log:    log.NewHelper(log.With(logger, "module", "usecase/bff_events")),
 		iam:    iam,
 		events: events,
 	}, nil
@@ -91,12 +97,49 @@ func (uc *BffEventsUseCase) GetEvent(ctx context.Context, req *events_v1.EventRe
 	}, nil
 }
 
-func (uc *BffEventsUseCase) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*events_v1.ListEventsReply, error) {
-	return uc.events.ListEvents(ctx, req)
+func (uc *BffEventsUseCase) eventsJoinUsers(ctx context.Context, eventsReply *events_v1.ListEventsReply) (result *v1.ListEventsReply) {
+	result = &v1.ListEventsReply{
+		Events:   eventsReply.Events,
+		Paginate: eventsReply.Paginate,
+	}
+
+	if len(result.Events) == 0 {
+		return
+	}
+
+	ownersMap := make(map[int64]bool)
+	for _, event := range result.Events {
+		ownersMap[event.OwnerId] = true
+	}
+
+	usersReply, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{
+		Ids: maps.Keys(ownersMap),
+	})
+	if err != nil {
+		uc.log.Warnf("can't get users: %s", err.Error())
+		return
+	}
+
+	result.Users = usersReply.Users
+	return
 }
 
-func (uc *BffEventsUseCase) CommonEvents(ctx context.Context, req *events_v1.CommonEventsRequest) (*events_v1.ListEventsReply, error) {
-	return uc.events.CommonEvents(ctx, req)
+func (uc *BffEventsUseCase) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*v1.ListEventsReply, error) {
+	eventsReply, err := uc.events.ListEvents(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.eventsJoinUsers(ctx, eventsReply), nil
+}
+
+func (uc *BffEventsUseCase) CommonEvents(ctx context.Context, req *events_v1.CommonEventsRequest) (*v1.ListEventsReply, error) {
+	eventsReply, err := uc.events.CommonEvents(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.eventsJoinUsers(ctx, eventsReply), nil
 }
 
 func (uc *BffEventsUseCase) CreateAttachments(ctx context.Context, req *events_v1.CreateAttachmentsRequest) (*events_v1.AttachmentsReply, error) {

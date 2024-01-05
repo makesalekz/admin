@@ -55,8 +55,8 @@ type BffEventsClient interface {
 	DeleteEvent(ctx context.Context, in *v1.EventRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	DeleteEventCover(ctx context.Context, in *v1.EventRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	GetEvent(ctx context.Context, in *v1.EventRequest, opts ...grpc.CallOption) (*EventReply, error)
-	ListEvents(ctx context.Context, in *v1.ListEventsRequest, opts ...grpc.CallOption) (*v1.ListEventsReply, error)
-	CommonEvents(ctx context.Context, in *v1.CommonEventsRequest, opts ...grpc.CallOption) (*v1.ListEventsReply, error)
+	ListEvents(ctx context.Context, in *v1.ListEventsRequest, opts ...grpc.CallOption) (*ListEventsReply, error)
+	CommonEvents(ctx context.Context, in *v1.CommonEventsRequest, opts ...grpc.CallOption) (*ListEventsReply, error)
 	// attachments
 	CreateAttachments(ctx context.Context, in *v1.CreateAttachmentsRequest, opts ...grpc.CallOption) (*v1.AttachmentsReply, error)
 	DeleteAttachment(ctx context.Context, in *v1.DeleteAttachmentRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -131,8 +131,8 @@ func (c *bffEventsClient) GetEvent(ctx context.Context, in *v1.EventRequest, opt
 	return out, nil
 }
 
-func (c *bffEventsClient) ListEvents(ctx context.Context, in *v1.ListEventsRequest, opts ...grpc.CallOption) (*v1.ListEventsReply, error) {
-	out := new(v1.ListEventsReply)
+func (c *bffEventsClient) ListEvents(ctx context.Context, in *v1.ListEventsRequest, opts ...grpc.CallOption) (*ListEventsReply, error) {
+	out := new(ListEventsReply)
 	err := c.cc.Invoke(ctx, BffEvents_ListEvents_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -140,8 +140,8 @@ func (c *bffEventsClient) ListEvents(ctx context.Context, in *v1.ListEventsReque
 	return out, nil
 }
 
-func (c *bffEventsClient) CommonEvents(ctx context.Context, in *v1.CommonEventsRequest, opts ...grpc.CallOption) (*v1.ListEventsReply, error) {
-	out := new(v1.ListEventsReply)
+func (c *bffEventsClient) CommonEvents(ctx context.Context, in *v1.CommonEventsRequest, opts ...grpc.CallOption) (*ListEventsReply, error) {
+	out := new(ListEventsReply)
 	err := c.cc.Invoke(ctx, BffEvents_CommonEvents_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -294,8 +294,8 @@ type BffEventsServer interface {
 	DeleteEvent(context.Context, *v1.EventRequest) (*v11.EmptyReply, error)
 	DeleteEventCover(context.Context, *v1.EventRequest) (*v11.EmptyReply, error)
 	GetEvent(context.Context, *v1.EventRequest) (*EventReply, error)
-	ListEvents(context.Context, *v1.ListEventsRequest) (*v1.ListEventsReply, error)
-	CommonEvents(context.Context, *v1.CommonEventsRequest) (*v1.ListEventsReply, error)
+	ListEvents(context.Context, *v1.ListEventsRequest) (*ListEventsReply, error)
+	CommonEvents(context.Context, *v1.CommonEventsRequest) (*ListEventsReply, error)
 	// attachments
 	CreateAttachments(context.Context, *v1.CreateAttachmentsRequest) (*v1.AttachmentsReply, error)
 	DeleteAttachment(context.Context, *v1.DeleteAttachmentRequest) (*v11.EmptyReply, error)
@@ -337,10 +337,10 @@ func (UnimplementedBffEventsServer) DeleteEventCover(context.Context, *v1.EventR
 func (UnimplementedBffEventsServer) GetEvent(context.Context, *v1.EventRequest) (*EventReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetEvent not implemented")
 }
-func (UnimplementedBffEventsServer) ListEvents(context.Context, *v1.ListEventsRequest) (*v1.ListEventsReply, error) {
+func (UnimplementedBffEventsServer) ListEvents(context.Context, *v1.ListEventsRequest) (*ListEventsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListEvents not implemented")
 }
-func (UnimplementedBffEventsServer) CommonEvents(context.Context, *v1.CommonEventsRequest) (*v1.ListEventsReply, error) {
+func (UnimplementedBffEventsServer) CommonEvents(context.Context, *v1.CommonEventsRequest) (*ListEventsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CommonEvents not implemented")
 }
 func (UnimplementedBffEventsServer) CreateAttachments(context.Context, *v1.CreateAttachmentsRequest) (*v1.AttachmentsReply, error) {

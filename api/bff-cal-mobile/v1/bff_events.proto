@@ -44,15 +44,13 @@ service BffEvents {
       get: "/v1/events/{eventId}"
     };
   };
-  rpc ListEvents(events.v1.ListEventsRequest)
-      returns (events.v1.ListEventsReply) {
+  rpc ListEvents(events.v1.ListEventsRequest) returns (ListEventsReply) {
     option (google.api.http) = {
       post: "/v1/events/list"
       body: "*"
     };
   };
-  rpc CommonEvents(events.v1.CommonEventsRequest)
-      returns (events.v1.ListEventsReply) {
+  rpc CommonEvents(events.v1.CommonEventsRequest) returns (ListEventsReply) {
     option (google.api.http) = {
       post: "/v1/events/common/{userId}"
       body: "*"
@@ -168,4 +166,10 @@ service BffEvents {
 message EventReply {
   events.v1.Event event = 1;
   optional iam.v1.UserShort owner = 2;
+}
+
+message ListEventsReply {
+  repeated events.v1.Event events = 1;
+  repeated iam.v1.UserShort users = 2;
+  utils.v1.PaginateReply paginate = 3;
 }
