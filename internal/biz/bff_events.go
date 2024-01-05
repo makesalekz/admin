@@ -198,7 +198,32 @@ func (uc *BffEventsUseCase) DeleteLinks(ctx context.Context, req *events_v1.Dele
 }
 
 func (uc *BffEventsUseCase) ListLinks(ctx context.Context, req *events_v1.ListLinksRequest) (*events_v1.ListLinksReply, error) {
-	return uc.events.ListLinks(ctx, req)
+	linksReply, err := uc.events.ListLinks(ctx, req)
+
+	result := &events_v1.ListLinksReply{
+		Links:    linksReply.Links,
+		Paginate: linksReply.Paginate,
+	}
+
+	if len(result.Links) == 0 {
+		return result, nil
+	}
+
+	usersIdsMap := make(map[int64]bool)
+	for _, link := range result.Links {
+		usersIdsMap[link.OwnerId] = true
+	}
+
+	usersReply, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{
+		Ids: maps.Keys(usersIdsMap),
+	})
+	if err == nil {
+		result.Users = usersReply.Users
+	} else {
+		uc.log.Warnf("can't get users: %s", err.Error())
+	}
+
+	return result, nil
 }
 
 func (uc *BffEventsUseCase) DeleteEventLocation(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
