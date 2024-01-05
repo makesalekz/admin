@@ -49,7 +49,7 @@ type BffEventsHTTPServer interface {
 	// CreateAttachments attachments
 	CreateAttachments(context.Context, *v1.CreateAttachmentsRequest) (*v1.AttachmentsReply, error)
 	// CreateEvent events
-	CreateEvent(context.Context, *v1.CreateEventsRequest) (*EventReply, error)
+	CreateEvent(context.Context, *v1.CreateEventRequest) (*EventReply, error)
 	// CreateLinks links
 	CreateLinks(context.Context, *v1.CreateLinksRequest) (*v1.CreateLinksReply, error)
 	DeleteAttachment(context.Context, *v1.DeleteAttachmentRequest) (*v11.EmptyReply, error)
@@ -68,7 +68,7 @@ type BffEventsHTTPServer interface {
 	ListEvents(context.Context, *v1.ListEventsRequest) (*v1.ListEventsReply, error)
 	ListLinks(context.Context, *v1.ListLinksRequest) (*v1.ListLinksReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error)
-	UpdateEvent(context.Context, *v1.UpdateEventsRequest) (*EventReply, error)
+	UpdateEvent(context.Context, *v1.UpdateEventRequest) (*EventReply, error)
 	UpdateMemberRemind(context.Context, *v1.UpdateMemberRemindRequest) (*v11.EmptyReply, error)
 	UpdateMemberRole(context.Context, *v1.UpdateMemberRoleRequest) (*v11.EmptyReply, error)
 	UpdateMemberStatus(context.Context, *v1.UpdateMemberStatusRequest) (*v11.EmptyReply, error)
@@ -102,7 +102,7 @@ func RegisterBffEventsHTTPServer(s *http.Server, srv BffEventsHTTPServer) {
 
 func _BffEvents_CreateEvent0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.CreateEventsRequest
+		var in v1.CreateEventRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -111,7 +111,7 @@ func _BffEvents_CreateEvent0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http
 		}
 		http.SetOperation(ctx, OperationBffEventsCreateEvent)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CreateEvent(ctx, req.(*v1.CreateEventsRequest))
+			return srv.CreateEvent(ctx, req.(*v1.CreateEventRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -124,7 +124,7 @@ func _BffEvents_CreateEvent0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http
 
 func _BffEvents_UpdateEvent0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.UpdateEventsRequest
+		var in v1.UpdateEventRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -136,7 +136,7 @@ func _BffEvents_UpdateEvent0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http
 		}
 		http.SetOperation(ctx, OperationBffEventsUpdateEvent)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpdateEvent(ctx, req.(*v1.UpdateEventsRequest))
+			return srv.UpdateEvent(ctx, req.(*v1.UpdateEventRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -626,7 +626,7 @@ func _BffEvents_GetMemberHistory0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx
 type BffEventsHTTPClient interface {
 	CommonEvents(ctx context.Context, req *v1.CommonEventsRequest, opts ...http.CallOption) (rsp *v1.ListEventsReply, err error)
 	CreateAttachments(ctx context.Context, req *v1.CreateAttachmentsRequest, opts ...http.CallOption) (rsp *v1.AttachmentsReply, err error)
-	CreateEvent(ctx context.Context, req *v1.CreateEventsRequest, opts ...http.CallOption) (rsp *EventReply, err error)
+	CreateEvent(ctx context.Context, req *v1.CreateEventRequest, opts ...http.CallOption) (rsp *EventReply, err error)
 	CreateLinks(ctx context.Context, req *v1.CreateLinksRequest, opts ...http.CallOption) (rsp *v1.CreateLinksReply, err error)
 	DeleteAttachment(ctx context.Context, req *v1.DeleteAttachmentRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeleteEvent(ctx context.Context, req *v1.EventRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
@@ -642,7 +642,7 @@ type BffEventsHTTPClient interface {
 	ListEvents(ctx context.Context, req *v1.ListEventsRequest, opts ...http.CallOption) (rsp *v1.ListEventsReply, err error)
 	ListLinks(ctx context.Context, req *v1.ListLinksRequest, opts ...http.CallOption) (rsp *v1.ListLinksReply, err error)
 	ListMembers(ctx context.Context, req *v1.ListMembersRequest, opts ...http.CallOption) (rsp *v1.ListMembersReply, err error)
-	UpdateEvent(ctx context.Context, req *v1.UpdateEventsRequest, opts ...http.CallOption) (rsp *EventReply, err error)
+	UpdateEvent(ctx context.Context, req *v1.UpdateEventRequest, opts ...http.CallOption) (rsp *EventReply, err error)
 	UpdateMemberRemind(ctx context.Context, req *v1.UpdateMemberRemindRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	UpdateMemberRole(ctx context.Context, req *v1.UpdateMemberRoleRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	UpdateMemberStatus(ctx context.Context, req *v1.UpdateMemberStatusRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
@@ -682,7 +682,7 @@ func (c *BffEventsHTTPClientImpl) CreateAttachments(ctx context.Context, in *v1.
 	return &out, err
 }
 
-func (c *BffEventsHTTPClientImpl) CreateEvent(ctx context.Context, in *v1.CreateEventsRequest, opts ...http.CallOption) (*EventReply, error) {
+func (c *BffEventsHTTPClientImpl) CreateEvent(ctx context.Context, in *v1.CreateEventRequest, opts ...http.CallOption) (*EventReply, error) {
 	var out EventReply
 	pattern := "/v1/events"
 	path := binding.EncodeURL(pattern, in, false)
@@ -890,7 +890,7 @@ func (c *BffEventsHTTPClientImpl) ListMembers(ctx context.Context, in *v1.ListMe
 	return &out, err
 }
 
-func (c *BffEventsHTTPClientImpl) UpdateEvent(ctx context.Context, in *v1.UpdateEventsRequest, opts ...http.CallOption) (*EventReply, error) {
+func (c *BffEventsHTTPClientImpl) UpdateEvent(ctx context.Context, in *v1.UpdateEventRequest, opts ...http.CallOption) (*EventReply, error) {
 	var out EventReply
 	pattern := "/v1/events/{eventId}"
 	path := binding.EncodeURL(pattern, in, false)

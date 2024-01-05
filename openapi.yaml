@@ -240,7 +240,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/events.v1.CreateEventsRequest'
+                            $ref: '#/components/schemas/events.v1.CreateEventRequest'
                 required: true
             responses:
                 "200":
@@ -302,6 +302,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -323,7 +327,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/events.v1.UpdateEventsRequest'
+                            $ref: '#/components/schemas/events.v1.UpdateEventRequest'
                 required: true
             responses:
                 "200":
@@ -340,6 +344,10 @@ paths:
                 - name: eventId
                   in: path
                   required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
                   schema:
                     type: string
             responses:
@@ -432,6 +440,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -521,6 +533,10 @@ paths:
                 - name: eventId
                   in: path
                   required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
                   schema:
                     type: string
             responses:
@@ -1244,6 +1260,8 @@ components:
             properties:
                 userId:
                     type: string
+                actorId:
+                    type: string
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateRequest'
         events.v1.CreateAttachmentsRequest:
@@ -1255,11 +1273,13 @@ components:
                     type: array
                     items:
                         type: string
-        events.v1.CreateEventsRequest:
+        events.v1.CreateEventRequest:
             type: object
             properties:
                 event:
                     $ref: '#/components/schemas/events.v1.EventDto'
+                actorId:
+                    type: string
         events.v1.CreateLinksReply:
             type: object
             properties:
@@ -1323,8 +1343,6 @@ components:
         events.v1.EventDto:
             type: object
             properties:
-                ownerId:
-                    type: string
                 title:
                     type: string
                 description:
@@ -1451,14 +1469,8 @@ components:
         events.v1.ListEventsRequest:
             type: object
             properties:
-                memberStatuses:
-                    type: array
-                    items:
-                        type: string
-                eventTypes:
-                    type: array
-                    items:
-                        type: string
+                actorId:
+                    type: string
                 isAllDay:
                     type: boolean
                 isSetRemind:
@@ -1471,6 +1483,14 @@ components:
                     type: boolean
                 search:
                     type: string
+                memberStatuses:
+                    type: array
+                    items:
+                        type: string
+                eventTypes:
+                    type: array
+                    items:
+                        type: string
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateRequest'
         events.v1.ListLinksReply:
@@ -1571,13 +1591,15 @@ components:
                     format: int32
                 remindAt:
                     type: string
-        events.v1.UpdateEventsRequest:
+        events.v1.UpdateEventRequest:
             type: object
             properties:
                 eventId:
                     type: string
                 event:
                     $ref: '#/components/schemas/events.v1.EventDto'
+                actorId:
+                    type: string
         events.v1.UpdateMemberRemindRequest:
             type: object
             properties:

@@ -50,8 +50,8 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BffEventsClient interface {
 	// events
-	CreateEvent(ctx context.Context, in *v1.CreateEventsRequest, opts ...grpc.CallOption) (*EventReply, error)
-	UpdateEvent(ctx context.Context, in *v1.UpdateEventsRequest, opts ...grpc.CallOption) (*EventReply, error)
+	CreateEvent(ctx context.Context, in *v1.CreateEventRequest, opts ...grpc.CallOption) (*EventReply, error)
+	UpdateEvent(ctx context.Context, in *v1.UpdateEventRequest, opts ...grpc.CallOption) (*EventReply, error)
 	DeleteEvent(ctx context.Context, in *v1.EventRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	DeleteEventCover(ctx context.Context, in *v1.EventRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	GetEvent(ctx context.Context, in *v1.EventRequest, opts ...grpc.CallOption) (*EventReply, error)
@@ -86,7 +86,7 @@ func NewBffEventsClient(cc grpc.ClientConnInterface) BffEventsClient {
 	return &bffEventsClient{cc}
 }
 
-func (c *bffEventsClient) CreateEvent(ctx context.Context, in *v1.CreateEventsRequest, opts ...grpc.CallOption) (*EventReply, error) {
+func (c *bffEventsClient) CreateEvent(ctx context.Context, in *v1.CreateEventRequest, opts ...grpc.CallOption) (*EventReply, error) {
 	out := new(EventReply)
 	err := c.cc.Invoke(ctx, BffEvents_CreateEvent_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -95,7 +95,7 @@ func (c *bffEventsClient) CreateEvent(ctx context.Context, in *v1.CreateEventsRe
 	return out, nil
 }
 
-func (c *bffEventsClient) UpdateEvent(ctx context.Context, in *v1.UpdateEventsRequest, opts ...grpc.CallOption) (*EventReply, error) {
+func (c *bffEventsClient) UpdateEvent(ctx context.Context, in *v1.UpdateEventRequest, opts ...grpc.CallOption) (*EventReply, error) {
 	out := new(EventReply)
 	err := c.cc.Invoke(ctx, BffEvents_UpdateEvent_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -289,8 +289,8 @@ func (c *bffEventsClient) GetMemberHistory(ctx context.Context, in *v1.GetMember
 // for forward compatibility
 type BffEventsServer interface {
 	// events
-	CreateEvent(context.Context, *v1.CreateEventsRequest) (*EventReply, error)
-	UpdateEvent(context.Context, *v1.UpdateEventsRequest) (*EventReply, error)
+	CreateEvent(context.Context, *v1.CreateEventRequest) (*EventReply, error)
+	UpdateEvent(context.Context, *v1.UpdateEventRequest) (*EventReply, error)
 	DeleteEvent(context.Context, *v1.EventRequest) (*v11.EmptyReply, error)
 	DeleteEventCover(context.Context, *v1.EventRequest) (*v11.EmptyReply, error)
 	GetEvent(context.Context, *v1.EventRequest) (*EventReply, error)
@@ -322,10 +322,10 @@ type BffEventsServer interface {
 type UnimplementedBffEventsServer struct {
 }
 
-func (UnimplementedBffEventsServer) CreateEvent(context.Context, *v1.CreateEventsRequest) (*EventReply, error) {
+func (UnimplementedBffEventsServer) CreateEvent(context.Context, *v1.CreateEventRequest) (*EventReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateEvent not implemented")
 }
-func (UnimplementedBffEventsServer) UpdateEvent(context.Context, *v1.UpdateEventsRequest) (*EventReply, error) {
+func (UnimplementedBffEventsServer) UpdateEvent(context.Context, *v1.UpdateEventRequest) (*EventReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateEvent not implemented")
 }
 func (UnimplementedBffEventsServer) DeleteEvent(context.Context, *v1.EventRequest) (*v11.EmptyReply, error) {
@@ -402,7 +402,7 @@ func RegisterBffEventsServer(s grpc.ServiceRegistrar, srv BffEventsServer) {
 }
 
 func _BffEvents_CreateEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.CreateEventsRequest)
+	in := new(v1.CreateEventRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -414,13 +414,13 @@ func _BffEvents_CreateEvent_Handler(srv interface{}, ctx context.Context, dec fu
 		FullMethod: BffEvents_CreateEvent_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffEventsServer).CreateEvent(ctx, req.(*v1.CreateEventsRequest))
+		return srv.(BffEventsServer).CreateEvent(ctx, req.(*v1.CreateEventRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
 
 func _BffEvents_UpdateEvent_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.UpdateEventsRequest)
+	in := new(v1.UpdateEventRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -432,7 +432,7 @@ func _BffEvents_UpdateEvent_Handler(srv interface{}, ctx context.Context, dec fu
 		FullMethod: BffEvents_UpdateEvent_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffEventsServer).UpdateEvent(ctx, req.(*v1.UpdateEventsRequest))
+		return srv.(BffEventsServer).UpdateEvent(ctx, req.(*v1.UpdateEventRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

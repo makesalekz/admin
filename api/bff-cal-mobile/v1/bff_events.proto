@@ -17,13 +17,13 @@ option java_package = "bff_cal_mobile.v1";
 
 service BffEvents {
   // events
-  rpc CreateEvent(events.v1.CreateEventsRequest) returns (EventReply) {
+  rpc CreateEvent(events.v1.CreateEventRequest) returns (EventReply) {
     option (google.api.http) = {
       post: "/v1/events"
       body: "*"
     };
   };
-  rpc UpdateEvent(events.v1.UpdateEventsRequest) returns (EventReply) {
+  rpc UpdateEvent(events.v1.UpdateEventRequest) returns (EventReply) {
     option (google.api.http) = {
       put: "/v1/events/{eventId}"
       body: "*"
