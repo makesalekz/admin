@@ -26,11 +26,6 @@ init:
 	go install github.com/google/wire/cmd/wire@latest
 	npm install widdershins -g
 
-.PHONY: proto
-proto:
-	go mod vendor;
-	find vendor/gitlab.calendaria.team -name '*.proto' -exec sh -c 'f="{}"; d="third_party/api/$$(dirname "$$f" | awk -F/ "{print \$$(NF-1)\"/\"\$$NF}")"; mkdir -p "$$d"; rsync -a "$$f" "$$d"' \;
-
 .PHONY: run
 # run
 run:	
@@ -79,6 +74,11 @@ migrations:
 		--dir "file://ent/migrate/migrations" \
 		--to "ent://ent/schema" \
 		--dev-url "docker://postgres/15/test?search_path=public"
+
+.PHONY: proto
+proto:
+	go mod vendor;
+	find vendor/gitlab.calendaria.team -name '*.proto' -exec sh -c 'f="{}"; d="third_party/api/$$(dirname "$$f" | awk -F/ "{print \$$(NF-1)\"/\"\$$NF}")"; mkdir -p "$$d"; rsync -a "$$f" "$$d"' \;
 
 .PHONY: api
 # generate api proto

@@ -26,14 +26,14 @@ func NewBffContactsUseCase(
 	}, nil
 }
 
-func (uc *BffContactsUseCase) createContactItems(ctx context.Context, contacts []*contacts_v1.Contact) ([]*v1.Contact, error) {
-	contactItems := make([]*v1.Contact, len(contacts))
+func (uc *BffContactsUseCase) createContactItems(ctx context.Context, contacts []*contacts_v1.Contact) ([]*v1.ContactReply, error) {
+	contactItems := make([]*v1.ContactReply, len(contacts))
 	usersIds := make([]int64, 0, len(contacts))
 	for i, contact := range contacts {
 		if contact.UserId != nil {
 			usersIds = append(usersIds, *contact.UserId)
 		}
-		contactItems[i] = &v1.Contact{Contact: contact}
+		contactItems[i] = &v1.ContactReply{Contact: contact}
 	}
 
 	if len(usersIds) == 0 {
@@ -78,8 +78,35 @@ func (uc *BffContactsUseCase) ListContacts(ctx context.Context, req *contacts_v1
 	}, nil
 }
 
-func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v1.CreateContactRequest) (*contacts_v1.ContactReply, error) {
-	return uc.contacts.CreateContact(ctx, req)
+func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v1.CreateContactRequest) (*v1.ContactReply, error) {
+	contact, err := uc.contacts.CreateContact(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	replyContact := &v1.ContactReply{
+		Contact: contact.Contact,
+	}
+
+	var userReply *iam_v1.UserReply
+
+	if contact.Contact.UserId != nil && *contact.Contact.UserId != 0 {
+		userReply, err = uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
+	} else { // in case if queue wasn't fast enough
+		userReply, err = uc.iam.GetUserByFilter(ctx, &iam_v1.GetUserByFilterRequest{
+			Search: &iam_v1.SearchFilter{
+				Fields: &iam_v1.SearchFilter_Phone{Phone: contact.Contact.Phone},
+			},
+		})
+	}
+
+	if err != nil {
+		return replyContact, nil
+	}
+
+	replyContact.User = userReply.User
+
+	return replyContact, nil
 }
 
 func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*utils_v1.EmptyReply, error) {
@@ -98,7 +125,7 @@ func (uc *BffContactsUseCase) GetLabelsByUserId(ctx context.Context, req *contac
 	return uc.contacts.GetLabelsByUserId(ctx, req)
 }
 
-func (uc *BffContactsUseCase) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*utils_v1.EmptyReply, error) {
+func (uc *BffContactsUseCase) UpdateContact(ctx context.Context, req *contacts_v1.UpdateContactRequest) (*contacts_v1.ContactReply, error) {
 	return uc.contacts.UpdateContact(ctx, req)
 }
 

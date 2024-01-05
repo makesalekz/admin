@@ -103,7 +103,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/contacts.v1.ContactReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ContactReply'
     /v1/contacts/list:
         post:
             tags:
@@ -212,7 +212,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/contacts.v1.ContactReply'
         delete:
             tags:
                 - BffContacts
@@ -1002,18 +1002,18 @@ paths:
                                 $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
 components:
     schemas:
-        bff_cal_mobile.v1.Contact:
+        bff_cal_mobile.v1.ContactForIam:
+            type: object
+            properties:
+                label:
+                    type: string
+        bff_cal_mobile.v1.ContactReply:
             type: object
             properties:
                 contact:
                     $ref: '#/components/schemas/contacts.v1.Contact'
                 user:
                     $ref: '#/components/schemas/iam.v1.UserShort'
-        bff_cal_mobile.v1.ContactForIam:
-            type: object
-            properties:
-                label:
-                    type: string
         bff_cal_mobile.v1.EventReply:
             type: object
             properties:
@@ -1027,7 +1027,7 @@ components:
                 contacts:
                     type: array
                     items:
-                        $ref: '#/components/schemas/bff_cal_mobile.v1.Contact'
+                        $ref: '#/components/schemas/bff_cal_mobile.v1.ContactReply'
                 paginate:
                     $ref: '#/components/schemas/contacts.v1.PaginateReply'
         bff_cal_mobile.v1.ListNotificationsReply:
@@ -1190,7 +1190,9 @@ components:
                     type: string
                 fromUserId:
                     type: string
-            description: "PaginationRequest: set both FromId and FromLabel  \n \\t use returned ToId and ToLabel in next request to get next page"
+            description: |-
+                PaginationRequest: set both FromId and FromLabel
+                 \t use returned ToId and ToLabel in next request to get next page
         contacts.v1.RelationUserRequest:
             type: object
             properties:
