@@ -1311,6 +1311,8 @@ components:
                 membersCount:
                     type: integer
                     format: int32
+                ownerId:
+                    type: string
                 owner:
                     $ref: '#/components/schemas/iam.v1.UserShort'
                 membership:
@@ -1321,6 +1323,8 @@ components:
         events.v1.EventDto:
             type: object
             properties:
+                ownerId:
+                    type: string
                 title:
                     type: string
                 description:

@@ -50,7 +50,7 @@ func (r *EventsRemote) GetMembersClient(ctx context.Context) (events_v1.MembersC
 		Conn(ctx, nil)
 }
 
-func (r *EventsRemote) CreateEvent(ctx context.Context, req *events_v1.CreateEventsRequest) (*events_v1.EventReply, error) {
+func (r *EventsRemote) CreateEvent(ctx context.Context, req *events_v1.CreateEventRequest) (*events_v1.EventReply, error) {
 	client, err := r.GetEventsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
@@ -64,7 +64,7 @@ func (r *EventsRemote) CreateEvent(ctx context.Context, req *events_v1.CreateEve
 	return reply, nil
 }
 
-func (r *EventsRemote) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventsRequest) (*events_v1.EventReply, error) {
+func (r *EventsRemote) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventRequest) (*events_v1.EventReply, error) {
 	client, err := r.GetEventsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)

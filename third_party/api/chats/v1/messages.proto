@@ -3,7 +3,7 @@ syntax = "proto3";
 package chats.v1;
 
 import "google/api/annotations.proto";
-import "api/iam/v1/models.proto";
+import "iam/v1/models.proto";
 import "api/chats/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/chats/api/chats/v1;chats_v1";
@@ -11,24 +11,24 @@ option java_multiple_files = true;
 option java_package = "chats.v1";
 
 service Messages {
-  rpc SendMessage(SendMessageRequest) returns (MessageReply) {
+  rpc SendMessage (SendMessageRequest) returns (MessageReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/messages"
       body: "*"
     };
   };
-  rpc ListMessages(ListMessagesRequest) returns (ListMessagesReply) {
+  rpc ListMessages (ListMessagesRequest) returns (ListMessagesReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/messages/list"
       body: "*"
     };
   };
-  rpc DeleteMessage(MessageRequest) returns (EmptyReply) {
+  rpc DeleteMessage (MessageRequest) returns (EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/chats/messages/{messageId}"
     };
   };
-  rpc DoActionOnMessage(MessageActionRequest) returns (MessageReply) {
+  rpc DoActionOnMessage (MessageActionRequest) returns (MessageReply) {
     option (google.api.http) = {
       put: "/v1/chats/messages/{messageId}/action"
       body: "*"

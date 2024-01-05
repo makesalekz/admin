@@ -12,7 +12,7 @@ option java_package = "contacts.v1";
 service Contacts {
   rpc CreateContact(CreateContactRequest) returns (ContactReply);
   rpc CreateContacts(CreateContactsRequest) returns (utils.v1.EmptyReply);
-  rpc UpdateContact(UpdateContactRequest) returns (utils.v1.EmptyReply);
+  rpc UpdateContact(UpdateContactRequest) returns (ContactReply);
   rpc DeleteContact(DeleteContactRequest) returns (utils.v1.EmptyReply);
   rpc DeleteUser(DeleteUserRequest) returns (utils.v1.EmptyReply);
   rpc GetContact(GetContactRequest) returns (ContactReply);
@@ -40,13 +40,13 @@ message CreateContactsRequest {
 
 message ContactDto {
   string phone = 1;
-  string email = 2;
-  string label = 3;
+  optional string email = 2;
+  optional string label = 3;
 }
 
 message UpdateContactRequest {
   int64 contactId = 1;
-  string label = 2;
+  optional string label = 2;
 }
 
 message DeleteContactRequest {

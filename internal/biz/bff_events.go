@@ -6,6 +6,7 @@ import (
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
+	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
@@ -25,19 +26,42 @@ func NewBffEventsUseCase(
 	}, nil
 }
 
-func (uc *BffEventsUseCase) CreateEvent(ctx context.Context, req *events_v1.CreateEventsRequest) (*v1.EventReply, error) {
-	reply, err := uc.events.CreateEvent(ctx, req)
+func (uc *BffEventsUseCase) CreateEvent(ctx context.Context, req *events_v1.CreateEventRequest) (*v1.EventReply, error) {
+	ownerReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{
+		UserId: req.ActorId,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	eventReply, err := uc.events.CreateEvent(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
 	return &v1.EventReply{
-		Event: reply.Event,
+		Event: eventReply.Event,
+		Owner: ownerReply.User,
 	}, nil
 }
 
-func (uc *BffEventsUseCase) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventsRequest) (*events_v1.EventReply, error) {
-	return uc.events.UpdateEvent(ctx, req)
+func (uc *BffEventsUseCase) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventRequest) (*v1.EventReply, error) {
+	eventReply, err := uc.events.UpdateEvent(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	ownerReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{
+		UserId: eventReply.Event.OwnerId,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	return &v1.EventReply{
+		Event: eventReply.Event,
+		Owner: ownerReply.User,
+	}, nil
 }
 
 func (uc *BffEventsUseCase) DeleteEvent(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
@@ -48,8 +72,23 @@ func (uc *BffEventsUseCase) DeleteEventCover(ctx context.Context, req *events_v1
 	return uc.events.DeleteEventCover(ctx, req)
 }
 
-func (uc *BffEventsUseCase) GetEvent(ctx context.Context, req *events_v1.EventRequest) (*events_v1.EventReply, error) {
-	return uc.events.GetEvent(ctx, req)
+func (uc *BffEventsUseCase) GetEvent(ctx context.Context, req *events_v1.EventRequest) (*v1.EventReply, error) {
+	eventReply, err := uc.events.GetEvent(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	ownerReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{
+		UserId: eventReply.Event.OwnerId,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	return &v1.EventReply{
+		Event: eventReply.Event,
+		Owner: ownerReply.User,
+	}, nil
 }
 
 func (uc *BffEventsUseCase) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*events_v1.ListEventsReply, error) {

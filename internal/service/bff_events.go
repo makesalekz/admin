@@ -7,21 +7,33 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
 type BffEventsService struct {
 	v1.UnimplementedBffEventsServer
 
-	uc *biz.BffEventsUseCase
+	jwt *jwt.JwtProcessor
+	uc  *biz.BffEventsUseCase
 }
 
-func NewBffEventsService(uc *biz.BffEventsUseCase) *BffEventsService {
+func NewBffEventsService(jwt *jwt.JwtProcessor, uc *biz.BffEventsUseCase) *BffEventsService {
 	return &BffEventsService{
-		uc: uc,
+		jwt: jwt,
+		uc:  uc,
 	}
 }
 
-func (s *BffEventsService) CreateEvent(ctx context.Context, req *events_v1.CreateEventsRequest) (*v1.EventReply, error) {
+func (s *BffEventsService) CreateEvent(ctx context.Context, req *events_v1.CreateEventRequest) (*v1.EventReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	if req.Event == nil {
+		return nil, v1.ErrorInvalidRequest("event dto is required")
+	}
+
 	reply, err := s.uc.CreateEvent(ctx, req)
 	if err != nil {
 		return nil, err
@@ -30,7 +42,16 @@ func (s *BffEventsService) CreateEvent(ctx context.Context, req *events_v1.Creat
 	return reply, nil
 }
 
-func (s *BffEventsService) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventsRequest) (*events_v1.EventReply, error) {
+func (s *BffEventsService) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventRequest) (*v1.EventReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	if req.Event == nil {
+		return nil, v1.ErrorInvalidRequest("event dto is required")
+	}
+
 	reply, err := s.uc.UpdateEvent(ctx, req)
 	if err != nil {
 		return nil, err
@@ -40,6 +61,11 @@ func (s *BffEventsService) UpdateEvent(ctx context.Context, req *events_v1.Updat
 }
 
 func (s *BffEventsService) DeleteEvent(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.DeleteEvent(ctx, req)
 	if err != nil {
 		return nil, err
@@ -49,6 +75,11 @@ func (s *BffEventsService) DeleteEvent(ctx context.Context, req *events_v1.Event
 }
 
 func (s *BffEventsService) DeleteEventCover(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.DeleteEventCover(ctx, req)
 	if err != nil {
 		return nil, err
@@ -57,7 +88,12 @@ func (s *BffEventsService) DeleteEventCover(ctx context.Context, req *events_v1.
 	return reply, nil
 }
 
-func (s *BffEventsService) GetEvent(ctx context.Context, req *events_v1.EventRequest) (*events_v1.EventReply, error) {
+func (s *BffEventsService) GetEvent(ctx context.Context, req *events_v1.EventRequest) (*v1.EventReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.GetEvent(ctx, req)
 	if err != nil {
 		return nil, err
@@ -67,6 +103,11 @@ func (s *BffEventsService) GetEvent(ctx context.Context, req *events_v1.EventReq
 }
 
 func (s *BffEventsService) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*events_v1.ListEventsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.ListEvents(ctx, req)
 	if err != nil {
 		return nil, err
@@ -76,6 +117,11 @@ func (s *BffEventsService) ListEvents(ctx context.Context, req *events_v1.ListEv
 }
 
 func (s *BffEventsService) CommonEvents(ctx context.Context, req *events_v1.CommonEventsRequest) (*events_v1.ListEventsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.CommonEvents(ctx, req)
 	if err != nil {
 		return nil, err
