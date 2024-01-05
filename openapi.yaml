@@ -436,7 +436,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListChatLocationsReply'
+                                $ref: '#/components/schemas/chats.v1.ListChatLocationsReply'
     /v1/chats/{chatId}/member/autosave:
         put:
             tags:
@@ -1060,10 +1060,6 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/events.v1.Event'
-                contacts:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/contacts.v1.Contact'
         bff_cal_mobile.v1.ContactForIam:
             type: object
             properties:
@@ -1087,10 +1083,6 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/chats.v1.Member'
-                media:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/media.v1.Media'
                 users:
                     type: array
                     items:
@@ -1122,19 +1114,6 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/chats.v1.Link'
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
-                paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
-        bff_cal_mobile.v1.ListChatLocationsReply:
-            type: object
-            properties:
-                locations:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/chats.v1.Location'
                 users:
                     type: array
                     items:
@@ -1415,6 +1394,15 @@ components:
                         type: string
                 paginate:
                     $ref: '#/components/schemas/chats.v1.PaginateRequest'
+        chats.v1.ListChatLocationsReply:
+            type: object
+            properties:
+                locations:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Location'
+                paginate:
+                    $ref: '#/components/schemas/chats.v1.PaginateReply'
         chats.v1.ListChatsRequest:
             type: object
             properties:

@@ -65,7 +65,7 @@ type BffChatsHTTPServer interface {
 	ListChatEvents(context.Context, *v1.ChatListRequest) (*ListChatEventsReply, error)
 	ListChatLinks(context.Context, *v1.ChatListRequest) (*ListChatLinksReply, error)
 	// ListChatLocations Lists where mentioned in the chat messages (not in the chat details itself)
-	ListChatLocations(context.Context, *v1.ChatListRequest) (*ListChatLocationsReply, error)
+	ListChatLocations(context.Context, *v1.ChatListRequest) (*v1.ListChatLocationsReply, error)
 	ListChats(context.Context, *v1.ListChatsRequest) (*ListChatsReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error)
 	ListMessages(context.Context, *v1.ListMessagesRequest) (*ListMessagesReply, error)
@@ -306,7 +306,7 @@ func _BffChats_ListChatLocations0_HTTP_Handler(srv BffChatsHTTPServer) func(ctx 
 		if err != nil {
 			return err
 		}
-		reply := out.(*ListChatLocationsReply)
+		reply := out.(*v1.ListChatLocationsReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -699,7 +699,7 @@ type BffChatsHTTPClient interface {
 	ListChatContacts(ctx context.Context, req *v1.ChatListRequest, opts ...http.CallOption) (rsp *ListChatContactsReply, err error)
 	ListChatEvents(ctx context.Context, req *v1.ChatListRequest, opts ...http.CallOption) (rsp *ListChatEventsReply, err error)
 	ListChatLinks(ctx context.Context, req *v1.ChatListRequest, opts ...http.CallOption) (rsp *ListChatLinksReply, err error)
-	ListChatLocations(ctx context.Context, req *v1.ChatListRequest, opts ...http.CallOption) (rsp *ListChatLocationsReply, err error)
+	ListChatLocations(ctx context.Context, req *v1.ChatListRequest, opts ...http.CallOption) (rsp *v1.ListChatLocationsReply, err error)
 	ListChats(ctx context.Context, req *v1.ListChatsRequest, opts ...http.CallOption) (rsp *ListChatsReply, err error)
 	ListMembers(ctx context.Context, req *v1.ListMembersRequest, opts ...http.CallOption) (rsp *ListMembersReply, err error)
 	ListMessages(ctx context.Context, req *v1.ListMessagesRequest, opts ...http.CallOption) (rsp *ListMessagesReply, err error)
@@ -949,8 +949,8 @@ func (c *BffChatsHTTPClientImpl) ListChatLinks(ctx context.Context, in *v1.ChatL
 	return &out, err
 }
 
-func (c *BffChatsHTTPClientImpl) ListChatLocations(ctx context.Context, in *v1.ChatListRequest, opts ...http.CallOption) (*ListChatLocationsReply, error) {
-	var out ListChatLocationsReply
+func (c *BffChatsHTTPClientImpl) ListChatLocations(ctx context.Context, in *v1.ChatListRequest, opts ...http.CallOption) (*v1.ListChatLocationsReply, error) {
+	var out v1.ListChatLocationsReply
 	pattern := "/v1/chats/{chatId}/locations"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffChatsListChatLocations))

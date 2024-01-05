@@ -59,7 +59,7 @@ type BffChatsClient interface {
 	DoActionOnChat(ctx context.Context, in *v1.ChatActionRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
 	ListChats(ctx context.Context, in *v1.ListChatsRequest, opts ...grpc.CallOption) (*ListChatsReply, error)
 	// Lists where mentioned in the chat messages (not in the chat details itself)
-	ListChatLocations(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatLocationsReply, error)
+	ListChatLocations(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*v1.ListChatLocationsReply, error)
 	ListChatLinks(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatLinksReply, error)
 	ListChatEvents(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatEventsReply, error)
 	ListChatContacts(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatContactsReply, error)
@@ -157,8 +157,8 @@ func (c *bffChatsClient) ListChats(ctx context.Context, in *v1.ListChatsRequest,
 	return out, nil
 }
 
-func (c *bffChatsClient) ListChatLocations(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatLocationsReply, error) {
-	out := new(ListChatLocationsReply)
+func (c *bffChatsClient) ListChatLocations(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*v1.ListChatLocationsReply, error) {
+	out := new(v1.ListChatLocationsReply)
 	err := c.cc.Invoke(ctx, BffChats_ListChatLocations_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -314,7 +314,7 @@ type BffChatsServer interface {
 	DoActionOnChat(context.Context, *v1.ChatActionRequest) (*v1.EmptyReply, error)
 	ListChats(context.Context, *v1.ListChatsRequest) (*ListChatsReply, error)
 	// Lists where mentioned in the chat messages (not in the chat details itself)
-	ListChatLocations(context.Context, *v1.ChatListRequest) (*ListChatLocationsReply, error)
+	ListChatLocations(context.Context, *v1.ChatListRequest) (*v1.ListChatLocationsReply, error)
 	ListChatLinks(context.Context, *v1.ChatListRequest) (*ListChatLinksReply, error)
 	ListChatEvents(context.Context, *v1.ChatListRequest) (*ListChatEventsReply, error)
 	ListChatContacts(context.Context, *v1.ChatListRequest) (*ListChatContactsReply, error)
@@ -361,7 +361,7 @@ func (UnimplementedBffChatsServer) DoActionOnChat(context.Context, *v1.ChatActio
 func (UnimplementedBffChatsServer) ListChats(context.Context, *v1.ListChatsRequest) (*ListChatsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListChats not implemented")
 }
-func (UnimplementedBffChatsServer) ListChatLocations(context.Context, *v1.ChatListRequest) (*ListChatLocationsReply, error) {
+func (UnimplementedBffChatsServer) ListChatLocations(context.Context, *v1.ChatListRequest) (*v1.ListChatLocationsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListChatLocations not implemented")
 }
 func (UnimplementedBffChatsServer) ListChatLinks(context.Context, *v1.ChatListRequest) (*ListChatLinksReply, error) {

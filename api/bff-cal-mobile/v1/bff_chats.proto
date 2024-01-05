@@ -11,7 +11,6 @@ import "api/chats/v1/models.proto";
 import "api/iam/v1/models.proto";
 import "api/events/v1/models.proto";
 import "api/contacts/v1/models.proto";
-import "api/media/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
 option java_multiple_files = true;
@@ -67,7 +66,7 @@ service BffChats {
   };
   // Lists where mentioned in the chat messages (not in the chat details itself)
   rpc ListChatLocations(chats.v1.ChatListRequest)
-      returns (ListChatLocationsReply) {
+      returns (chats.v1.ListChatLocationsReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/locations"
       body: "*"
@@ -183,12 +182,6 @@ message ListChatLinksReply {
   chats.v1.PaginateReply paginate = 3;
 }
 
-message ListChatLocationsReply {
-  repeated chats.v1.Location locations = 1;
-  repeated iam.v1.UserShort users = 2;
-  chats.v1.PaginateReply paginate = 3;
-}
-
 message ListChatEventsReply {
   repeated events.v1.Event events = 2;
   chats.v1.PaginateReply paginate = 3;
@@ -203,7 +196,6 @@ message ChatReply {
   chats.v1.Chat chat = 1;
   repeated iam.v1.UserShort users = 2;
   repeated events.v1.Event events = 3;
-  repeated contacts.v1.Contact contacts = 4;
 }
 
 message ListMembersReply {
@@ -230,7 +222,6 @@ message ListMessagesReply {
 message ListAttachmentsReply {
   repeated chats.v1.Attachment attachments = 1;
   repeated chats.v1.Member members = 2;
-  repeated media.v1.Media media = 3;
   repeated iam.v1.UserShort users = 4;
   chats.v1.PaginateReply paginate = 5;
 }

@@ -83,7 +83,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 		return nil, nil, err
 	}
 	bffNotificationsService := service.NewBffNotificationsService(bffNotificationsUseCase)
-	bffChatsUseCase, err := biz.NewBffChatsUseCase(chatsRemote)
+	bffChatsUseCase, err := biz.NewBffChatsUseCase(chatsRemote, iamRemote, eventsRemote, contactsRemote)
 	if err != nil {
 		return nil, nil, err
 	}

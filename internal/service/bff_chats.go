@@ -74,7 +74,7 @@ func (s *BffChatsService) ListChatEvents(ctx context.Context, req *chats_v1.Chat
 func (s *BffChatsService) ListChatLinks(ctx context.Context, req *chats_v1.ChatListRequest) (*v1.ListChatLinksReply, error) {
 	return s.uc.ListChatLinks(ctx, req)
 }
-func (s *BffChatsService) ListChatLocations(ctx context.Context, req *chats_v1.ChatListRequest) (*v1.ListChatLocationsReply, error) {
+func (s *BffChatsService) ListChatLocations(ctx context.Context, req *chats_v1.ChatListRequest) (*chats_v1.ListChatLocationsReply, error) {
 	return s.uc.ListChatLocations(ctx, req)
 }
 func (s *BffChatsService) ListChats(ctx context.Context, req *chats_v1.ListChatsRequest) (*v1.ListChatsReply, error) {

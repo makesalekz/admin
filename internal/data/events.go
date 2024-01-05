@@ -41,3 +41,17 @@ func (r *EventsRemote) GetEvents(ctx context.Context, req *events_v1.GetEventsRe
 
 	return replyEvents, nil
 }
+
+func (r *EventsRemote) GetEvent(ctx context.Context, req *events_v1.EventRequest) (*events_v1.EventReply, error) {
+	eventClient, err := r.GetEventsClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+	}
+
+	replyEvents, err := eventClient.GetEvent(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return replyEvents, nil
+}
