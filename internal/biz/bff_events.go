@@ -197,10 +197,10 @@ func (uc *BffEventsUseCase) DeleteLinks(ctx context.Context, req *events_v1.Dele
 	return uc.events.DeleteLinks(ctx, req)
 }
 
-func (uc *BffEventsUseCase) ListLinks(ctx context.Context, req *events_v1.ListLinksRequest) (*events_v1.ListLinksReply, error) {
+func (uc *BffEventsUseCase) ListLinks(ctx context.Context, req *events_v1.ListLinksRequest) (*v1.ListLinksReply, error) {
 	linksReply, err := uc.events.ListLinks(ctx, req)
 
-	result := &events_v1.ListLinksReply{
+	result := &v1.ListLinksReply{
 		Links:    linksReply.Links,
 		Paginate: linksReply.Paginate,
 	}
@@ -251,13 +251,61 @@ func (uc *BffEventsUseCase) KickMember(ctx context.Context, req *events_v1.KickM
 }
 
 func (uc *BffEventsUseCase) GetMember(ctx context.Context, req *events_v1.GetMemberRequest) (*events_v1.GetMemberReply, error) {
-	return uc.events.GetMember(ctx, req)
+	memberReply, err := uc.events.GetMember(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	userReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{
+		UserId: memberReply.Member.UserId,
+	})
+	if err != nil {
+		return nil, err
+	}
+	memberReply.Member.User = userReply.User
+
+	return memberReply, nil
 }
 
 func (uc *BffEventsUseCase) ListMembers(ctx context.Context, req *events_v1.ListMembersRequest) (*events_v1.ListMembersReply, error) {
-	return uc.events.ListMembers(ctx, req)
+	reply, err := uc.events.ListMembers(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	uc.membersJoinUsers(ctx, reply.Members)
+
+	return reply, nil
 }
 
-func (uc *BffEventsUseCase) GetMemberHistory(ctx context.Context, req *events_v1.GetMemberHistoryRequest) (*events_v1.GetMemberHistoryReply, error) {
-	return uc.events.GetMemberHistory(ctx, req)
+func (uc *BffEventsUseCase) GetMemberHistory(ctx context.Context, req *events_v1.GetMemberHistoryRequest) (*v1.GetMemberHistoryReply, error) {
+	historyReply, err := uc.events.GetMemberHistory(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	result := &v1.GetMemberHistoryReply{
+		History:  historyReply.History,
+		Paginate: historyReply.Paginate,
+	}
+
+	if len(result.History) == 0 {
+		return result, nil
+	}
+
+	usersIdsMap := make(map[int64]bool)
+	for _, item := range result.History {
+		usersIdsMap[item.UserId] = true
+	}
+
+	usersReply, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{
+		Ids: maps.Keys(usersIdsMap),
+	})
+	if err == nil {
+		result.Users = usersReply.Users
+	} else {
+		uc.log.Warnf("can't get users: %s", err.Error())
+	}
+
+	return result, nil
 }

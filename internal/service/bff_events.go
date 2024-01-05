@@ -195,7 +195,7 @@ func (s *BffEventsService) DeleteLinks(ctx context.Context, req *events_v1.Delet
 	return reply, nil
 }
 
-func (s *BffEventsService) ListLinks(ctx context.Context, req *events_v1.ListLinksRequest) (*events_v1.ListLinksReply, error) {
+func (s *BffEventsService) ListLinks(ctx context.Context, req *events_v1.ListLinksRequest) (*v1.ListLinksReply, error) {
 	reply, err := s.uc.ListLinks(ctx, req)
 	if err != nil {
 		return nil, err
@@ -205,6 +205,11 @@ func (s *BffEventsService) ListLinks(ctx context.Context, req *events_v1.ListLin
 }
 
 func (s *BffEventsService) DeleteEventLocation(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.DeleteEventLocation(ctx, req)
 	if err != nil {
 		return nil, err
@@ -214,6 +219,11 @@ func (s *BffEventsService) DeleteEventLocation(ctx context.Context, req *events_
 }
 
 func (s *BffEventsService) InviteMembers(ctx context.Context, req *events_v1.InviteMembersRequest) (*events_v1.InviteMembersReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.InviteMembers(ctx, req)
 	if err != nil {
 		return nil, err
@@ -223,6 +233,11 @@ func (s *BffEventsService) InviteMembers(ctx context.Context, req *events_v1.Inv
 }
 
 func (s *BffEventsService) UpdateMemberStatus(ctx context.Context, req *events_v1.UpdateMemberStatusRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.UpdateMemberStatus(ctx, req)
 	if err != nil {
 		return nil, err
@@ -232,6 +247,11 @@ func (s *BffEventsService) UpdateMemberStatus(ctx context.Context, req *events_v
 }
 
 func (s *BffEventsService) UpdateMemberRemind(ctx context.Context, req *events_v1.UpdateMemberRemindRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.UpdateMemberRemind(ctx, req)
 	if err != nil {
 		return nil, err
@@ -241,6 +261,11 @@ func (s *BffEventsService) UpdateMemberRemind(ctx context.Context, req *events_v
 }
 
 func (s *BffEventsService) UpdateMemberRole(ctx context.Context, req *events_v1.UpdateMemberRoleRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.UpdateMemberRole(ctx, req)
 	if err != nil {
 		return nil, err
@@ -250,6 +275,11 @@ func (s *BffEventsService) UpdateMemberRole(ctx context.Context, req *events_v1.
 }
 
 func (s *BffEventsService) KickMember(ctx context.Context, req *events_v1.KickMemberRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.KickMember(ctx, req)
 	if err != nil {
 		return nil, err
@@ -276,7 +306,7 @@ func (s *BffEventsService) ListMembers(ctx context.Context, req *events_v1.ListM
 	return reply, nil
 }
 
-func (s *BffEventsService) GetMemberHistory(ctx context.Context, req *events_v1.GetMemberHistoryRequest) (*events_v1.GetMemberHistoryReply, error) {
+func (s *BffEventsService) GetMemberHistory(ctx context.Context, req *events_v1.GetMemberHistoryRequest) (*v1.GetMemberHistoryReply, error) {
 	reply, err := s.uc.GetMemberHistory(ctx, req)
 	if err != nil {
 		return nil, err

@@ -60,13 +60,13 @@ type BffEventsHTTPServer interface {
 	DeleteLinks(context.Context, *v1.DeleteLinksRequest) (*v11.EmptyReply, error)
 	GetEvent(context.Context, *v1.EventRequest) (*EventReply, error)
 	GetMember(context.Context, *v1.GetMemberRequest) (*v1.GetMemberReply, error)
-	GetMemberHistory(context.Context, *v1.GetMemberHistoryRequest) (*v1.GetMemberHistoryReply, error)
+	GetMemberHistory(context.Context, *v1.GetMemberHistoryRequest) (*GetMemberHistoryReply, error)
 	// InviteMembers members
 	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v1.InviteMembersReply, error)
 	KickMember(context.Context, *v1.KickMemberRequest) (*v11.EmptyReply, error)
 	ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*v1.ListAttachmentsReply, error)
 	ListEvents(context.Context, *v1.ListEventsRequest) (*ListEventsReply, error)
-	ListLinks(context.Context, *v1.ListLinksRequest) (*v1.ListLinksReply, error)
+	ListLinks(context.Context, *v1.ListLinksRequest) (*ListLinksReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error)
 	UpdateEvent(context.Context, *v1.UpdateEventRequest) (*EventReply, error)
 	UpdateMemberRemind(context.Context, *v1.UpdateMemberRemindRequest) (*v11.EmptyReply, error)
@@ -399,7 +399,7 @@ func _BffEvents_ListLinks0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.C
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.ListLinksReply)
+		reply := out.(*ListLinksReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -618,7 +618,7 @@ func _BffEvents_GetMemberHistory0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.GetMemberHistoryReply)
+		reply := out.(*GetMemberHistoryReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -635,12 +635,12 @@ type BffEventsHTTPClient interface {
 	DeleteLinks(ctx context.Context, req *v1.DeleteLinksRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	GetEvent(ctx context.Context, req *v1.EventRequest, opts ...http.CallOption) (rsp *EventReply, err error)
 	GetMember(ctx context.Context, req *v1.GetMemberRequest, opts ...http.CallOption) (rsp *v1.GetMemberReply, err error)
-	GetMemberHistory(ctx context.Context, req *v1.GetMemberHistoryRequest, opts ...http.CallOption) (rsp *v1.GetMemberHistoryReply, err error)
+	GetMemberHistory(ctx context.Context, req *v1.GetMemberHistoryRequest, opts ...http.CallOption) (rsp *GetMemberHistoryReply, err error)
 	InviteMembers(ctx context.Context, req *v1.InviteMembersRequest, opts ...http.CallOption) (rsp *v1.InviteMembersReply, err error)
 	KickMember(ctx context.Context, req *v1.KickMemberRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	ListAttachments(ctx context.Context, req *v1.ListAttachmentsRequest, opts ...http.CallOption) (rsp *v1.ListAttachmentsReply, err error)
 	ListEvents(ctx context.Context, req *v1.ListEventsRequest, opts ...http.CallOption) (rsp *ListEventsReply, err error)
-	ListLinks(ctx context.Context, req *v1.ListLinksRequest, opts ...http.CallOption) (rsp *v1.ListLinksReply, err error)
+	ListLinks(ctx context.Context, req *v1.ListLinksRequest, opts ...http.CallOption) (rsp *ListLinksReply, err error)
 	ListMembers(ctx context.Context, req *v1.ListMembersRequest, opts ...http.CallOption) (rsp *v1.ListMembersReply, err error)
 	UpdateEvent(ctx context.Context, req *v1.UpdateEventRequest, opts ...http.CallOption) (rsp *EventReply, err error)
 	UpdateMemberRemind(ctx context.Context, req *v1.UpdateMemberRemindRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
@@ -799,8 +799,8 @@ func (c *BffEventsHTTPClientImpl) GetMember(ctx context.Context, in *v1.GetMembe
 	return &out, err
 }
 
-func (c *BffEventsHTTPClientImpl) GetMemberHistory(ctx context.Context, in *v1.GetMemberHistoryRequest, opts ...http.CallOption) (*v1.GetMemberHistoryReply, error) {
-	var out v1.GetMemberHistoryReply
+func (c *BffEventsHTTPClientImpl) GetMemberHistory(ctx context.Context, in *v1.GetMemberHistoryRequest, opts ...http.CallOption) (*GetMemberHistoryReply, error) {
+	var out GetMemberHistoryReply
 	pattern := "/v1/events/{eventId}/members/history"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffEventsGetMemberHistory))
@@ -864,8 +864,8 @@ func (c *BffEventsHTTPClientImpl) ListEvents(ctx context.Context, in *v1.ListEve
 	return &out, err
 }
 
-func (c *BffEventsHTTPClientImpl) ListLinks(ctx context.Context, in *v1.ListLinksRequest, opts ...http.CallOption) (*v1.ListLinksReply, error) {
-	var out v1.ListLinksReply
+func (c *BffEventsHTTPClientImpl) ListLinks(ctx context.Context, in *v1.ListLinksRequest, opts ...http.CallOption) (*ListLinksReply, error) {
+	var out ListLinksReply
 	pattern := "/v1/events/{eventId}/links/list"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffEventsListLinks))

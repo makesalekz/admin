@@ -64,7 +64,7 @@ type BffEventsClient interface {
 	// links
 	CreateLinks(ctx context.Context, in *v1.CreateLinksRequest, opts ...grpc.CallOption) (*v1.CreateLinksReply, error)
 	DeleteLinks(ctx context.Context, in *v1.DeleteLinksRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
-	ListLinks(ctx context.Context, in *v1.ListLinksRequest, opts ...grpc.CallOption) (*v1.ListLinksReply, error)
+	ListLinks(ctx context.Context, in *v1.ListLinksRequest, opts ...grpc.CallOption) (*ListLinksReply, error)
 	// locations
 	DeleteEventLocation(ctx context.Context, in *v1.EventRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	// members
@@ -75,7 +75,7 @@ type BffEventsClient interface {
 	KickMember(ctx context.Context, in *v1.KickMemberRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	GetMember(ctx context.Context, in *v1.GetMemberRequest, opts ...grpc.CallOption) (*v1.GetMemberReply, error)
 	ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*v1.ListMembersReply, error)
-	GetMemberHistory(ctx context.Context, in *v1.GetMemberHistoryRequest, opts ...grpc.CallOption) (*v1.GetMemberHistoryReply, error)
+	GetMemberHistory(ctx context.Context, in *v1.GetMemberHistoryRequest, opts ...grpc.CallOption) (*GetMemberHistoryReply, error)
 }
 
 type bffEventsClient struct {
@@ -194,8 +194,8 @@ func (c *bffEventsClient) DeleteLinks(ctx context.Context, in *v1.DeleteLinksReq
 	return out, nil
 }
 
-func (c *bffEventsClient) ListLinks(ctx context.Context, in *v1.ListLinksRequest, opts ...grpc.CallOption) (*v1.ListLinksReply, error) {
-	out := new(v1.ListLinksReply)
+func (c *bffEventsClient) ListLinks(ctx context.Context, in *v1.ListLinksRequest, opts ...grpc.CallOption) (*ListLinksReply, error) {
+	out := new(ListLinksReply)
 	err := c.cc.Invoke(ctx, BffEvents_ListLinks_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -275,8 +275,8 @@ func (c *bffEventsClient) ListMembers(ctx context.Context, in *v1.ListMembersReq
 	return out, nil
 }
 
-func (c *bffEventsClient) GetMemberHistory(ctx context.Context, in *v1.GetMemberHistoryRequest, opts ...grpc.CallOption) (*v1.GetMemberHistoryReply, error) {
-	out := new(v1.GetMemberHistoryReply)
+func (c *bffEventsClient) GetMemberHistory(ctx context.Context, in *v1.GetMemberHistoryRequest, opts ...grpc.CallOption) (*GetMemberHistoryReply, error) {
+	out := new(GetMemberHistoryReply)
 	err := c.cc.Invoke(ctx, BffEvents_GetMemberHistory_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -303,7 +303,7 @@ type BffEventsServer interface {
 	// links
 	CreateLinks(context.Context, *v1.CreateLinksRequest) (*v1.CreateLinksReply, error)
 	DeleteLinks(context.Context, *v1.DeleteLinksRequest) (*v11.EmptyReply, error)
-	ListLinks(context.Context, *v1.ListLinksRequest) (*v1.ListLinksReply, error)
+	ListLinks(context.Context, *v1.ListLinksRequest) (*ListLinksReply, error)
 	// locations
 	DeleteEventLocation(context.Context, *v1.EventRequest) (*v11.EmptyReply, error)
 	// members
@@ -314,7 +314,7 @@ type BffEventsServer interface {
 	KickMember(context.Context, *v1.KickMemberRequest) (*v11.EmptyReply, error)
 	GetMember(context.Context, *v1.GetMemberRequest) (*v1.GetMemberReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error)
-	GetMemberHistory(context.Context, *v1.GetMemberHistoryRequest) (*v1.GetMemberHistoryReply, error)
+	GetMemberHistory(context.Context, *v1.GetMemberHistoryRequest) (*GetMemberHistoryReply, error)
 	mustEmbedUnimplementedBffEventsServer()
 }
 
@@ -358,7 +358,7 @@ func (UnimplementedBffEventsServer) CreateLinks(context.Context, *v1.CreateLinks
 func (UnimplementedBffEventsServer) DeleteLinks(context.Context, *v1.DeleteLinksRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteLinks not implemented")
 }
-func (UnimplementedBffEventsServer) ListLinks(context.Context, *v1.ListLinksRequest) (*v1.ListLinksReply, error) {
+func (UnimplementedBffEventsServer) ListLinks(context.Context, *v1.ListLinksRequest) (*ListLinksReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListLinks not implemented")
 }
 func (UnimplementedBffEventsServer) DeleteEventLocation(context.Context, *v1.EventRequest) (*v11.EmptyReply, error) {
@@ -385,7 +385,7 @@ func (UnimplementedBffEventsServer) GetMember(context.Context, *v1.GetMemberRequ
 func (UnimplementedBffEventsServer) ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListMembers not implemented")
 }
-func (UnimplementedBffEventsServer) GetMemberHistory(context.Context, *v1.GetMemberHistoryRequest) (*v1.GetMemberHistoryReply, error) {
+func (UnimplementedBffEventsServer) GetMemberHistory(context.Context, *v1.GetMemberHistoryRequest) (*GetMemberHistoryReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMemberHistory not implemented")
 }
 func (UnimplementedBffEventsServer) mustEmbedUnimplementedBffEventsServer() {}

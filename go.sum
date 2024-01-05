@@ -326,8 +326,8 @@ gitlab.calendaria.team/services/chats v0.3.0 h1:aiZVHGMKo0MhkxRPliyNT7WKaILgClO+
 gitlab.calendaria.team/services/chats v0.3.0/go.mod h1:8mFeY4mMF5fHT4S6gBem51XpBpe0cgrIVig91uo8GPA=
 gitlab.calendaria.team/services/contacts v1.2.0 h1:v5nkKjfNG8Qgr7RgvJPD9l8bOC3F6YkRiFB1HxZkhTw=
 gitlab.calendaria.team/services/contacts v1.2.0/go.mod h1:neyH+avvMli665l1qUAgYN/nzA1Ba0s0FWcXer7TI5c=
-gitlab.calendaria.team/services/events v0.2.6 h1:re40zssMeY/jTvOFZYokqaFxG6ocH4cxIKUySU1O6U8=
-gitlab.calendaria.team/services/events v0.2.6/go.mod h1:/bmNTFJ5FnX2CWnN0+nIAJKy6zBb1jCTeNpK8t20Gqc=
+gitlab.calendaria.team/services/events v0.2.7 h1:GoWwy3gxiQJAXg3LqpfhmxYhxznEnEOXNbIGzM0YoXw=
+gitlab.calendaria.team/services/events v0.2.7/go.mod h1:/bmNTFJ5FnX2CWnN0+nIAJKy6zBb1jCTeNpK8t20Gqc=
 gitlab.calendaria.team/services/iam v1.1.1 h1:6srlACpGd3QMqo3Mb5nJHMnaq4qjA7pMflAFlLi2yG0=
 gitlab.calendaria.team/services/iam v1.1.1/go.mod h1:fUlez8svNTqmilwpkyLEebGguYrP6P55/4ka1wpqYCM=
 gitlab.calendaria.team/services/media v1.0.1 h1:CFvZ0eaFTgaB5ZlxYboLdk8yuLimliupzVGgGEu7iJc=

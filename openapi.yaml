@@ -499,7 +499,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/events.v1.ListLinksReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListLinksReply'
     /v1/events/{eventId}/links/{linkId}:
         delete:
             tags:
@@ -594,7 +594,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/events.v1.GetMemberHistoryReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.GetMemberHistoryReply'
     /v1/events/{eventId}/members/kick:
         put:
             tags:
@@ -1037,6 +1037,19 @@ components:
                     $ref: '#/components/schemas/events.v1.Event'
                 owner:
                     $ref: '#/components/schemas/iam.v1.UserShort'
+        bff_cal_mobile.v1.GetMemberHistoryReply:
+            type: object
+            properties:
+                history:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.MemberHistory'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListContactsReply:
             type: object
             properties:
@@ -1053,6 +1066,19 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/events.v1.Event'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListLinksReply:
+            type: object
+            properties:
+                links:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Link'
                 users:
                     type: array
                     items:
@@ -1380,19 +1406,6 @@ components:
                 location:
                     $ref: '#/components/schemas/events.v1.LocationDto'
             description: dto
-        events.v1.GetMemberHistoryReply:
-            type: object
-            properties:
-                history:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/events.v1.MemberHistory'
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
-                paginate:
-                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         events.v1.GetMemberHistoryRequest:
             type: object
             properties:
@@ -1497,19 +1510,6 @@ components:
                         type: string
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateRequest'
-        events.v1.ListLinksReply:
-            type: object
-            properties:
-                links:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/events.v1.Link'
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
-                paginate:
-                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         events.v1.ListLinksRequest:
             type: object
             properties:

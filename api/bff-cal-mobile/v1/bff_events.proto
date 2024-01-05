@@ -92,7 +92,7 @@ service BffEvents {
       delete: "/v1/events/{eventId}/links/{linkId}"
     };
   };
-  rpc ListLinks(events.v1.ListLinksRequest) returns (events.v1.ListLinksReply) {
+  rpc ListLinks(events.v1.ListLinksRequest) returns (ListLinksReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/links/list"
       body: "*"
@@ -155,7 +155,7 @@ service BffEvents {
     };
   };
   rpc GetMemberHistory(events.v1.GetMemberHistoryRequest)
-      returns (events.v1.GetMemberHistoryReply) {
+      returns (GetMemberHistoryReply) {
     option (google.api.http) = {
       post: "/v1/events/{eventId}/members/history"
       body: "*"
@@ -170,6 +170,18 @@ message EventReply {
 
 message ListEventsReply {
   repeated events.v1.Event events = 1;
+  repeated iam.v1.UserShort users = 2;
+  utils.v1.PaginateReply paginate = 3;
+}
+
+message ListLinksReply {
+  repeated events.v1.Link links = 1;
+  repeated iam.v1.UserShort users = 2;
+  utils.v1.PaginateReply paginate = 3;
+}
+
+message GetMemberHistoryReply {
+  repeated events.v1.MemberHistory history = 1;
   repeated iam.v1.UserShort users = 2;
   utils.v1.PaginateReply paginate = 3;
 }
