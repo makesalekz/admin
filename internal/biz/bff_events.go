@@ -107,13 +107,13 @@ func (uc *BffEventsUseCase) eventsJoinUsers(ctx context.Context, eventsReply *ev
 		return
 	}
 
-	ownersMap := make(map[int64]bool)
+	usersIdsMap := make(map[int64]bool)
 	for _, event := range result.Events {
-		ownersMap[event.OwnerId] = true
+		usersIdsMap[event.OwnerId] = true
 	}
 
 	usersReply, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{
-		Ids: maps.Keys(ownersMap),
+		Ids: maps.Keys(usersIdsMap),
 	})
 	if err != nil {
 		uc.log.Warnf("can't get users: %s", err.Error())
@@ -142,6 +142,34 @@ func (uc *BffEventsUseCase) CommonEvents(ctx context.Context, req *events_v1.Com
 	return uc.eventsJoinUsers(ctx, eventsReply), nil
 }
 
+func (uc *BffEventsUseCase) membersJoinUsers(ctx context.Context, members []*events_v1.Member) {
+	if len(members) == 0 {
+		return
+	}
+
+	usersIdsMap := make(map[int64]bool)
+	for _, member := range members {
+		usersIdsMap[member.UserId] = true
+	}
+
+	usersReply, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{
+		Ids: maps.Keys(usersIdsMap),
+	})
+	if err != nil {
+		uc.log.Warnf("can't get users: %s", err.Error())
+		return
+	}
+
+	usersMap := make(map[int64]*iam_v1.UserShort)
+	for _, user := range usersReply.Users {
+		usersMap[user.Id] = user
+	}
+
+	for _, member := range members {
+		member.User = usersMap[member.UserId]
+	}
+}
+
 func (uc *BffEventsUseCase) CreateAttachments(ctx context.Context, req *events_v1.CreateAttachmentsRequest) (*events_v1.AttachmentsReply, error) {
 	return uc.events.CreateAttachments(ctx, req)
 }
@@ -151,7 +179,14 @@ func (uc *BffEventsUseCase) DeleteAttachment(ctx context.Context, req *events_v1
 }
 
 func (uc *BffEventsUseCase) ListAttachments(ctx context.Context, req *events_v1.ListAttachmentsRequest) (*events_v1.ListAttachmentsReply, error) {
-	return uc.events.ListAttachments(ctx, req)
+	reply, err := uc.events.ListAttachments(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	uc.membersJoinUsers(ctx, reply.Members)
+
+	return reply, nil
 }
 
 func (uc *BffEventsUseCase) CreateLinks(ctx context.Context, req *events_v1.CreateLinksRequest) (*events_v1.CreateLinksReply, error) {

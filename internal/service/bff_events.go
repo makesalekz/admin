@@ -131,6 +131,11 @@ func (s *BffEventsService) CommonEvents(ctx context.Context, req *events_v1.Comm
 }
 
 func (s *BffEventsService) CreateAttachments(ctx context.Context, req *events_v1.CreateAttachmentsRequest) (*events_v1.AttachmentsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.CreateAttachments(ctx, req)
 	if err != nil {
 		return nil, err
@@ -140,6 +145,11 @@ func (s *BffEventsService) CreateAttachments(ctx context.Context, req *events_v1
 }
 
 func (s *BffEventsService) DeleteAttachment(ctx context.Context, req *events_v1.DeleteAttachmentRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	reply, err := s.uc.DeleteAttachment(ctx, req)
 	if err != nil {
 		return nil, err
