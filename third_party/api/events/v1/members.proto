@@ -67,6 +67,7 @@ service Members {
 message InviteMembersRequest {
   int64 eventId = 1;
   repeated int64 members = 2;
+  int64 actorId = 3;
 }
 
 message InviteMembersReply {
@@ -76,22 +77,26 @@ message InviteMembersReply {
 message UpdateMemberStatusRequest {
   int64 eventId = 1;
   string status = 2;
+  int64 actorId = 3;
 }
 
 message UpdateMemberRemindRequest {
   int64 eventId = 1;
   int32 remind = 2;
+  int64 actorId = 3;
 }
 
 message UpdateMemberRoleRequest {
   int64 eventId = 1;
   int64 userId = 2;
   string role = 3;
+  int64 actorId = 4;
 }
 
 message KickMemberRequest {
   int64 eventId = 1;
   int64 userId = 2;
+  int64 actorId = 3;
 }
 
 message GetMemberRequest {

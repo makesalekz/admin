@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.7.0] - 08-01-2024
+## [0.8.0] - 08-01-2024
 
 ### Added
 - Added chats microservice to API
@@ -24,6 +24,41 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - [`POST /v1/chats/{chatId}/messages`](openapi.yaml#/BffChats/BffChats_SendMessage)
   - [`POST /v1/chats/{chatId}/messages/list`](openapi.yaml#/BffChats/BffChats_ListMassages)
   - [`POST /v1/chats/{chatId}/attachments`](openapi.yaml#/BffChats/BffChats_ListAttachments)
+
+
+## [0.7.0] - 05-01-2023
+
+### Added [0.7.0]
+
+- Added Events service to the service
+
+### Changed [0.7.0]
+
+Moved additional info from inner field to outer for endpoints:
+
+- [`POST /v1/events`](openapi.yaml#/BffEvents/BffEvents_CreateEvent)
+- [`GET /v1/events/{eventId}`](openapi.yaml#/BffEvents/BffEvents_GetEvent)
+- [`PUT /v1/events/{eventId}`](openapi.yaml#/BffEvents/BffEvents_UpdateEvent)
+
+from
+
+```js
+  {
+    "event": {
+        ...
+        "owner": {...}
+    }
+  }
+```
+
+to
+
+```js
+  {
+    "event": {...}
+    "owner": {...}
+  }
+```
 
 ## [0.6.1] - 03-01-2024
 

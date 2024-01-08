@@ -77,6 +77,7 @@ migrations:
 
 .PHONY: proto
 proto:
+	go mod vendor;
 	find vendor/gitlab.calendaria.team -name '*.proto' -exec sh -c 'f="{}"; d="third_party/api/$$(dirname "$$f" | awk -F/ "{print \$$(NF-1)\"/\"\$$NF}")"; mkdir -p "$$d"; rsync -a "$$f" "$$d"' \;
 
 .PHONY: api
@@ -100,9 +101,11 @@ build:
 .PHONY: generate
 # generate
 generate:
-	go mod tidy
-	go get github.com/google/wire/cmd/wire@latest
-	GOFLAGS='-mod=readonly' go generate ./...
+	go mod tidy;
+	go get github.com/google/wire/cmd/wire@latest;
+	GOFLAGS='-mod=readonly' go generate ./...;
+	go mod tidy;
+	go mod vendor;
 
 .PHONY: all
 # generate all
