@@ -1105,6 +1105,10 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/events.v1.Event'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
                 paginate:
                     $ref: '#/components/schemas/chats.v1.PaginateReply'
         bff_cal_mobile.v1.ListChatLinksReply:

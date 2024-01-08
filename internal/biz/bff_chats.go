@@ -294,6 +294,13 @@ func (uc *BffChatsUseCase) ListChatEvents(ctx context.Context, req *chats_v1.Cha
 	}
 	chatReply.Events = events.Events
 
+	userIds := uc.gatherUserIds(events.Events)
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
+	if err != nil {
+		return chatReply, nil
+	}
+	chatReply.Users = users.Users
+
 	return chatReply, nil
 }
 

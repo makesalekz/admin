@@ -7,10 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [0.6.1] - 08-01-2024
+## [0.7.0] - 08-01-2024
 
 ### Added
-- fixed absence of ShortUser in CreateContact
+- Added chats microservice to API
+- Added external to chats models outside of reply, except Media
+  - [`POST /v1/chats/list`](openapi.yaml#/BffChats/BffChats_ListChats)  
+  - [`POST /v1/chats/{chatId}/links`](openapi.yaml#/BffChats/BffChats_ListChatLinks)
+  - [`POST /v1/chats/{chatId}/events`](openapi.yaml#/BffChats/BffChats_ListChatEvents)
+  - [`POST /v1/chats/{chatId}/contacts`](openapi.yaml#/BffChats/BffChats_ListChatContacts)
+  - [`GET: /v1/chats/{chatId}`](openapi.yaml#/BffChats/BffChats_GetChat)
+  - [`POST /v1/chats`](openapi.yaml#/BffChats/BffChats_CreateDirectChat)
+  - [`POST /v1/chats/group`](openapi.yaml#/BffChats/BffChats_CreateGroupChat)
+  - [`POST /v1/chats/{chatId}/members/list`](openapi.yaml#/BffChats/BffChats_ListMembers)
+  - [`PUT /v1/chats/messages/{messageId}/action`](openapi.yaml#/BffChats/BffChats_DoActionOnMessage)
+  - [`POST /v1/chats/{chatId}/messages`](openapi.yaml#/BffChats/BffChats_SendMessage)
+  - [`POST /v1/chats/{chatId}/messages/list`](openapi.yaml#/BffChats/BffChats_ListMassages)
+  - [`POST /v1/chats/{chatId}/attachments`](openapi.yaml#/BffChats/BffChats_ListAttachments)
 
 ## [0.6.1] - 03-01-2024
 

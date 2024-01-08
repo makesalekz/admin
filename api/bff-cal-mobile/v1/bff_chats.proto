@@ -183,7 +183,8 @@ message ListChatLinksReply {
 }
 
 message ListChatEventsReply {
-  repeated events.v1.Event events = 2;
+  repeated events.v1.Event events = 1;
+  repeated iam.v1.UserShort users = 2;
   chats.v1.PaginateReply paginate = 3;
 }
 
