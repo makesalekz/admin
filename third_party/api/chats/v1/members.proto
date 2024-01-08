@@ -10,44 +10,43 @@ option java_multiple_files = true;
 option java_package = "chats.v1";
 
 service Members {
-  rpc InviteMembers(InviteMembersRequest) returns (EmptyReply) {
+  rpc InviteMembers (InviteMembersRequest) returns (EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/members"
       body: "*"
     };
   };
-  rpc ListMembers(ListMembersRequest) returns (ListMembersReply) {
+  rpc ListMembers (ListMembersRequest) returns (ListMembersReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/members/list"
       body: "*"
     };
   };
-  rpc JoinChat(ChatRequest) returns (EmptyReply) {
+  rpc JoinChat (ChatRequest) returns (EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/join"
       body: "*"
     };
   };
-  rpc KickMember(ChatMemberRequest) returns (EmptyReply) {
+  rpc KickMember (ChatMemberRequest) returns (EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/member/kick"
       body: "*"
     };
   };
-  rpc ChangeMemberRole(ChangeMemberRoleRequest) returns (EmptyReply) {
+  rpc ChangeMemberRole (ChangeMemberRoleRequest) returns (EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}/member/role"
       body: "*"
     };
   };
-  rpc ChangeMemberAutosave(ChangeMemberAutosaveRequest) returns (EmptyReply) {
+  rpc ChangeMemberAutosave (ChangeMemberAutosaveRequest) returns (EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}/member/autosave"
       body: "*"
     };
   };
-  rpc GetDirectChatMembership(DirectChatMembershipRequest)
-      returns (MembershipReply);
+  rpc GetDirectChatMembership (DirectChatMembershipRequest) returns (MembershipReply);
 }
 
 message InviteMembersRequest {

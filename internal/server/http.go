@@ -66,6 +66,7 @@ func NewHTTPServer(
 	iam *service.BffIamService,
 	contacts *service.BffContactsService,
 	notifications *service.BffNotificationsService,
+	events *service.BffEventsService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
@@ -125,6 +126,7 @@ func NewHTTPServer(
 	v1.RegisterBffIamHTTPServer(srv, iam)
 	v1.RegisterBffContactsHTTPServer(srv, contacts)
 	v1.RegisterBffNotificationsHTTPServer(srv, notifications)
+	v1.RegisterBffEventsHTTPServer(srv, events)
 
 	registerTechRoutes(srv)
 

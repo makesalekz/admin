@@ -11,13 +11,13 @@ option java_multiple_files = true;
 option java_package = "events.v1";
 
 service Events {
-  rpc CreateEvent(CreateEventsRequest) returns (EventReply) {
+  rpc CreateEvent(CreateEventRequest) returns (EventReply) {
     option (google.api.http) = {
       post: "/v1/events"
       body: "*"
     };
   };
-  rpc UpdateEvent(UpdateEventsRequest) returns (EventReply) {
+  rpc UpdateEvent(UpdateEventRequest) returns (EventReply) {
     option (google.api.http) = {
       put: "/v1/events/{eventId}"
       body: "*"
@@ -58,31 +58,35 @@ service Events {
   rpc GetEvents(GetEventsRequest) returns (GetEventsReply);
 }
 
-message CreateEventsRequest {
+message CreateEventRequest {
   EventDto event = 1;
+  int64 actorId = 2;
 }
 
-message UpdateEventsRequest {
+message UpdateEventRequest {
   int64 eventId = 1;
   EventDto event = 2;
+  int64 actorId = 3;
 }
 
 message ListEventsRequest {
-  repeated string memberStatuses = 1;
-  repeated string eventTypes = 2;
+  int64 actorId = 1;
   optional bool isAllDay = 3;
   optional bool isSetRemind = 4;
   optional string fromDateTime = 5;
   optional string toDateTime = 6;
   optional bool byMemberId = 7;
   string search = 8;
+  repeated string memberStatuses = 9;
+  repeated string eventTypes = 10;
 
-  utils.v1.PaginateRequest paginate = 9;
+  utils.v1.PaginateRequest paginate = 11;
 }
 
 message CommonEventsRequest {
   int64 userId = 1;
-  utils.v1.PaginateRequest paginate = 2;
+  int64 actorId = 2;
+  utils.v1.PaginateRequest paginate = 3;
 }
 
 message ListEventsReply {
@@ -92,6 +96,7 @@ message ListEventsReply {
 
 message GetEventsRequest {
   repeated int64 eventsIds = 1;
+  int64 actorId = 2;
 }
 
 message GetEventsReply {

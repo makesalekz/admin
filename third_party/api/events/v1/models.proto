@@ -12,6 +12,7 @@ option java_package = "events.v1";
 // request/reply
 message EventRequest {
   int64 eventId = 1;
+  int64 actorId = 2;
 }
 message EventReply {
   Event event = 1;
@@ -32,11 +33,13 @@ message EventDto {
 
   optional LocationDto location = 12;
 }
+
 message LocationDto {
   optional string address = 1;
   float latitude = 2;
   float longitude = 3;
 }
+
 message LinkDto {
   string title = 1;
   string url = 2;
@@ -58,10 +61,11 @@ message Event {
   optional string recurrenceRule = 13;
   repeated string avatars = 14;
   int32 membersCount = 15;
+  int64 ownerId = 16;
 
-  iam.v1.UserShort owner = 16;
-  optional Membership membership = 17;
-  optional LocationDto location = 18;
+  iam.v1.UserShort owner = 17;  // TODO: remove DEPRECATED
+  optional Membership membership = 18;
+  optional LocationDto location = 19;
 }
 
 message AttachmentShort {
@@ -94,8 +98,9 @@ message Member {
   int32 remind = 6;
   optional string remindAt = 7;
 
-  iam.v1.UserShort user = 8;
+  iam.v1.UserShort user = 8;  // TODO: remove DEPRECATED
 }
+
 message Membership {
   int64 id = 1;
   string status = 2;
@@ -103,6 +108,7 @@ message Membership {
   optional int32 remind = 4;
   optional string remindAt = 5;
 }
+
 message MemberHistory {
   int64 id = 1;
   int64 userId = 2;
