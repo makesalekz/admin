@@ -114,7 +114,7 @@ func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages .
 		return nil
 	}
 
-	userIds := map[int64]struct{}{userId: struct{}{}}
+	userIds := map[int64]struct{}{userId: {}}
 
 	for _, message := range messages {
 		userIds[message.UserId] = struct{}{}
@@ -265,9 +265,9 @@ func (uc *BffChatsUseCase) ListChatLinks(ctx context.Context, req *chats_v1.Chat
 		Paginate: links.Paginate,
 	}
 
-	userIds := make(map[int64]bool)
+	userIds := make(map[int64]struct{})
 	for _, link := range links.Links {
-		userIds[link.OwnerId] = true
+		userIds[link.OwnerId] = struct{}{}
 	}
 
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
