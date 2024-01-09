@@ -88,11 +88,11 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 		return nil, nil, err
 	}
 	bffEventsService := service.NewBffEventsService(jwtProcessor, bffEventsUseCase)
-	bffChatsUseCase, err := biz.NewBffChatsUseCase(chatsRemote, iamRemote, eventsRemote, contactsRemote)
+	bffChatsUseCase, err := biz.NewBffChatsUseCase(logger, chatsRemote, iamRemote, eventsRemote, contactsRemote)
 	if err != nil {
 		return nil, nil, err
 	}
-	bffChatsService := service.NewBffChatsService(bffChatsUseCase)
+	bffChatsService := service.NewBffChatsService(bffChatsUseCase, jwtProcessor)
 	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService, bffContactsService, bffNotificationsService, bffEventsService, bffChatsService)
 	app := newApp(logger, configConfig, httpServer)
 	return app, func() {
