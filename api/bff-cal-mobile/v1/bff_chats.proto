@@ -11,6 +11,7 @@ import "api/chats/v1/models.proto";
 import "api/iam/v1/models.proto";
 import "api/events/v1/models.proto";
 import "api/contacts/v1/models.proto";
+import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
 option java_multiple_files = true;
@@ -30,7 +31,7 @@ service BffChats {
     };
   };
   rpc UpdateGroupChat(chats.v1.UpdateGroupChatRequest)
-      returns (chats.v1.EmptyReply) {
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}"
       body: "*"
@@ -41,18 +42,18 @@ service BffChats {
       get: "/v1/chats/{chatId}"
     };
   };
-  rpc ClearChat(chats.v1.ClearChatRequest) returns (chats.v1.EmptyReply) {
+  rpc ClearChat(chats.v1.ClearChatRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/clear"
       body: "*"
     };
   };
-  rpc DeleteChat(chats.v1.DeleteChatRequest) returns (chats.v1.EmptyReply) {
+  rpc DeleteChat(chats.v1.DeleteChatRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/chats/{chatId}"
     };
   };
-  rpc DoActionOnChat(chats.v1.ChatActionRequest) returns (chats.v1.EmptyReply) {
+  rpc DoActionOnChat(chats.v1.ChatActionRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}/action"
       body: "*"
@@ -92,7 +93,7 @@ service BffChats {
     };
   };
   rpc DeleteAttachment(chats.v1.DeleteAttachmentRequest)
-      returns (chats.v1.DeleteAttachmentReply) {
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/chats/attachments/{attachmentId}"
     };
@@ -105,7 +106,7 @@ service BffChats {
     };
   };
   rpc InviteMembers(chats.v1.InviteMembersRequest)
-      returns (chats.v1.EmptyReply) {
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/members"
       body: "*"
@@ -117,27 +118,27 @@ service BffChats {
       body: "*"
     };
   };
-  rpc JoinChat(chats.v1.ChatRequest) returns (chats.v1.EmptyReply) {
+  rpc JoinChat(chats.v1.ChatRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/join"
       body: "*"
     };
   };
-  rpc KickMember(chats.v1.ChatMemberRequest) returns (chats.v1.EmptyReply) {
+  rpc KickMember(chats.v1.ChatMemberRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/member/kick"
       body: "*"
     };
   };
   rpc ChangeMemberRole(chats.v1.ChangeMemberRoleRequest)
-      returns (chats.v1.EmptyReply) {
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}/member/role"
       body: "*"
     };
   };
   rpc ChangeMemberAutosave(chats.v1.ChangeMemberAutosaveRequest)
-      returns (chats.v1.EmptyReply) {
+      returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}/member/autosave"
       body: "*"
@@ -155,7 +156,7 @@ service BffChats {
       body: "*"
     };
   };
-  rpc DeleteMessage(chats.v1.MessageRequest) returns (chats.v1.EmptyReply) {
+  rpc DeleteMessage(chats.v1.MessageRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/chats/messages/{messageId}"
     };
@@ -173,24 +174,24 @@ message ListChatsReply {
   repeated iam.v1.UserShort users = 2;
   repeated events.v1.Event events = 3;
   repeated contacts.v1.Contact contacts = 4;
-  chats.v1.PaginateReply paginate = 5;
+  utils.v1.PaginateReply paginate = 5;
 }
 
 message ListChatLinksReply {
   repeated chats.v1.Link links = 1;
   repeated iam.v1.UserShort users = 2;
-  chats.v1.PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }
 
 message ListChatEventsReply {
   repeated events.v1.Event events = 1;
   repeated iam.v1.UserShort users = 2;
-  chats.v1.PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }
 
 message ListChatContactsReply {
   repeated contacts.v1.Contact contacts = 2;
-  chats.v1.PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }
 
 message ChatReply {
@@ -202,7 +203,7 @@ message ChatReply {
 message ListMembersReply {
   repeated chats.v1.Member members = 1;
   repeated iam.v1.UserShort users = 2;
-  chats.v1.PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }
 
 message MessageReply {
@@ -217,12 +218,12 @@ message ListMessagesReply {
   repeated iam.v1.UserShort users = 2;
   repeated events.v1.Event events = 3;
   repeated contacts.v1.Contact contacts = 4;
-  chats.v1.PaginateReply paginate = 5;
+  utils.v1.PaginateReply paginate = 5;
 }
 
 message ListAttachmentsReply {
   repeated chats.v1.Attachment attachments = 1;
   repeated chats.v1.Member members = 2;
   repeated iam.v1.UserShort users = 4;
-  chats.v1.PaginateReply paginate = 5;
+  utils.v1.PaginateReply paginate = 5;
 }

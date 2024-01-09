@@ -2,18 +2,22 @@ package biz
 
 import (
 	"context"
+	"sync"
 
+	"github.com/go-kratos/kratos/v2/log"
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	chats_v1 "gitlab.calendaria.team/services/chats/api/chats/v1"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
+	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
 	"golang.org/x/exp/maps"
 )
 
 type BffChatsUseCase struct {
+	log      *log.Helper
 	chats    *data.ChatsRemote
 	iam      *data.IamRemote
 	events   *data.EventsRemote
@@ -23,12 +27,14 @@ type BffChatsUseCase struct {
 
 // NewGreeterUsecase new a Greeter usecase.
 func NewBffChatsUseCase(
+	logger log.Logger,
 	chats *data.ChatsRemote,
 	iam *data.IamRemote,
 	events *data.EventsRemote,
 	contacts *data.ContactsRemote,
 ) (*BffChatsUseCase, error) {
 	return &BffChatsUseCase{
+		log:      log.NewHelper(log.With(logger, "module", "usecase/bff_chats")),
 		chats:    chats,
 		iam:      iam,
 		events:   events,
@@ -36,79 +42,29 @@ func NewBffChatsUseCase(
 	}, nil
 }
 
-func (uc *BffChatsUseCase) gatherEventIds(chats ...*chats_v1.Chat) []int64 {
-	eventIds := make(map[int64]struct{})
-	for _, chat := range chats {
-		lastMessage := chat.LastMessage
-		eventIds[*chat.EventId] = struct{}{}
-
-		if lastMessage != nil && lastMessage.Content != nil {
-			eventIds[*lastMessage.Content.EventId] = struct{}{}
-		}
-	}
-
-	return maps.Keys(eventIds)
-}
-
-func (uc *BffChatsUseCase) gatherContactIds(chats ...*chats_v1.Chat) []int64 {
-	contactIds := make(map[int64]struct{})
-	for _, chat := range chats {
-		lastMessage := chat.LastMessage
-
-		if lastMessage != nil && lastMessage.Content != nil && lastMessage.Content.ContactId != nil {
-			contactIds[*lastMessage.Content.ContactId] = struct{}{}
-		}
-	}
-
-	return maps.Keys(contactIds)
-}
-
-func (uc *BffChatsUseCase) gatherUserIds(events []*events_v1.Event, chats ...*chats_v1.Chat) []int64 {
-	userIds := make(map[int64]struct{})
-
-	for _, chat := range chats {
-		lastMessage := chat.LastMessage
-		if lastMessage != nil && lastMessage.Action != nil && lastMessage.Action.Message != nil {
-			userIds[lastMessage.Action.Message.UserId] = struct{}{}
-		}
-
-		if lastMessage != nil && lastMessage.Action != nil {
-			for _, targetUserId := range lastMessage.Action.TargetUsersIds {
-				userIds[targetUserId] = struct{}{}
-			}
-		}
-	}
-
-	for _, event := range events {
-		userIds[event.OwnerId] = struct{}{}
-	}
-
-	return maps.Keys(userIds)
-}
-
-func (uc *BffChatsUseCase) gatherMessagesEventIds(messages ...*chats_v1.Message) []int64 {
+func (uc *BffChatsUseCase) gatherMessagesEventIds(messages ...*chats_v1.Message) map[int64]struct{} {
 	eventIds := map[int64]struct{}{}
 	for _, message := range messages {
-		if message.Content != nil {
+		if message.Content != nil && message.Content.EventId != nil {
 			eventIds[*message.Content.EventId] = struct{}{}
 		}
 	}
 
-	return maps.Keys(eventIds)
+	return eventIds
 }
 
-func (uc *BffChatsUseCase) gatherMessagesContactIds(messages ...*chats_v1.Message) []int64 {
+func (uc *BffChatsUseCase) gatherMessagesContactIds(messages ...*chats_v1.Message) map[int64]struct{} {
 	contactIds := map[int64]struct{}{}
 	for _, message := range messages {
-		if message.Content != nil {
+		if message.Content != nil && message.Content.ContactId != nil {
 			contactIds[*message.Content.ContactId] = struct{}{}
 		}
 	}
 
-	return maps.Keys(contactIds)
+	return contactIds
 }
 
-func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages ...*chats_v1.Message) []int64 {
+func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages ...*chats_v1.Message) map[int64]struct{} {
 	userId := uc.jwt.GetUserIdFromContext(ctx)
 	if userId == 0 {
 		return nil
@@ -120,6 +76,10 @@ func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages .
 		userIds[message.UserId] = struct{}{}
 
 		if message.Action != nil {
+			if message.Action.Message != nil {
+				userIds[message.Action.Message.UserId] = struct{}{}
+			}
+
 			for _, targetUserId := range message.Action.TargetUsersIds {
 				userIds[targetUserId] = struct{}{}
 			}
@@ -128,71 +88,128 @@ func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages .
 		if message.Content != nil && message.Content.ReplyTo != nil {
 			userIds[message.Content.ReplyTo.UserId] = struct{}{}
 		}
+	}
 
-		if message.Action != nil && message.Action.Message != nil {
-			userIds[message.Action.Message.UserId] = struct{}{}
+	return userIds
+}
+
+func (uc *BffChatsUseCase) gatherEventIds(chats ...*chats_v1.Chat) []int64 {
+	eventIds := make(map[int64]struct{})
+	for _, chat := range chats {
+		lastMessage := chat.LastMessage
+		lastMessageEventIds := uc.gatherMessagesEventIds(lastMessage)
+		maps.Copy(eventIds, lastMessageEventIds)
+
+		if chat.EventId != nil {
+			eventIds[*chat.EventId] = struct{}{}
 		}
+	}
+
+	return maps.Keys(eventIds)
+}
+
+func (uc *BffChatsUseCase) gatherContactIds(chats ...*chats_v1.Chat) []int64 {
+	contactIds := make(map[int64]struct{})
+	for _, chat := range chats {
+		lastMessage := chat.LastMessage
+
+		lastMessageContactIds := uc.gatherMessagesContactIds(lastMessage)
+		maps.Copy(contactIds, lastMessageContactIds)
+	}
+
+	return maps.Keys(contactIds)
+}
+
+func (uc *BffChatsUseCase) gatherUserIds(
+	ctx context.Context,
+	events []*events_v1.Event,
+	attachments []*chats_v1.Attachment,
+	members []*chats_v1.Member,
+	links []*chats_v1.Link,
+	chats ...*chats_v1.Chat,
+) []int64 {
+	userIds := make(map[int64]struct{})
+
+	for _, chat := range chats {
+		lastMessage := chat.LastMessage
+
+		lastMessageUserIds := uc.gatherMessagesUserIds(ctx, lastMessage)
+		maps.Copy(userIds, lastMessageUserIds)
+	}
+
+	for _, event := range events {
+		userIds[event.OwnerId] = struct{}{}
+	}
+
+	for _, attachment := range attachments {
+		if attachment.Media != nil && attachment.Media.OwnerId != 0 {
+			userIds[attachment.Media.OwnerId] = struct{}{}
+		}
+	}
+
+	for _, member := range members {
+		if member.UserId != nil {
+			userIds[*member.UserId] = struct{}{}
+		}
+	}
+
+	for _, link := range links {
+		userIds[link.OwnerId] = struct{}{}
 	}
 
 	return maps.Keys(userIds)
 }
 
 func (uc *BffChatsUseCase) CreateDirectChat(ctx context.Context, req *chats_v1.CreateDirectChatRequest) (*v1.ChatReply, error) {
+	chatReply := &v1.ChatReply{}
+
+	user, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.UserId})
+	if err != nil {
+		return chatReply, nil
+	}
+	chatReply.Users = []*iam_v1.UserShort{user.User}
+
 	directChat, err := uc.chats.CreateDirectChat(ctx, req)
 	if err != nil {
 		return nil, err
 	}
-	chatReply := &v1.ChatReply{Chat: directChat.Chat}
-
-	companionId := req.UserId
-
-	companion, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: companionId})
-	if err != nil {
-		return chatReply, nil
-	}
-	chatReply.Users = []*iam_v1.UserShort{companion.User}
+	chatReply.Chat = directChat.Chat
 
 	return chatReply, nil
 }
 
 func (uc *BffChatsUseCase) CreateGroupChat(ctx context.Context, req *chats_v1.CreateGroupChatRequest) (*v1.ChatReply, error) {
-	groupChat, err := uc.chats.CreateGroupChat(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-	chatReply := &v1.ChatReply{Chat: groupChat.Chat}
+	chatReply := &v1.ChatReply{}
 
-	ownerId := uc.jwt.GetUserIdFromContext(ctx)
-	if ownerId == 0 {
-		return nil, chats_v1.ErrorUnauthorized("invalid token")
-	}
-
-	owner, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: ownerId})
+	owner, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.ActorId})
 	if err != nil {
 		return nil, chats_v1.ErrorServiceFailed("iam (get user): %s", err.Error())
 	}
 	chatReply.Users = []*iam_v1.UserShort{owner.User}
+
+	groupChat, err := uc.chats.CreateGroupChat(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	chatReply.Chat = groupChat.Chat
 
 	return chatReply, nil
 }
 
 func (uc *BffChatsUseCase) CreateEventChat(ctx context.Context, req *chats_v1.CreateEventChatRequest) (*v1.ChatReply, error) {
-	eventChat, err := uc.chats.CreateEventChat(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-	chatReply := &v1.ChatReply{Chat: eventChat.Chat}
+	chatReply := &v1.ChatReply{}
 
-	ownerId := uc.jwt.GetUserIdFromContext(ctx)
-	if ownerId == 0 {
-		return nil, chats_v1.ErrorUnauthorized("invalid token")
-	}
-
-	owner, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: ownerId})
+	owner, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.ActorId})
 	if err != nil {
 		return nil, chats_v1.ErrorServiceFailed("iam (get user): %s", err.Error())
 	}
 	chatReply.Users = []*iam_v1.UserShort{owner.User}
+
+	eventChat, err := uc.chats.CreateEventChat(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	chatReply.Chat = eventChat.Chat
 
 	return chatReply, nil
 }
@@ -211,7 +228,14 @@ func (uc *BffChatsUseCase) GetChat(ctx context.Context, req *chats_v1.ChatReques
 	}
 	chatReply.Events = events.Events
 
-	userIds := uc.gatherUserIds(events.Events, chat.Chat)
+	userIds := uc.gatherUserIds(
+		ctx,
+		events.Events,
+		nil,
+		nil,
+		nil,
+		chat.Chat,
+	)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
 		return chatReply, nil
@@ -238,7 +262,14 @@ func (uc *BffChatsUseCase) ListChats(ctx context.Context, req *chats_v1.ListChat
 	}
 	chatReply.Events = events.Events
 
-	userIds := uc.gatherUserIds(events.Events, chats.Chats...)
+	userIds := uc.gatherUserIds(
+		ctx,
+		events.Events,
+		nil,
+		nil,
+		nil,
+		chats.Chats...,
+	)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
 		return chatReply, nil
@@ -265,12 +296,14 @@ func (uc *BffChatsUseCase) ListChatLinks(ctx context.Context, req *chats_v1.Chat
 		Paginate: links.Paginate,
 	}
 
-	userIds := make(map[int64]struct{})
-	for _, link := range links.Links {
-		userIds[link.OwnerId] = struct{}{}
-	}
-
-	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
+	userIds := uc.gatherUserIds(
+		ctx,
+		nil,
+		nil,
+		nil,
+		links.Links,
+	)
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
 		return chatReply, nil
 	}
@@ -294,9 +327,17 @@ func (uc *BffChatsUseCase) ListChatEvents(ctx context.Context, req *chats_v1.Cha
 	}
 	chatReply.Events = events.Events
 
-	userIds := uc.gatherUserIds(events.Events)
+	userIds := uc.gatherUserIds(
+		ctx,
+		events.Events,
+		nil,
+		nil,
+		nil,
+	)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
+		uc.log.Error("can't get users, %s", err.Error())
+
 		return chatReply, nil
 	}
 	chatReply.Users = users.Users
@@ -333,15 +374,18 @@ func (uc *BffChatsUseCase) ListAttachments(ctx context.Context, req *chats_v1.Li
 		Paginate:    attachments.Paginate,
 	}
 
-	userIds := map[int64]struct{}{}
-	for _, attachment := range attachments.Attachments {
-		if attachment.Media != nil && attachment.Media.OwnerId != 0 {
-			userIds[attachment.Media.OwnerId] = struct{}{}
-		}
-	}
+	userIds := uc.gatherUserIds(
+		ctx,
+		nil,
+		attachments.Attachments,
+		attachments.Members,
+		nil,
+	)
 
-	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
+		uc.log.Error("can't get users, %s", err.Error())
+
 		return chatReply, nil
 	}
 	chatReply.Users = users.Users
@@ -359,14 +403,15 @@ func (uc *BffChatsUseCase) ListMembers(ctx context.Context, req *chats_v1.ListMe
 		Paginate: members.Paginate,
 	}
 
-	userIds := map[int64]struct{}{}
-	for _, member := range members.Members {
-		if member.UserId != nil {
-			userIds[*member.UserId] = struct{}{}
-		}
-	}
+	userIds := uc.gatherUserIds(
+		ctx,
+		nil,
+		nil,
+		members.Members,
+		nil,
+	)
 
-	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
 		return nil, chats_v1.ErrorServiceFailed("iam (get users): %s", err.Error())
 	}
@@ -385,23 +430,33 @@ func (uc *BffChatsUseCase) SendMessage(ctx context.Context, req *chats_v1.SendMe
 	}
 
 	userIds := uc.gatherMessagesUserIds(ctx, message.Message)
-	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 	if err != nil {
+		uc.log.Error("can't get users, %s", err.Error())
+
 		return messageReply, nil
 	}
 	messageReply.Users = users.Users
 
-	contact, err := uc.contacts.GetContact(ctx, &contacts_v1.GetContactRequest{ContactId: *req.ContactId})
-	if err != nil {
-		return messageReply, nil
-	}
-	messageReply.Contacts = []*contacts_v1.Contact{contact.Contact}
+	if req.ContactId != nil {
+		contact, err := uc.contacts.GetContact(ctx, &contacts_v1.GetContactRequest{ContactId: *req.ContactId})
+		if err != nil {
+			uc.log.Error("can't get contacts, %s", err.Error())
 
-	event, err := uc.events.GetEvent(ctx, &events_v1.EventRequest{EventId: *req.EventId})
-	if err != nil {
-		return messageReply, nil
+			return messageReply, nil
+		}
+		messageReply.Contacts = []*contacts_v1.Contact{contact.Contact}
 	}
-	messageReply.Events = []*events_v1.Event{event.Event}
+
+	if req.EventId != nil {
+		event, err := uc.events.GetEvent(ctx, &events_v1.EventRequest{EventId: *req.EventId})
+		if err != nil {
+			uc.log.Error("can't get events, %s", err.Error())
+
+			return messageReply, nil
+		}
+		messageReply.Events = []*events_v1.Event{event.Event}
+	}
 
 	return messageReply, nil
 }
@@ -416,26 +471,43 @@ func (uc *BffChatsUseCase) ListMessages(ctx context.Context, req *chats_v1.ListM
 		Paginate: messages.Paginate,
 	}
 
-	userIds := uc.gatherMessagesUserIds(ctx, messages.Messages...)
-	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
-	if err != nil {
-		return messagesReply, nil
-	}
-	messagesReply.Users = users.Users
+	wg := sync.WaitGroup{}
 
-	eventIds := uc.gatherMessagesEventIds(messages.Messages...)
-	events, err := uc.events.GetEvents(ctx, &events_v1.GetEventsRequest{EventsIds: eventIds})
-	if err != nil {
-		return messagesReply, nil
-	}
-	messagesReply.Events = events.Events
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
 
-	contactIds := uc.gatherMessagesContactIds(messages.Messages...)
-	contacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: contactIds})
-	if err != nil {
-		return messagesReply, nil
-	}
-	messagesReply.Contacts = contacts.Contacts
+		userIds := uc.gatherMessagesUserIds(ctx, messages.Messages...)
+		users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
+		if err != nil {
+			uc.log.Error("can't get users, %s", err.Error())
+		}
+		messagesReply.Users = users.Users
+	}()
+
+	wg.Add(1)
+	go func() {
+		defer wg.Done()
+
+		eventIds := uc.gatherMessagesEventIds(messages.Messages...)
+		events, err := uc.events.GetEvents(ctx, &events_v1.GetEventsRequest{EventsIds: maps.Keys(eventIds)})
+		if err != nil {
+			uc.log.Error("can't get events, %s", err.Error())
+		}
+		messagesReply.Events = events.Events
+	}()
+
+	wg.Add(1)
+	go func() {
+		contactIds := uc.gatherMessagesContactIds(messages.Messages...)
+		contacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: maps.Keys(contactIds)})
+		if err != nil {
+			uc.log.Error("can't get contacts, %s", err.Error())
+		}
+		messagesReply.Contacts = contacts.Contacts
+	}()
+
+	wg.Wait()
 
 	return messagesReply, nil
 }
@@ -450,8 +522,10 @@ func (uc *BffChatsUseCase) DoActionOnMessage(ctx context.Context, req *chats_v1.
 	}
 
 	userIds := uc.gatherMessagesUserIds(ctx, message.Message)
-	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 	if err != nil {
+		uc.log.Error("can't get users, %s", err.Error())
+
 		return messagesReply, nil
 	}
 	messagesReply.Users = users.Users
@@ -463,50 +537,46 @@ func (uc *BffChatsUseCase) ListChatLocations(ctx context.Context, req *chats_v1.
 	return uc.chats.ListChatLocations(ctx, req)
 }
 
-func (uc *BffChatsUseCase) DeleteMessage(ctx context.Context, req *chats_v1.MessageRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) DeleteMessage(ctx context.Context, req *chats_v1.MessageRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.DeleteMessage(ctx, req)
 }
 
-func (uc *BffChatsUseCase) JoinChat(ctx context.Context, req *chats_v1.ChatRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) JoinChat(ctx context.Context, req *chats_v1.ChatRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.JoinChat(ctx, req)
 }
 
-func (uc *BffChatsUseCase) KickMember(ctx context.Context, req *chats_v1.ChatMemberRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) KickMember(ctx context.Context, req *chats_v1.ChatMemberRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.KickMember(ctx, req)
 }
 
-func (uc *BffChatsUseCase) ChangeMemberRole(ctx context.Context, req *chats_v1.ChangeMemberRoleRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) ChangeMemberRole(ctx context.Context, req *chats_v1.ChangeMemberRoleRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.ChangeMemberRole(ctx, req)
 }
 
-func (uc *BffChatsUseCase) ChangeMemberAutosave(ctx context.Context, req *chats_v1.ChangeMemberAutosaveRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) ChangeMemberAutosave(ctx context.Context, req *chats_v1.ChangeMemberAutosaveRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.ChangeMemberAutosave(ctx, req)
 }
 
-func (uc *BffChatsUseCase) GetDirectChatMembership(ctx context.Context, req *chats_v1.DirectChatMembershipRequest) (*chats_v1.MembershipReply, error) {
-	return uc.chats.GetDirectChatMembership(ctx, req)
-}
-
-func (uc *BffChatsUseCase) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.InviteMembers(ctx, req)
 }
 
-func (uc *BffChatsUseCase) DeleteAttachment(ctx context.Context, req *chats_v1.DeleteAttachmentRequest) (*chats_v1.DeleteAttachmentReply, error) {
+func (uc *BffChatsUseCase) DeleteAttachment(ctx context.Context, req *chats_v1.DeleteAttachmentRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.DeleteAttachment(ctx, req)
 }
 
-func (uc *BffChatsUseCase) ClearChat(ctx context.Context, req *chats_v1.ClearChatRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) ClearChat(ctx context.Context, req *chats_v1.ClearChatRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.ClearChat(ctx, req)
 }
 
-func (uc *BffChatsUseCase) DeleteChat(ctx context.Context, req *chats_v1.DeleteChatRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) DeleteChat(ctx context.Context, req *chats_v1.DeleteChatRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.DeleteChat(ctx, req)
 }
 
-func (uc *BffChatsUseCase) DoActionOnChat(ctx context.Context, req *chats_v1.ChatActionRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) DoActionOnChat(ctx context.Context, req *chats_v1.ChatActionRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.DoActionOnChat(ctx, req)
 }
 
-func (uc *BffChatsUseCase) UpdateGroupChat(ctx context.Context, req *chats_v1.UpdateGroupChatRequest) (*chats_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) UpdateGroupChat(ctx context.Context, req *chats_v1.UpdateGroupChatRequest) (*utils_v1.EmptyReply, error) {
 	return uc.chats.UpdateGroupChat(ctx, req)
 }

@@ -6,6 +6,7 @@ import (
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	chats_v1 "gitlab.calendaria.team/services/chats/api/chats/v1"
+	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	"gitlab.calendaria.team/services/utils/v1/dialer"
 )
 
@@ -91,7 +92,7 @@ func (r *ChatsRemote) CreateEventChat(ctx context.Context, req *chats_v1.CreateE
 	return replyChats, nil
 }
 
-func (r *ChatsRemote) UpdateGroupChat(ctx context.Context, req *chats_v1.UpdateGroupChatRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) UpdateGroupChat(ctx context.Context, req *chats_v1.UpdateGroupChatRequest) (*utils_v1.EmptyReply, error) {
 	chatsClient, err := r.GetChatsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -119,7 +120,7 @@ func (r *ChatsRemote) GetChat(ctx context.Context, req *chats_v1.ChatRequest) (*
 	return replyChats, nil
 }
 
-func (r *ChatsRemote) ClearChat(ctx context.Context, req *chats_v1.ClearChatRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) ClearChat(ctx context.Context, req *chats_v1.ClearChatRequest) (*utils_v1.EmptyReply, error) {
 	chatsClient, err := r.GetChatsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -133,7 +134,7 @@ func (r *ChatsRemote) ClearChat(ctx context.Context, req *chats_v1.ClearChatRequ
 	return replyChats, nil
 }
 
-func (r *ChatsRemote) DeleteChat(ctx context.Context, req *chats_v1.DeleteChatRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) DeleteChat(ctx context.Context, req *chats_v1.DeleteChatRequest) (*utils_v1.EmptyReply, error) {
 	chatsClient, err := r.GetChatsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -147,7 +148,7 @@ func (r *ChatsRemote) DeleteChat(ctx context.Context, req *chats_v1.DeleteChatRe
 	return replyChats, nil
 }
 
-func (r *ChatsRemote) DoActionOnChat(ctx context.Context, req *chats_v1.ChatActionRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) DoActionOnChat(ctx context.Context, req *chats_v1.ChatActionRequest) (*utils_v1.EmptyReply, error) {
 	chatsClient, err := r.GetChatsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -231,7 +232,7 @@ func (r *ChatsRemote) ListChatContacts(ctx context.Context, req *chats_v1.ChatLi
 	return replyChats, nil
 }
 
-func (r *ChatsRemote) DeleteAttachment(ctx context.Context, req *chats_v1.DeleteAttachmentRequest) (*chats_v1.DeleteAttachmentReply, error) {
+func (r *ChatsRemote) DeleteAttachment(ctx context.Context, req *chats_v1.DeleteAttachmentRequest) (*utils_v1.EmptyReply, error) {
 	attachmentsClient, err := r.GetAttachmentsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -259,7 +260,7 @@ func (r *ChatsRemote) ListAttachments(ctx context.Context, req *chats_v1.ListAtt
 	return replyMembers, nil
 }
 
-func (r *ChatsRemote) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*utils_v1.EmptyReply, error) {
 	membersClient, err := r.GetMembersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -287,7 +288,7 @@ func (r *ChatsRemote) ListMembers(ctx context.Context, req *chats_v1.ListMembers
 	return replyMembers, nil
 }
 
-func (r *ChatsRemote) JoinChat(ctx context.Context, req *chats_v1.ChatRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) JoinChat(ctx context.Context, req *chats_v1.ChatRequest) (*utils_v1.EmptyReply, error) {
 	membersClient, err := r.GetMembersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -301,7 +302,7 @@ func (r *ChatsRemote) JoinChat(ctx context.Context, req *chats_v1.ChatRequest) (
 	return replyMembers, nil
 }
 
-func (r *ChatsRemote) KickMember(ctx context.Context, req *chats_v1.ChatMemberRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) KickMember(ctx context.Context, req *chats_v1.ChatMemberRequest) (*utils_v1.EmptyReply, error) {
 	membersClient, err := r.GetMembersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -315,7 +316,7 @@ func (r *ChatsRemote) KickMember(ctx context.Context, req *chats_v1.ChatMemberRe
 	return replyMembers, nil
 }
 
-func (r *ChatsRemote) ChangeMemberRole(ctx context.Context, req *chats_v1.ChangeMemberRoleRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) ChangeMemberRole(ctx context.Context, req *chats_v1.ChangeMemberRoleRequest) (*utils_v1.EmptyReply, error) {
 	membersClient, err := r.GetMembersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -329,7 +330,7 @@ func (r *ChatsRemote) ChangeMemberRole(ctx context.Context, req *chats_v1.Change
 	return replyMembers, nil
 }
 
-func (r *ChatsRemote) ChangeMemberAutosave(ctx context.Context, req *chats_v1.ChangeMemberAutosaveRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) ChangeMemberAutosave(ctx context.Context, req *chats_v1.ChangeMemberAutosaveRequest) (*utils_v1.EmptyReply, error) {
 	membersClient, err := r.GetMembersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
@@ -385,7 +386,7 @@ func (r *ChatsRemote) ListMessages(ctx context.Context, req *chats_v1.ListMessag
 	return replyMessages, nil
 }
 
-func (r *ChatsRemote) DeleteMessage(ctx context.Context, req *chats_v1.MessageRequest) (*chats_v1.EmptyReply, error) {
+func (r *ChatsRemote) DeleteMessage(ctx context.Context, req *chats_v1.MessageRequest) (*utils_v1.EmptyReply, error) {
 	messagesClient, err := r.GetMessagesClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())

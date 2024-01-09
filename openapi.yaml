@@ -97,13 +97,17 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.DeleteAttachmentReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/group:
         post:
             tags:
@@ -151,13 +155,17 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/messages/{messageId}/action:
         put:
             tags:
@@ -193,6 +201,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -222,7 +234,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
         delete:
             tags:
                 - BffChats
@@ -237,13 +249,17 @@ paths:
                   in: query
                   schema:
                     type: boolean
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/action:
         put:
             tags:
@@ -267,7 +283,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/attachments:
         post:
             tags:
@@ -315,7 +331,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/contacts:
         post:
             tags:
@@ -387,7 +403,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/links:
         post:
             tags:
@@ -460,7 +476,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/member/kick:
         post:
             tags:
@@ -484,7 +500,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/member/role:
         put:
             tags:
@@ -508,7 +524,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/members:
         post:
             tags:
@@ -532,7 +548,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/chats.v1.EmptyReply'
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/chats/{chatId}/members/list:
         post:
             tags:
@@ -959,6 +975,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1051,6 +1071,10 @@ paths:
                 - name: linkId
                   in: path
                   required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
                   schema:
                     type: string
             responses:
@@ -1616,7 +1640,7 @@ components:
                     items:
                         $ref: '#/components/schemas/iam.v1.UserShort'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListChatContactsReply:
             type: object
             properties:
@@ -1625,7 +1649,7 @@ components:
                     items:
                         $ref: '#/components/schemas/contacts.v1.Contact'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListChatEventsReply:
             type: object
             properties:
@@ -1638,7 +1662,7 @@ components:
                     items:
                         $ref: '#/components/schemas/iam.v1.UserShort'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListChatLinksReply:
             type: object
             properties:
@@ -1651,7 +1675,7 @@ components:
                     items:
                         $ref: '#/components/schemas/iam.v1.UserShort'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListChatsReply:
             type: object
             properties:
@@ -1672,7 +1696,7 @@ components:
                     items:
                         $ref: '#/components/schemas/contacts.v1.Contact'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListContactsReply:
             type: object
             properties:
@@ -1720,7 +1744,7 @@ components:
                     items:
                         $ref: '#/components/schemas/iam.v1.UserShort'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListMessagesReply:
             type: object
             properties:
@@ -1741,7 +1765,7 @@ components:
                     items:
                         $ref: '#/components/schemas/contacts.v1.Contact'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListNotificationsReply:
             type: object
             properties:
@@ -1819,6 +1843,8 @@ components:
         chats.v1.ChangeMemberAutosaveRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 autoSave:
@@ -1826,6 +1852,8 @@ components:
         chats.v1.ChangeMemberRoleRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 userId:
@@ -1871,16 +1899,20 @@ components:
                     type: string
                 muteTill:
                     type: string
+                actorId:
+                    type: string
         chats.v1.ChatListRequest:
             type: object
             properties:
                 chatId:
                     type: string
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateRequest'
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         chats.v1.ChatMemberRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 userId:
@@ -1888,6 +1920,8 @@ components:
         chats.v1.ChatRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
             description: |-
@@ -1900,10 +1934,14 @@ components:
                     type: string
                 isHard:
                     type: boolean
+                actorId:
+                    type: string
         chats.v1.CreateDirectChatRequest:
             type: object
             properties:
                 userId:
+                    type: string
+                actorId:
                     type: string
         chats.v1.CreateGroupChatRequest:
             type: object
@@ -1914,16 +1952,13 @@ components:
                     type: string
                 coverImage:
                     type: string
-        chats.v1.DeleteAttachmentReply:
-            type: object
-            properties: {}
-        chats.v1.EmptyReply:
-            type: object
-            properties: {}
-            description: empty
+                actorId:
+                    type: string
         chats.v1.InviteMembersRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 members:
@@ -1944,6 +1979,8 @@ components:
         chats.v1.ListAttachmentsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 types:
@@ -1951,7 +1988,7 @@ components:
                     items:
                         type: string
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateRequest'
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         chats.v1.ListChatLocationsReply:
             type: object
             properties:
@@ -1960,10 +1997,12 @@ components:
                     items:
                         $ref: '#/components/schemas/chats.v1.Location'
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateReply'
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         chats.v1.ListChatsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 unreadOnly:
                     type: boolean
                 isArchived:
@@ -1973,10 +2012,12 @@ components:
                     items:
                         type: string
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateRequest'
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         chats.v1.ListMembersRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 adminsOnly:
@@ -1984,16 +2025,18 @@ components:
                 ownersOnly:
                     type: boolean
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateRequest'
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         chats.v1.ListMessagesRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 pinnedOnly:
                     type: boolean
                 paginate:
-                    $ref: '#/components/schemas/chats.v1.PaginateRequest'
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         chats.v1.Location:
             type: object
             properties:
@@ -2100,6 +2143,8 @@ components:
         chats.v1.MessageActionRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 messageId:
                     type: string
                 action:
@@ -2143,50 +2188,11 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/chats.v1.MessageAdditions'
-        chats.v1.PaginateReply:
-            type: object
-            properties:
-                total:
-                    type: integer
-                    format: int32
-                fromId:
-                    type: string
-                toId:
-                    type: string
-                fromDate:
-                    type: string
-                toDate:
-                    type: string
-                fromLabel:
-                    type: string
-        chats.v1.PaginateRequest:
-            type: object
-            properties:
-                limit:
-                    type: integer
-                    format: int32
-                fromId:
-                    type: string
-                toId:
-                    type: string
-                aroundId:
-                    type: string
-                fromDate:
-                    type: string
-                toDate:
-                    type: string
-                aroundDate:
-                    type: string
-                fromLabel:
-                    type: string
-                descending:
-                    type: boolean
-            description: |-
-                ---------------------------------- Pagination
-                ----------------------------------
         chats.v1.SendMessageRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 cid:
@@ -2219,6 +2225,8 @@ components:
                 description:
                     type: string
                 coverImage:
+                    type: string
+                actorId:
                     type: string
         contacts.v1.Contact:
             type: object
@@ -2381,6 +2389,8 @@ components:
                     type: array
                     items:
                         type: string
+                actorId:
+                    type: string
         events.v1.CreateEventRequest:
             type: object
             properties:
@@ -2404,6 +2414,8 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/events.v1.LinkDto'
+                actorId:
+                    type: string
         events.v1.Event:
             type: object
             properties:
@@ -2501,12 +2513,16 @@ components:
                     type: array
                     items:
                         type: string
+                actorId:
+                    type: string
         events.v1.KickMemberRequest:
             type: object
             properties:
                 eventId:
                     type: string
                 userId:
+                    type: string
+                actorId:
                     type: string
         events.v1.Link:
             type: object
@@ -2681,6 +2697,8 @@ components:
                 remind:
                     type: integer
                     format: int32
+                actorId:
+                    type: string
         events.v1.UpdateMemberRoleRequest:
             type: object
             properties:
@@ -2690,12 +2708,16 @@ components:
                     type: string
                 role:
                     type: string
+                actorId:
+                    type: string
         events.v1.UpdateMemberStatusRequest:
             type: object
             properties:
                 eventId:
                     type: string
                 status:
+                    type: string
+                actorId:
                     type: string
         iam.v1.AuthByCodeRequest:
             type: object

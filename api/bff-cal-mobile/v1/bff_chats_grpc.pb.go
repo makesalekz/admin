@@ -9,6 +9,7 @@ package bff_cal_mobile_v1
 import (
 	context "context"
 	v1 "gitlab.calendaria.team/services/chats/api/chats/v1"
+	v11 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	grpc "google.golang.org/grpc"
 	codes "google.golang.org/grpc/codes"
 	status "google.golang.org/grpc/status"
@@ -52,28 +53,28 @@ const (
 type BffChatsClient interface {
 	CreateDirectChat(ctx context.Context, in *v1.CreateDirectChatRequest, opts ...grpc.CallOption) (*ChatReply, error)
 	CreateGroupChat(ctx context.Context, in *v1.CreateGroupChatRequest, opts ...grpc.CallOption) (*ChatReply, error)
-	UpdateGroupChat(ctx context.Context, in *v1.UpdateGroupChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	UpdateGroupChat(ctx context.Context, in *v1.UpdateGroupChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	GetChat(ctx context.Context, in *v1.ChatRequest, opts ...grpc.CallOption) (*ChatReply, error)
-	ClearChat(ctx context.Context, in *v1.ClearChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
-	DeleteChat(ctx context.Context, in *v1.DeleteChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
-	DoActionOnChat(ctx context.Context, in *v1.ChatActionRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	ClearChat(ctx context.Context, in *v1.ClearChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	DeleteChat(ctx context.Context, in *v1.DeleteChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	DoActionOnChat(ctx context.Context, in *v1.ChatActionRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	ListChats(ctx context.Context, in *v1.ListChatsRequest, opts ...grpc.CallOption) (*ListChatsReply, error)
 	// Lists where mentioned in the chat messages (not in the chat details itself)
 	ListChatLocations(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*v1.ListChatLocationsReply, error)
 	ListChatLinks(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatLinksReply, error)
 	ListChatEvents(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatEventsReply, error)
 	ListChatContacts(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatContactsReply, error)
-	DeleteAttachment(ctx context.Context, in *v1.DeleteAttachmentRequest, opts ...grpc.CallOption) (*v1.DeleteAttachmentReply, error)
+	DeleteAttachment(ctx context.Context, in *v1.DeleteAttachmentRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	ListAttachments(ctx context.Context, in *v1.ListAttachmentsRequest, opts ...grpc.CallOption) (*ListAttachmentsReply, error)
-	InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*ListMembersReply, error)
-	JoinChat(ctx context.Context, in *v1.ChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
-	KickMember(ctx context.Context, in *v1.ChatMemberRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
-	ChangeMemberRole(ctx context.Context, in *v1.ChangeMemberRoleRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
-	ChangeMemberAutosave(ctx context.Context, in *v1.ChangeMemberAutosaveRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	JoinChat(ctx context.Context, in *v1.ChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	KickMember(ctx context.Context, in *v1.ChatMemberRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	ChangeMemberRole(ctx context.Context, in *v1.ChangeMemberRoleRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	ChangeMemberAutosave(ctx context.Context, in *v1.ChangeMemberAutosaveRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	SendMessage(ctx context.Context, in *v1.SendMessageRequest, opts ...grpc.CallOption) (*MessageReply, error)
 	ListMessages(ctx context.Context, in *v1.ListMessagesRequest, opts ...grpc.CallOption) (*ListMessagesReply, error)
-	DeleteMessage(ctx context.Context, in *v1.MessageRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	DeleteMessage(ctx context.Context, in *v1.MessageRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	DoActionOnMessage(ctx context.Context, in *v1.MessageActionRequest, opts ...grpc.CallOption) (*MessageReply, error)
 }
 
@@ -103,8 +104,8 @@ func (c *bffChatsClient) CreateGroupChat(ctx context.Context, in *v1.CreateGroup
 	return out, nil
 }
 
-func (c *bffChatsClient) UpdateGroupChat(ctx context.Context, in *v1.UpdateGroupChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) UpdateGroupChat(ctx context.Context, in *v1.UpdateGroupChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_UpdateGroupChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -121,8 +122,8 @@ func (c *bffChatsClient) GetChat(ctx context.Context, in *v1.ChatRequest, opts .
 	return out, nil
 }
 
-func (c *bffChatsClient) ClearChat(ctx context.Context, in *v1.ClearChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) ClearChat(ctx context.Context, in *v1.ClearChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_ClearChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -130,8 +131,8 @@ func (c *bffChatsClient) ClearChat(ctx context.Context, in *v1.ClearChatRequest,
 	return out, nil
 }
 
-func (c *bffChatsClient) DeleteChat(ctx context.Context, in *v1.DeleteChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) DeleteChat(ctx context.Context, in *v1.DeleteChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_DeleteChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -139,8 +140,8 @@ func (c *bffChatsClient) DeleteChat(ctx context.Context, in *v1.DeleteChatReques
 	return out, nil
 }
 
-func (c *bffChatsClient) DoActionOnChat(ctx context.Context, in *v1.ChatActionRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) DoActionOnChat(ctx context.Context, in *v1.ChatActionRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_DoActionOnChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -193,8 +194,8 @@ func (c *bffChatsClient) ListChatContacts(ctx context.Context, in *v1.ChatListRe
 	return out, nil
 }
 
-func (c *bffChatsClient) DeleteAttachment(ctx context.Context, in *v1.DeleteAttachmentRequest, opts ...grpc.CallOption) (*v1.DeleteAttachmentReply, error) {
-	out := new(v1.DeleteAttachmentReply)
+func (c *bffChatsClient) DeleteAttachment(ctx context.Context, in *v1.DeleteAttachmentRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_DeleteAttachment_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -211,8 +212,8 @@ func (c *bffChatsClient) ListAttachments(ctx context.Context, in *v1.ListAttachm
 	return out, nil
 }
 
-func (c *bffChatsClient) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_InviteMembers_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -229,8 +230,8 @@ func (c *bffChatsClient) ListMembers(ctx context.Context, in *v1.ListMembersRequ
 	return out, nil
 }
 
-func (c *bffChatsClient) JoinChat(ctx context.Context, in *v1.ChatRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) JoinChat(ctx context.Context, in *v1.ChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_JoinChat_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -238,8 +239,8 @@ func (c *bffChatsClient) JoinChat(ctx context.Context, in *v1.ChatRequest, opts 
 	return out, nil
 }
 
-func (c *bffChatsClient) KickMember(ctx context.Context, in *v1.ChatMemberRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) KickMember(ctx context.Context, in *v1.ChatMemberRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_KickMember_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -247,8 +248,8 @@ func (c *bffChatsClient) KickMember(ctx context.Context, in *v1.ChatMemberReques
 	return out, nil
 }
 
-func (c *bffChatsClient) ChangeMemberRole(ctx context.Context, in *v1.ChangeMemberRoleRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) ChangeMemberRole(ctx context.Context, in *v1.ChangeMemberRoleRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_ChangeMemberRole_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -256,8 +257,8 @@ func (c *bffChatsClient) ChangeMemberRole(ctx context.Context, in *v1.ChangeMemb
 	return out, nil
 }
 
-func (c *bffChatsClient) ChangeMemberAutosave(ctx context.Context, in *v1.ChangeMemberAutosaveRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) ChangeMemberAutosave(ctx context.Context, in *v1.ChangeMemberAutosaveRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_ChangeMemberAutosave_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -283,8 +284,8 @@ func (c *bffChatsClient) ListMessages(ctx context.Context, in *v1.ListMessagesRe
 	return out, nil
 }
 
-func (c *bffChatsClient) DeleteMessage(ctx context.Context, in *v1.MessageRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
-	out := new(v1.EmptyReply)
+func (c *bffChatsClient) DeleteMessage(ctx context.Context, in *v1.MessageRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_DeleteMessage_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -307,28 +308,28 @@ func (c *bffChatsClient) DoActionOnMessage(ctx context.Context, in *v1.MessageAc
 type BffChatsServer interface {
 	CreateDirectChat(context.Context, *v1.CreateDirectChatRequest) (*ChatReply, error)
 	CreateGroupChat(context.Context, *v1.CreateGroupChatRequest) (*ChatReply, error)
-	UpdateGroupChat(context.Context, *v1.UpdateGroupChatRequest) (*v1.EmptyReply, error)
+	UpdateGroupChat(context.Context, *v1.UpdateGroupChatRequest) (*v11.EmptyReply, error)
 	GetChat(context.Context, *v1.ChatRequest) (*ChatReply, error)
-	ClearChat(context.Context, *v1.ClearChatRequest) (*v1.EmptyReply, error)
-	DeleteChat(context.Context, *v1.DeleteChatRequest) (*v1.EmptyReply, error)
-	DoActionOnChat(context.Context, *v1.ChatActionRequest) (*v1.EmptyReply, error)
+	ClearChat(context.Context, *v1.ClearChatRequest) (*v11.EmptyReply, error)
+	DeleteChat(context.Context, *v1.DeleteChatRequest) (*v11.EmptyReply, error)
+	DoActionOnChat(context.Context, *v1.ChatActionRequest) (*v11.EmptyReply, error)
 	ListChats(context.Context, *v1.ListChatsRequest) (*ListChatsReply, error)
 	// Lists where mentioned in the chat messages (not in the chat details itself)
 	ListChatLocations(context.Context, *v1.ChatListRequest) (*v1.ListChatLocationsReply, error)
 	ListChatLinks(context.Context, *v1.ChatListRequest) (*ListChatLinksReply, error)
 	ListChatEvents(context.Context, *v1.ChatListRequest) (*ListChatEventsReply, error)
 	ListChatContacts(context.Context, *v1.ChatListRequest) (*ListChatContactsReply, error)
-	DeleteAttachment(context.Context, *v1.DeleteAttachmentRequest) (*v1.DeleteAttachmentReply, error)
+	DeleteAttachment(context.Context, *v1.DeleteAttachmentRequest) (*v11.EmptyReply, error)
 	ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*ListAttachmentsReply, error)
-	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v1.EmptyReply, error)
+	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error)
-	JoinChat(context.Context, *v1.ChatRequest) (*v1.EmptyReply, error)
-	KickMember(context.Context, *v1.ChatMemberRequest) (*v1.EmptyReply, error)
-	ChangeMemberRole(context.Context, *v1.ChangeMemberRoleRequest) (*v1.EmptyReply, error)
-	ChangeMemberAutosave(context.Context, *v1.ChangeMemberAutosaveRequest) (*v1.EmptyReply, error)
+	JoinChat(context.Context, *v1.ChatRequest) (*v11.EmptyReply, error)
+	KickMember(context.Context, *v1.ChatMemberRequest) (*v11.EmptyReply, error)
+	ChangeMemberRole(context.Context, *v1.ChangeMemberRoleRequest) (*v11.EmptyReply, error)
+	ChangeMemberAutosave(context.Context, *v1.ChangeMemberAutosaveRequest) (*v11.EmptyReply, error)
 	SendMessage(context.Context, *v1.SendMessageRequest) (*MessageReply, error)
 	ListMessages(context.Context, *v1.ListMessagesRequest) (*ListMessagesReply, error)
-	DeleteMessage(context.Context, *v1.MessageRequest) (*v1.EmptyReply, error)
+	DeleteMessage(context.Context, *v1.MessageRequest) (*v11.EmptyReply, error)
 	DoActionOnMessage(context.Context, *v1.MessageActionRequest) (*MessageReply, error)
 	mustEmbedUnimplementedBffChatsServer()
 }
@@ -343,19 +344,19 @@ func (UnimplementedBffChatsServer) CreateDirectChat(context.Context, *v1.CreateD
 func (UnimplementedBffChatsServer) CreateGroupChat(context.Context, *v1.CreateGroupChatRequest) (*ChatReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateGroupChat not implemented")
 }
-func (UnimplementedBffChatsServer) UpdateGroupChat(context.Context, *v1.UpdateGroupChatRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) UpdateGroupChat(context.Context, *v1.UpdateGroupChatRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateGroupChat not implemented")
 }
 func (UnimplementedBffChatsServer) GetChat(context.Context, *v1.ChatRequest) (*ChatReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetChat not implemented")
 }
-func (UnimplementedBffChatsServer) ClearChat(context.Context, *v1.ClearChatRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) ClearChat(context.Context, *v1.ClearChatRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ClearChat not implemented")
 }
-func (UnimplementedBffChatsServer) DeleteChat(context.Context, *v1.DeleteChatRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) DeleteChat(context.Context, *v1.DeleteChatRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteChat not implemented")
 }
-func (UnimplementedBffChatsServer) DoActionOnChat(context.Context, *v1.ChatActionRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) DoActionOnChat(context.Context, *v1.ChatActionRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DoActionOnChat not implemented")
 }
 func (UnimplementedBffChatsServer) ListChats(context.Context, *v1.ListChatsRequest) (*ListChatsReply, error) {
@@ -373,28 +374,28 @@ func (UnimplementedBffChatsServer) ListChatEvents(context.Context, *v1.ChatListR
 func (UnimplementedBffChatsServer) ListChatContacts(context.Context, *v1.ChatListRequest) (*ListChatContactsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListChatContacts not implemented")
 }
-func (UnimplementedBffChatsServer) DeleteAttachment(context.Context, *v1.DeleteAttachmentRequest) (*v1.DeleteAttachmentReply, error) {
+func (UnimplementedBffChatsServer) DeleteAttachment(context.Context, *v1.DeleteAttachmentRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteAttachment not implemented")
 }
 func (UnimplementedBffChatsServer) ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*ListAttachmentsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListAttachments not implemented")
 }
-func (UnimplementedBffChatsServer) InviteMembers(context.Context, *v1.InviteMembersRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method InviteMembers not implemented")
 }
 func (UnimplementedBffChatsServer) ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListMembers not implemented")
 }
-func (UnimplementedBffChatsServer) JoinChat(context.Context, *v1.ChatRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) JoinChat(context.Context, *v1.ChatRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method JoinChat not implemented")
 }
-func (UnimplementedBffChatsServer) KickMember(context.Context, *v1.ChatMemberRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) KickMember(context.Context, *v1.ChatMemberRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method KickMember not implemented")
 }
-func (UnimplementedBffChatsServer) ChangeMemberRole(context.Context, *v1.ChangeMemberRoleRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) ChangeMemberRole(context.Context, *v1.ChangeMemberRoleRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChangeMemberRole not implemented")
 }
-func (UnimplementedBffChatsServer) ChangeMemberAutosave(context.Context, *v1.ChangeMemberAutosaveRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) ChangeMemberAutosave(context.Context, *v1.ChangeMemberAutosaveRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ChangeMemberAutosave not implemented")
 }
 func (UnimplementedBffChatsServer) SendMessage(context.Context, *v1.SendMessageRequest) (*MessageReply, error) {
@@ -403,7 +404,7 @@ func (UnimplementedBffChatsServer) SendMessage(context.Context, *v1.SendMessageR
 func (UnimplementedBffChatsServer) ListMessages(context.Context, *v1.ListMessagesRequest) (*ListMessagesReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListMessages not implemented")
 }
-func (UnimplementedBffChatsServer) DeleteMessage(context.Context, *v1.MessageRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffChatsServer) DeleteMessage(context.Context, *v1.MessageRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteMessage not implemented")
 }
 func (UnimplementedBffChatsServer) DoActionOnMessage(context.Context, *v1.MessageActionRequest) (*MessageReply, error) {
