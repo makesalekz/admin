@@ -438,7 +438,7 @@ func (uc *BffChatsUseCase) SendMessage(ctx context.Context, req *chats_v1.SendMe
 	if req.ContactId != nil {
 		contact, err := uc.contacts.GetContact(ctx, &contacts_v1.GetContactRequest{ContactId: *req.ContactId})
 		if err != nil {
-			return nil, chats_v1.ErrorServiceFailed("contacts (get contact): %s", err.Error())
+			return nil, err
 		}
 		messageReply.Contacts = []*contacts_v1.Contact{contact.Contact}
 	}
@@ -446,7 +446,7 @@ func (uc *BffChatsUseCase) SendMessage(ctx context.Context, req *chats_v1.SendMe
 	if req.EventId != nil {
 		event, err := uc.events.GetEvent(ctx, &events_v1.EventRequest{EventId: *req.EventId})
 		if err != nil {
-			return nil, chats_v1.ErrorServiceFailed("event (get events): %s", err.Error())
+			return nil, err
 		}
 		messageReply.Events = []*events_v1.Event{event.Event}
 	}
