@@ -156,7 +156,7 @@ func (r *IamRemote) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhoneRequ
 
 	authReply, err := authCient.AuthByPhone(ctx, req)
 	if err != nil {
-		return nil, err
+		return nil, v1.ErrorServiceFailed("iam failed: %s", err.Error())
 	}
 
 	return authReply, nil
