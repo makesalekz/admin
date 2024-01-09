@@ -30,30 +30,29 @@ server:
 
   resources:
     limits:
-      cpu: 1
-      memory: 1Gi
-    requests:
       cpu: 0.5
       memory: 0.5Gi
+    requests:
+      cpu: 0.3
+      memory: 0.3Gi
 
   service:
     type: ClusterIP
     port: 80
     targetPort: 8000
+    port2: 9000
+    targetPort: 9000
     
   ingress:
-    enabled: false
+    enabled: true
     ingressClassName: nginx
-    annotations:
-      nginx.ingress.kubernetes.io/proxy-body-size: 512m
-      nginx.ingress.kubernetes.io/rewrite-target: /$1
-    path: /bff-cal-mobile/?(.*)
+    path: /
     hosts:
-      - stage.calendaria.net
+      - api.stage.calendaria.team
     tls:
-    - secretName: calendaria-tls
+    - secretName: bff-cal-mobile-tls
       hosts:
-        - stage.calendaria.net
+        - api.stage.calendaria.team
 
   nodeSelector: {}
   tolerations: []
