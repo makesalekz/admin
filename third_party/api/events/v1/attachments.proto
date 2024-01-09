@@ -33,6 +33,7 @@ service Attachments {
 message CreateAttachmentsRequest {
   int64 eventId = 1;
   repeated int64 mediaIds = 2;
+  int64 actorId = 3;
 }
 
 message AttachmentsReply {
@@ -42,6 +43,7 @@ message AttachmentsReply {
 message DeleteAttachmentRequest {
   int64 eventId = 1;
   int64 attachmentId = 2;
+  int64 actorId = 3;
 }
 
 message ListAttachmentsRequest {

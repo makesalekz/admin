@@ -34,6 +34,7 @@ service Links {
 message CreateLinksRequest {
   int64 eventId = 1;
   repeated LinkDto links = 2;
+  int64 actorId = 3;
 }
 
 message CreateLinksReply {
@@ -43,6 +44,7 @@ message CreateLinksReply {
 message DeleteLinksRequest {
   int64 eventId = 1;
   int64 linkId = 2;
+  int64 actorId = 3;
 }
 
 message ListLinksRequest {

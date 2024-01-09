@@ -9,4 +9,5 @@ var ProviderSet = wire.NewSet(
 	NewBffContactservice,
 	NewBffNotificationsService,
 	NewBffEventsService,
+	NewBffChatsService,
 )

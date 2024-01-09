@@ -14,11 +14,9 @@ option java_package = "chats.v1";
 //---------------------------------- Models ----------------------------------
 // request
 message ChatRequest {
-  int64 chatId = 1;
+  int64 actorId = 1;
+  int64 chatId = 2;
 }
-
-// empty
-message EmptyReply {}
 
 // dto
 message MessageAdditions {
@@ -39,7 +37,8 @@ message Attachment {
   int64 id = 1;
   string type = 2;
 
-  media.v1.Media media = 3;
+  int64 mediaId = 3;
+  media.v1.Media media = 4;
 }
 
 message Location {
@@ -72,7 +71,8 @@ message Chat {
 
   Membership membership = 10;
   optional Message lastMessage = 11;
-  optional events.v1.Event event = 12;
+  optional int64 eventId = 12;
+  optional events.v1.Event event = 13;
 }
 
 message Member {
@@ -80,21 +80,23 @@ message Member {
   string status = 2;
   string role = 3;
 
-  optional iam.v1.UserShort user = 4;
+  optional int64 userId = 4;
+  optional iam.v1.UserShort user = 5;
 }
 
 message Membership {
   int64 chatId = 1;
   string status = 2;
   string role = 3;
-  int32 unreadCount = 4;
-  bool isPinned = 5;
-  bool isMuted = 6;
-  optional string mutedTill = 7;
-  optional string archivedAt = 8;
-  optional int64 firstMessageId = 9;
-  optional int64 lastReadId = 10;
-  bool autoSave = 11;
+  optional string updatedAt = 4;
+  int32 unreadCount = 5;
+  bool isPinned = 6;
+  bool isMuted = 7;
+  optional string mutedTill = 8;
+  optional string archivedAt = 9;
+  optional int64 firstMessageId = 10;
+  optional int64 lastReadId = 11;
+  bool autoSave = 12;
 }
 
 message Message {
@@ -115,11 +117,13 @@ message MessageContent {
 
   optional Message replyTo = 2;
   optional Location location = 3;
-  optional events.v1.Event event = 4;
-  optional contacts.v1.Contact contact = 5;
+  optional int64 eventId = 4;
+  optional events.v1.Event event = 5;
+  optional int64 contactId = 6;
+  optional contacts.v1.Contact contact = 7;
 
-  repeated Attachment attachments = 6;
-  repeated MessageAdditions additions = 7;
+  repeated Attachment attachments = 8;
+  repeated MessageAdditions additions = 9;
 }
 
 message MessageAction {
@@ -129,29 +133,6 @@ message MessageAction {
   optional string changedTo = 4;
 
   optional Message message = 5;
-}
-
-//---------------------------------- Pagination
-//----------------------------------
-message PaginateRequest {
-  int32 limit = 1;
-  int64 fromId = 2;
-  int64 toId = 3;
-  int64 aroundId = 4;
-  string fromDate = 5;
-  string toDate = 6;
-  string aroundDate = 7;
-  string fromLabel = 8;
-  bool descending = 9;
-}
-
-message PaginateReply {
-  optional int32 total = 1;
-  optional int64 fromId = 2;
-  optional int64 toId = 3;
-  optional string fromDate = 4;
-  optional string toDate = 5;
-  optional string fromLabel = 6;
 }
 
 //---------------------------------- Errors ----------------------------------

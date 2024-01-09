@@ -84,19 +84,19 @@ func RegisterBffEventsHTTPServer(s *http.Server, srv BffEventsHTTPServer) {
 	r.POST("/v1/events/list", _BffEvents_ListEvents0_HTTP_Handler(srv))
 	r.POST("/v1/events/common/{userId}", _BffEvents_CommonEvents0_HTTP_Handler(srv))
 	r.POST("/v1/events/{eventId}/attachments", _BffEvents_CreateAttachments0_HTTP_Handler(srv))
-	r.DELETE("/v1/events/{eventId}/attachments/{attachmentId}", _BffEvents_DeleteAttachment0_HTTP_Handler(srv))
-	r.POST("/v1/events/{eventId}/attachments/list", _BffEvents_ListAttachments0_HTTP_Handler(srv))
+	r.DELETE("/v1/events/{eventId}/attachments/{attachmentId}", _BffEvents_DeleteAttachment1_HTTP_Handler(srv))
+	r.POST("/v1/events/{eventId}/attachments/list", _BffEvents_ListAttachments1_HTTP_Handler(srv))
 	r.POST("/v1/events/{eventId}/links", _BffEvents_CreateLinks0_HTTP_Handler(srv))
 	r.DELETE("/v1/events/{eventId}/links/{linkId}", _BffEvents_DeleteLinks0_HTTP_Handler(srv))
 	r.POST("/v1/events/{eventId}/links/list", _BffEvents_ListLinks0_HTTP_Handler(srv))
 	r.DELETE("/v1/events/{eventId}/location", _BffEvents_DeleteEventLocation0_HTTP_Handler(srv))
-	r.POST("/v1/events/{eventId}/members", _BffEvents_InviteMembers0_HTTP_Handler(srv))
+	r.POST("/v1/events/{eventId}/members", _BffEvents_InviteMembers1_HTTP_Handler(srv))
 	r.PUT("/v1/events/{eventId}/members/status", _BffEvents_UpdateMemberStatus0_HTTP_Handler(srv))
 	r.PUT("/v1/events/{eventId}/members/remind", _BffEvents_UpdateMemberRemind0_HTTP_Handler(srv))
 	r.PUT("/v1/events/{eventId}/members/role", _BffEvents_UpdateMemberRole0_HTTP_Handler(srv))
-	r.PUT("/v1/events/{eventId}/members/kick", _BffEvents_KickMember0_HTTP_Handler(srv))
+	r.PUT("/v1/events/{eventId}/members/kick", _BffEvents_KickMember1_HTTP_Handler(srv))
 	r.GET("/v1/events/{eventId}/members/{userId}", _BffEvents_GetMember0_HTTP_Handler(srv))
-	r.POST("/v1/events/{eventId}/members/list", _BffEvents_ListMembers0_HTTP_Handler(srv))
+	r.POST("/v1/events/{eventId}/members/list", _BffEvents_ListMembers1_HTTP_Handler(srv))
 	r.POST("/v1/events/{eventId}/members/history", _BffEvents_GetMemberHistory0_HTTP_Handler(srv))
 }
 
@@ -285,7 +285,7 @@ func _BffEvents_CreateAttachments0_HTTP_Handler(srv BffEventsHTTPServer) func(ct
 	}
 }
 
-func _BffEvents_DeleteAttachment0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
+func _BffEvents_DeleteAttachment1_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.DeleteAttachmentRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -307,7 +307,7 @@ func _BffEvents_DeleteAttachment0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx
 	}
 }
 
-func _BffEvents_ListAttachments0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
+func _BffEvents_ListAttachments1_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.ListAttachmentsRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -426,7 +426,7 @@ func _BffEvents_DeleteEventLocation0_HTTP_Handler(srv BffEventsHTTPServer) func(
 	}
 }
 
-func _BffEvents_InviteMembers0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
+func _BffEvents_InviteMembers1_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.InviteMembersRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -526,7 +526,7 @@ func _BffEvents_UpdateMemberRole0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx
 	}
 }
 
-func _BffEvents_KickMember0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
+func _BffEvents_KickMember1_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.KickMemberRequest
 		if err := ctx.Bind(&in); err != nil {
@@ -573,7 +573,7 @@ func _BffEvents_GetMember0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.C
 	}
 }
 
-func _BffEvents_ListMembers0_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
+func _BffEvents_ListMembers1_HTTP_Handler(srv BffEventsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.ListMembersRequest
 		if err := ctx.Bind(&in); err != nil {

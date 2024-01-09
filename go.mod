@@ -4,19 +4,19 @@ go 1.21.3
 
 require (
 	github.com/gabriel-vasile/mimetype v1.4.3
-	github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20231219111544-85740b179b09
+	github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20240105030612-34d9666e0e1b
 	github.com/go-kratos/kratos/v2 v2.7.2
 	github.com/google/wire v0.5.0
 	github.com/prometheus/client_golang v1.18.0
-	gitlab.calendaria.team/services/chats v0.3.0
-	gitlab.calendaria.team/services/contacts v1.2.0
+	gitlab.calendaria.team/services/chats v0.3.4
+	gitlab.calendaria.team/services/contacts v1.2.2
 	gitlab.calendaria.team/services/events v0.2.7
 	gitlab.calendaria.team/services/iam v1.1.1
 	gitlab.calendaria.team/services/media v1.0.1
 	gitlab.calendaria.team/services/notifications v1.0.1
 	gitlab.calendaria.team/services/utils v0.0.8
 	go.uber.org/automaxprocs v1.5.3
-	golang.org/x/exp v0.0.0-20231226003508-02704c960a9b
+	golang.org/x/exp v0.0.0-20240103183307-be819d1f06fc
 	google.golang.org/genproto/googleapis/api v0.0.0-20240102182953-50ed04b92917
 	google.golang.org/grpc v1.60.1
 	google.golang.org/protobuf v1.32.0
