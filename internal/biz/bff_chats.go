@@ -165,9 +165,7 @@ func (uc *BffChatsUseCase) CreateDirectChat(ctx context.Context, req *chats_v1.C
 
 	user, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.UserId})
 	if err != nil {
-		uc.log.Error("can't get users, %s", err.Error())
-
-		return chatReply, nil
+		return nil, chats_v1.ErrorServiceFailed("iam (get user): %s", err.Error())
 	}
 	chatReply.Users = []*iam_v1.UserShort{user.User}
 
@@ -435,13 +433,29 @@ func (uc *BffChatsUseCase) ListMembers(ctx context.Context, req *chats_v1.ListMe
 }
 
 func (uc *BffChatsUseCase) SendMessage(ctx context.Context, req *chats_v1.SendMessageRequest) (*v1.MessageReply, error) {
+	messageReply := &v1.MessageReply{}
+
+	if req.ContactId != nil {
+		contact, err := uc.contacts.GetContact(ctx, &contacts_v1.GetContactRequest{ContactId: *req.ContactId})
+		if err != nil {
+			return nil, chats_v1.ErrorServiceFailed("contacts (get contact): %s", err.Error())
+		}
+		messageReply.Contacts = []*contacts_v1.Contact{contact.Contact}
+	}
+
+	if req.EventId != nil {
+		event, err := uc.events.GetEvent(ctx, &events_v1.EventRequest{EventId: *req.EventId})
+		if err != nil {
+			return nil, chats_v1.ErrorServiceFailed("event (get events): %s", err.Error())
+		}
+		messageReply.Events = []*events_v1.Event{event.Event}
+	}
+
 	message, err := uc.chats.SendMessage(ctx, req)
 	if err != nil {
 		return nil, err
 	}
-	messageReply := &v1.MessageReply{
-		Message: message.Message,
-	}
+	messageReply.Message = message.Message
 
 	userIds := uc.gatherMessagesUserIds(ctx, message.Message)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
@@ -451,26 +465,6 @@ func (uc *BffChatsUseCase) SendMessage(ctx context.Context, req *chats_v1.SendMe
 		return messageReply, nil
 	}
 	messageReply.Users = users.Users
-
-	if req.ContactId != nil {
-		contact, err := uc.contacts.GetContact(ctx, &contacts_v1.GetContactRequest{ContactId: *req.ContactId})
-		if err != nil {
-			uc.log.Error("can't get contacts, %s", err.Error())
-
-			return messageReply, nil
-		}
-		messageReply.Contacts = []*contacts_v1.Contact{contact.Contact}
-	}
-
-	if req.EventId != nil {
-		event, err := uc.events.GetEvent(ctx, &events_v1.EventRequest{EventId: *req.EventId})
-		if err != nil {
-			uc.log.Error("can't get events, %s", err.Error())
-
-			return messageReply, nil
-		}
-		messageReply.Events = []*events_v1.Event{event.Event}
-	}
 
 	return messageReply, nil
 }
@@ -517,6 +511,8 @@ func (uc *BffChatsUseCase) ListMessages(ctx context.Context, req *chats_v1.ListM
 
 	wg.Add(1)
 	go func() {
+		defer wg.Done()
+
 		contactIds := uc.gatherMessagesContactIds(messages.Messages...)
 		contacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: maps.Keys(contactIds)})
 		if err != nil {
