@@ -88,14 +88,23 @@ func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v
 		Contact: contact.Contact,
 	}
 
-	if contact.Contact.UserId != nil && *contact.Contact.UserId != 0 {
-		user, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
-		if err != nil {
-			return replyContact, nil
-		}
+	var userReply *iam_v1.UserReply
 
-		replyContact.User = user.User
+	if contact.Contact.UserId != nil && *contact.Contact.UserId != 0 {
+		userReply, err = uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
+	} else { // in case if queue wasn't fast enough
+		userReply, err = uc.iam.GetUserByFilter(ctx, &iam_v1.GetUserByFilterRequest{
+			Search: &iam_v1.SearchFilter{
+				Fields: &iam_v1.SearchFilter_Phone{Phone: contact.Contact.Phone},
+			},
+		})
 	}
+
+	if err != nil {
+		return replyContact, nil
+	}
+
+	replyContact.User = userReply.User
 
 	return replyContact, nil
 }

@@ -145,7 +145,7 @@ var file_api_bff_cal_mobile_v1_bff_notifications_proto_rawDesc = []byte{
 	0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e, 0x73, 0x2f, 0x6c, 0x69, 0x73, 0x74, 0x12, 0x83, 0x01, 0x0a,
 	0x18, 0x47, 0x65, 0x74, 0x4e, 0x6f, 0x74, 0x69, 0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e,
 	0x73, 0x43, 0x6f, 0x75, 0x6e, 0x74, 0x65, 0x72, 0x73, 0x12, 0x16, 0x2e, 0x75, 0x74, 0x69, 0x6c,
-	0x73, 0x2e, 0x76, 0x31, 0x2e, 0x45, 0x6d, 0x70, 0x74, 0x79, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
+	0x73, 0x2e, 0x76, 0x31, 0x2e, 0x41, 0x63, 0x74, 0x6f, 0x72, 0x52, 0x65, 0x71, 0x75, 0x65, 0x73,
 	0x74, 0x1a, 0x2b, 0x2e, 0x6e, 0x6f, 0x74, 0x69, 0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f, 0x6e,
 	0x73, 0x2e, 0x76, 0x31, 0x2e, 0x4e, 0x6f, 0x74, 0x69, 0x66, 0x69, 0x63, 0x61, 0x74, 0x69, 0x6f,
 	0x6e, 0x43, 0x6f, 0x75, 0x6e, 0x74, 0x65, 0x72, 0x73, 0x52, 0x65, 0x70, 0x6c, 0x79, 0x22, 0x22,
@@ -205,7 +205,7 @@ var file_api_bff_cal_mobile_v1_bff_notifications_proto_goTypes = []interface{}{
 	(*v12.Event)(nil),                        // 3: events.v1.Event
 	(*v13.PaginateReply)(nil),                // 4: utils.v1.PaginateReply
 	(*v1.ListNotificationsRequest)(nil),      // 5: notifications.v1.ListNotificationsRequest
-	(*v13.EmptyRequest)(nil),                 // 6: utils.v1.EmptyRequest
+	(*v13.ActorRequest)(nil),                 // 6: utils.v1.ActorRequest
 	(*v1.DoActionOnNotificationRequest)(nil), // 7: notifications.v1.DoActionOnNotificationRequest
 	(*v1.FcmDeviceRequest)(nil),              // 8: notifications.v1.FcmDeviceRequest
 	(*v1.NotificationCountersReply)(nil),     // 9: notifications.v1.NotificationCountersReply
@@ -217,7 +217,7 @@ var file_api_bff_cal_mobile_v1_bff_notifications_proto_depIdxs = []int32{
 	3,  // 2: bff_cal_mobile.v1.ListNotificationsReply.events:type_name -> events.v1.Event
 	4,  // 3: bff_cal_mobile.v1.ListNotificationsReply.paginate:type_name -> utils.v1.PaginateReply
 	5,  // 4: bff_cal_mobile.v1.BffNotifications.ListNotifications:input_type -> notifications.v1.ListNotificationsRequest
-	6,  // 5: bff_cal_mobile.v1.BffNotifications.GetNotificationsCounters:input_type -> utils.v1.EmptyRequest
+	6,  // 5: bff_cal_mobile.v1.BffNotifications.GetNotificationsCounters:input_type -> utils.v1.ActorRequest
 	7,  // 6: bff_cal_mobile.v1.BffNotifications.DoActionOnNotification:input_type -> notifications.v1.DoActionOnNotificationRequest
 	8,  // 7: bff_cal_mobile.v1.BffNotifications.CreateFcmDevice:input_type -> notifications.v1.FcmDeviceRequest
 	8,  // 8: bff_cal_mobile.v1.BffNotifications.DeleteFcmDevice:input_type -> notifications.v1.FcmDeviceRequest

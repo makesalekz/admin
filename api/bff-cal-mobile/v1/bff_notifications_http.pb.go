@@ -31,7 +31,7 @@ type BffNotificationsHTTPServer interface {
 	CreateFcmDevice(context.Context, *v1.FcmDeviceRequest) (*v11.EmptyReply, error)
 	DeleteFcmDevice(context.Context, *v1.FcmDeviceRequest) (*v11.EmptyReply, error)
 	DoActionOnNotification(context.Context, *v1.DoActionOnNotificationRequest) (*v11.EmptyReply, error)
-	GetNotificationsCounters(context.Context, *v11.EmptyRequest) (*v1.NotificationCountersReply, error)
+	GetNotificationsCounters(context.Context, *v11.ActorRequest) (*v1.NotificationCountersReply, error)
 	ListNotifications(context.Context, *v1.ListNotificationsRequest) (*ListNotificationsReply, error)
 }
 
@@ -68,13 +68,13 @@ func _BffNotifications_ListNotifications0_HTTP_Handler(srv BffNotificationsHTTPS
 
 func _BffNotifications_GetNotificationsCounters0_HTTP_Handler(srv BffNotificationsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.EmptyRequest
+		var in v11.ActorRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBffNotificationsGetNotificationsCounters)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetNotificationsCounters(ctx, req.(*v11.EmptyRequest))
+			return srv.GetNotificationsCounters(ctx, req.(*v11.ActorRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -155,7 +155,7 @@ type BffNotificationsHTTPClient interface {
 	CreateFcmDevice(ctx context.Context, req *v1.FcmDeviceRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeleteFcmDevice(ctx context.Context, req *v1.FcmDeviceRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DoActionOnNotification(ctx context.Context, req *v1.DoActionOnNotificationRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
-	GetNotificationsCounters(ctx context.Context, req *v11.EmptyRequest, opts ...http.CallOption) (rsp *v1.NotificationCountersReply, err error)
+	GetNotificationsCounters(ctx context.Context, req *v11.ActorRequest, opts ...http.CallOption) (rsp *v1.NotificationCountersReply, err error)
 	ListNotifications(ctx context.Context, req *v1.ListNotificationsRequest, opts ...http.CallOption) (rsp *ListNotificationsReply, err error)
 }
 
@@ -206,7 +206,7 @@ func (c *BffNotificationsHTTPClientImpl) DoActionOnNotification(ctx context.Cont
 	return &out, err
 }
 
-func (c *BffNotificationsHTTPClientImpl) GetNotificationsCounters(ctx context.Context, in *v11.EmptyRequest, opts ...http.CallOption) (*v1.NotificationCountersReply, error) {
+func (c *BffNotificationsHTTPClientImpl) GetNotificationsCounters(ctx context.Context, in *v11.ActorRequest, opts ...http.CallOption) (*v1.NotificationCountersReply, error) {
 	var out v1.NotificationCountersReply
 	pattern := "/v1/notifications/counters"
 	path := binding.EncodeURL(pattern, in, true)

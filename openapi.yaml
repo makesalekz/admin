@@ -68,6 +68,559 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/iam.v1.TokenReply'
+    /v1/chats:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_CreateDirectChat
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.CreateDirectChatRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ChatReply'
+    /v1/chats/attachments/{attachmentId}:
+        delete:
+            tags:
+                - BffChats
+            operationId: BffChats_DeleteAttachment
+            parameters:
+                - name: attachmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/group:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_CreateGroupChat
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.CreateGroupChatRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ChatReply'
+    /v1/chats/list:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListChats
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ListChatsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListChatsReply'
+    /v1/chats/messages/{messageId}:
+        delete:
+            tags:
+                - BffChats
+            operationId: BffChats_DeleteMessage
+            parameters:
+                - name: messageId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/messages/{messageId}/action:
+        put:
+            tags:
+                - BffChats
+            operationId: BffChats_DoActionOnMessage
+            parameters:
+                - name: messageId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.MessageActionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.MessageReply'
+    /v1/chats/{chatId}:
+        get:
+            tags:
+                - BffChats
+            operationId: BffChats_GetChat
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ChatReply'
+        put:
+            tags:
+                - BffChats
+            operationId: BffChats_UpdateGroupChat
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.UpdateGroupChatRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+        delete:
+            tags:
+                - BffChats
+            operationId: BffChats_DeleteChat
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: isHard
+                  in: query
+                  schema:
+                    type: boolean
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/action:
+        put:
+            tags:
+                - BffChats
+            operationId: BffChats_DoActionOnChat
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChatActionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/attachments:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListAttachments
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ListAttachmentsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListAttachmentsReply'
+    /v1/chats/{chatId}/clear:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ClearChat
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ClearChatRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/contacts:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListChatContacts
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChatListRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListChatContactsReply'
+    /v1/chats/{chatId}/events:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListChatEvents
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChatListRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListChatEventsReply'
+    /v1/chats/{chatId}/join:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_JoinChat
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChatRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/links:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListChatLinks
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChatListRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListChatLinksReply'
+    /v1/chats/{chatId}/locations:
+        post:
+            tags:
+                - BffChats
+            description: Lists where mentioned in the chat messages (not in the chat details itself)
+            operationId: BffChats_ListChatLocations
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChatListRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/chats.v1.ListChatLocationsReply'
+    /v1/chats/{chatId}/member/autosave:
+        put:
+            tags:
+                - BffChats
+            operationId: BffChats_ChangeMemberAutosave
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChangeMemberAutosaveRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/member/kick:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_KickMember
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChatMemberRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/member/role:
+        put:
+            tags:
+                - BffChats
+            operationId: BffChats_ChangeMemberRole
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ChangeMemberRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/members:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_InviteMembers
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.InviteMembersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/chats/{chatId}/members/list:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListMembers
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ListMembersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListMembersReply'
+    /v1/chats/{chatId}/messages:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_SendMessage
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.SendMessageRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.MessageReply'
+    /v1/chats/{chatId}/messages/list:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListMessages
+            parameters:
+                - name: chatId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/chats.v1.ListMessagesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListMessagesReply'
     /v1/contacts:
         post:
             tags:
@@ -223,6 +776,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -230,6 +787,522 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events:
+        post:
+            tags:
+                - BffEvents
+            description: events
+            operationId: BffEvents_CreateEvent
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.CreateEventRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.EventReply'
+    /v1/events/common/{userId}:
+        post:
+            tags:
+                - BffEvents
+            operationId: BffEvents_CommonEvents
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.CommonEventsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListEventsReply'
+    /v1/events/list:
+        post:
+            tags:
+                - BffEvents
+            operationId: BffEvents_ListEvents
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.ListEventsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListEventsReply'
+    /v1/events/{eventId}:
+        get:
+            tags:
+                - BffEvents
+            operationId: BffEvents_GetEvent
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.EventReply'
+        put:
+            tags:
+                - BffEvents
+            operationId: BffEvents_UpdateEvent
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.UpdateEventRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.EventReply'
+        delete:
+            tags:
+                - BffEvents
+            operationId: BffEvents_DeleteEvent
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/attachments:
+        post:
+            tags:
+                - BffEvents
+            description: attachments
+            operationId: BffEvents_CreateAttachments
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.CreateAttachmentsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/events.v1.AttachmentsReply'
+    /v1/events/{eventId}/attachments/list:
+        post:
+            tags:
+                - BffEvents
+            operationId: BffEvents_ListAttachments
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.ListAttachmentsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/events.v1.ListAttachmentsReply'
+    /v1/events/{eventId}/attachments/{attachmentId}:
+        delete:
+            tags:
+                - BffEvents
+            operationId: BffEvents_DeleteAttachment
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: attachmentId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/cover:
+        delete:
+            tags:
+                - BffEvents
+            operationId: BffEvents_DeleteEventCover
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/links:
+        post:
+            tags:
+                - BffEvents
+            description: links
+            operationId: BffEvents_CreateLinks
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.CreateLinksRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/events.v1.CreateLinksReply'
+    /v1/events/{eventId}/links/list:
+        post:
+            tags:
+                - BffEvents
+            operationId: BffEvents_ListLinks
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.ListLinksRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListLinksReply'
+    /v1/events/{eventId}/links/{linkId}:
+        delete:
+            tags:
+                - BffEvents
+            operationId: BffEvents_DeleteLinks
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: linkId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/location:
+        delete:
+            tags:
+                - BffEvents
+            description: locations
+            operationId: BffEvents_DeleteEventLocation
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/members:
+        post:
+            tags:
+                - BffEvents
+            description: members
+            operationId: BffEvents_InviteMembers
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.InviteMembersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/events.v1.InviteMembersReply'
+    /v1/events/{eventId}/members/history:
+        post:
+            tags:
+                - BffEvents
+            operationId: BffEvents_GetMemberHistory
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.GetMemberHistoryRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.GetMemberHistoryReply'
+    /v1/events/{eventId}/members/kick:
+        put:
+            tags:
+                - BffEvents
+            operationId: BffEvents_KickMember
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.KickMemberRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/members/list:
+        post:
+            tags:
+                - BffEvents
+            operationId: BffEvents_ListMembers
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.ListMembersRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/events.v1.ListMembersReply'
+    /v1/events/{eventId}/members/remind:
+        put:
+            tags:
+                - BffEvents
+            operationId: BffEvents_UpdateMemberRemind
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.UpdateMemberRemindRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/members/role:
+        put:
+            tags:
+                - BffEvents
+            operationId: BffEvents_UpdateMemberRole
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.UpdateMemberRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/members/status:
+        put:
+            tags:
+                - BffEvents
+            operationId: BffEvents_UpdateMemberStatus
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/events.v1.UpdateMemberStatusRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/events/{eventId}/members/{userId}:
+        get:
+            tags:
+                - BffEvents
+            operationId: BffEvents_GetMember
+            parameters:
+                - name: eventId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/events.v1.GetMemberReply'
     /v1/media:
         post:
             tags:
@@ -253,6 +1326,11 @@ paths:
             tags:
                 - BffNotifications
             operationId: BffNotifications_GetNotificationsCounters
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -283,6 +1361,10 @@ paths:
                 - BffNotifications
             operationId: BffNotifications_DeleteFcmDevice
             parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
                 - name: token
                   in: query
                   schema:
@@ -510,6 +1592,19 @@ paths:
                                 $ref: '#/components/schemas/bff_cal_mobile.v1.UserFullReply'
 components:
     schemas:
+        bff_cal_mobile.v1.ChatReply:
+            type: object
+            properties:
+                chat:
+                    $ref: '#/components/schemas/chats.v1.Chat'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Event'
         bff_cal_mobile.v1.ContactForIam:
             type: object
             properties:
@@ -522,6 +1617,99 @@ components:
                     $ref: '#/components/schemas/contacts.v1.Contact'
                 user:
                     $ref: '#/components/schemas/iam.v1.UserShort'
+        bff_cal_mobile.v1.EventReply:
+            type: object
+            properties:
+                event:
+                    $ref: '#/components/schemas/events.v1.Event'
+                owner:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
+        bff_cal_mobile.v1.GetMemberHistoryReply:
+            type: object
+            properties:
+                history:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.MemberHistory'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListAttachmentsReply:
+            type: object
+            properties:
+                attachments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Attachment'
+                members:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Member'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListChatContactsReply:
+            type: object
+            properties:
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.Contact'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListChatEventsReply:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Event'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListChatLinksReply:
+            type: object
+            properties:
+                links:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Link'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListChatsReply:
+            type: object
+            properties:
+                chats:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Chat'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Event'
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.Contact'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListContactsReply:
             type: object
             properties:
@@ -531,6 +1719,66 @@ components:
                         $ref: '#/components/schemas/bff_cal_mobile.v1.ContactReply'
                 paginate:
                     $ref: '#/components/schemas/contacts.v1.PaginateReply'
+        bff_cal_mobile.v1.ListEventsReply:
+            type: object
+            properties:
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Event'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListLinksReply:
+            type: object
+            properties:
+                links:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Link'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListMembersReply:
+            type: object
+            properties:
+                members:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Member'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListMessagesReply:
+            type: object
+            properties:
+                messages:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Message'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Event'
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.Contact'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         bff_cal_mobile.v1.ListNotificationsReply:
             type: object
             properties:
@@ -548,6 +1796,23 @@ components:
                         $ref: '#/components/schemas/events.v1.Event'
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.MessageReply:
+            type: object
+            properties:
+                message:
+                    $ref: '#/components/schemas/chats.v1.Message'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                events:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Event'
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.Contact'
         bff_cal_mobile.v1.Relation:
             type: object
             properties:
@@ -576,6 +1841,254 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/iam.v1.TenantShort'
+        chats.v1.Attachment:
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    type: string
+                mediaId:
+                    type: string
+                media:
+                    $ref: '#/components/schemas/media.v1.Media'
+            description: reply
+        chats.v1.ChangeMemberAutosaveRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                autoSave:
+                    type: boolean
+        chats.v1.ChangeMemberRoleRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                userId:
+                    type: string
+                role:
+                    type: string
+        chats.v1.Chat:
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    type: string
+                title:
+                    type: string
+                description:
+                    type: string
+                cover:
+                    type: string
+                membersCount:
+                    type: integer
+                    format: int32
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+                companionId:
+                    type: string
+                membership:
+                    $ref: '#/components/schemas/chats.v1.Membership'
+                lastMessage:
+                    $ref: '#/components/schemas/chats.v1.Message'
+                eventId:
+                    type: string
+                event:
+                    $ref: '#/components/schemas/events.v1.Event'
+        chats.v1.ChatActionRequest:
+            type: object
+            properties:
+                chatId:
+                    type: string
+                action:
+                    type: string
+                muteTill:
+                    type: string
+                actorId:
+                    type: string
+        chats.v1.ChatListRequest:
+            type: object
+            properties:
+                chatId:
+                    type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        chats.v1.ChatMemberRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                userId:
+                    type: string
+        chats.v1.ChatRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+            description: |-
+                ---------------------------------- Models ----------------------------------
+                 request
+        chats.v1.ClearChatRequest:
+            type: object
+            properties:
+                chatId:
+                    type: string
+                isHard:
+                    type: boolean
+                actorId:
+                    type: string
+        chats.v1.CreateDirectChatRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                actorId:
+                    type: string
+        chats.v1.CreateGroupChatRequest:
+            type: object
+            properties:
+                title:
+                    type: string
+                description:
+                    type: string
+                coverImage:
+                    type: string
+                actorId:
+                    type: string
+        chats.v1.InviteMembersRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                members:
+                    type: array
+                    items:
+                        type: string
+        chats.v1.Link:
+            type: object
+            properties:
+                id:
+                    type: string
+                messageId:
+                    type: string
+                url:
+                    type: string
+                ownerId:
+                    type: string
+        chats.v1.ListAttachmentsRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                types:
+                    type: array
+                    items:
+                        type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        chats.v1.ListChatLocationsReply:
+            type: object
+            properties:
+                locations:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Location'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        chats.v1.ListChatsRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                unreadOnly:
+                    type: boolean
+                isArchived:
+                    type: boolean
+                types:
+                    type: array
+                    items:
+                        type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        chats.v1.ListMembersRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                adminsOnly:
+                    type: boolean
+                ownersOnly:
+                    type: boolean
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        chats.v1.ListMessagesRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                pinnedOnly:
+                    type: boolean
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        chats.v1.Location:
+            type: object
+            properties:
+                id:
+                    type: string
+                latitude:
+                    type: number
+                    format: double
+                longitude:
+                    type: number
+                    format: double
+                label:
+                    type: string
+                member:
+                    $ref: '#/components/schemas/chats.v1.Member'
+        chats.v1.LocationDto:
+            type: object
+            properties:
+                latitude:
+                    type: number
+                    format: double
+                longitude:
+                    type: number
+                    format: double
+                label:
+                    type: string
+        chats.v1.Member:
+            type: object
+            properties:
+                id:
+                    type: string
+                status:
+                    type: string
+                role:
+                    type: string
+                userId:
+                    type: string
+                user:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
         chats.v1.Membership:
             type: object
             properties:
@@ -584,6 +2097,8 @@ components:
                 status:
                     type: string
                 role:
+                    type: string
+                updatedAt:
                     type: string
                 unreadCount:
                     type: integer
@@ -602,6 +2117,130 @@ components:
                     type: string
                 autoSave:
                     type: boolean
+        chats.v1.Message:
+            type: object
+            properties:
+                id:
+                    type: string
+                cid:
+                    type: string
+                type:
+                    type: string
+                pinned:
+                    type: boolean
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+                userId:
+                    type: string
+                content:
+                    $ref: '#/components/schemas/chats.v1.MessageContent'
+                action:
+                    $ref: '#/components/schemas/chats.v1.MessageAction'
+        chats.v1.MessageAction:
+            type: object
+            properties:
+                type:
+                    type: string
+                targetUsersIds:
+                    type: array
+                    items:
+                        type: string
+                changedFrom:
+                    type: string
+                changedTo:
+                    type: string
+                message:
+                    $ref: '#/components/schemas/chats.v1.Message'
+        chats.v1.MessageActionRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                messageId:
+                    type: string
+                action:
+                    type: string
+        chats.v1.MessageAdditions:
+            type: object
+            properties:
+                type:
+                    type: string
+                value:
+                    type: string
+                start:
+                    type: integer
+                    format: int32
+                end:
+                    type: integer
+                    format: int32
+            description: dto
+        chats.v1.MessageContent:
+            type: object
+            properties:
+                text:
+                    type: string
+                replyTo:
+                    $ref: '#/components/schemas/chats.v1.Message'
+                location:
+                    $ref: '#/components/schemas/chats.v1.Location'
+                eventId:
+                    type: string
+                event:
+                    $ref: '#/components/schemas/events.v1.Event'
+                contactId:
+                    type: string
+                contact:
+                    $ref: '#/components/schemas/contacts.v1.Contact'
+                attachments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.Attachment'
+                additions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.MessageAdditions'
+        chats.v1.SendMessageRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                chatId:
+                    type: string
+                cid:
+                    type: string
+                text:
+                    type: string
+                replyTo:
+                    type: string
+                eventId:
+                    type: string
+                contactId:
+                    type: string
+                mediaIds:
+                    type: array
+                    items:
+                        type: string
+                location:
+                    $ref: '#/components/schemas/chats.v1.LocationDto'
+                additions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/chats.v1.MessageAdditions'
+        chats.v1.UpdateGroupChatRequest:
+            type: object
+            properties:
+                chatId:
+                    type: string
+                title:
+                    type: string
+                description:
+                    type: string
+                coverImage:
+                    type: string
+                actorId:
+                    type: string
         contacts.v1.Contact:
             type: object
             properties:
@@ -636,11 +2275,15 @@ components:
         contacts.v1.CreateContactRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 contact:
                     $ref: '#/components/schemas/contacts.v1.ContactDto'
         contacts.v1.CreateContactsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 contacts:
                     type: array
                     items:
@@ -648,6 +2291,8 @@ components:
         contacts.v1.GetLabelsByUserIdRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 userId:
                     type: string
         contacts.v1.GetLabelsByUserIdResponse:
@@ -660,6 +2305,8 @@ components:
         contacts.v1.ListContactsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 query:
                     type: string
                     description: A general string which will be used for search, similar to DB %LIKE%
@@ -697,6 +2344,8 @@ components:
         contacts.v1.RelationUserRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 userId:
                     type: string
                 action:
@@ -711,10 +2360,85 @@ components:
         contacts.v1.UsersReply:
             type: object
             properties:
+                userIds:
+                    type: array
+                    items:
+                        type: string
                 users:
                     type: array
                     items:
                         $ref: '#/components/schemas/iam.v1.UserShort'
+                    description: DEPRECATED. Marked for removal. Breaks convention. Will be moved to Bff
+        events.v1.Attachment:
+            type: object
+            properties:
+                id:
+                    type: string
+                type:
+                    type: string
+                eventId:
+                    type: string
+                media:
+                    $ref: '#/components/schemas/media.v1.Media'
+        events.v1.AttachmentShort:
+            type: object
+            properties:
+                id:
+                    type: string
+                mediaId:
+                    type: string
+        events.v1.AttachmentsReply:
+            type: object
+            properties:
+                attachments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.AttachmentShort'
+        events.v1.CommonEventsRequest:
+            type: object
+            properties:
+                userId:
+                    type: string
+                actorId:
+                    type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        events.v1.CreateAttachmentsRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                mediaIds:
+                    type: array
+                    items:
+                        type: string
+                actorId:
+                    type: string
+        events.v1.CreateEventRequest:
+            type: object
+            properties:
+                event:
+                    $ref: '#/components/schemas/events.v1.EventDto'
+                actorId:
+                    type: string
+        events.v1.CreateLinksReply:
+            type: object
+            properties:
+                links:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Link'
+        events.v1.CreateLinksRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                links:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.LinkDto'
+                actorId:
+                    type: string
         events.v1.Event:
             type: object
             properties:
@@ -750,6 +2474,8 @@ components:
                 membersCount:
                     type: integer
                     format: int32
+                ownerId:
+                    type: string
                 owner:
                     $ref: '#/components/schemas/iam.v1.UserShort'
                 membership:
@@ -757,6 +2483,168 @@ components:
                 location:
                     $ref: '#/components/schemas/events.v1.LocationDto'
             description: reply
+        events.v1.EventDto:
+            type: object
+            properties:
+                title:
+                    type: string
+                description:
+                    type: string
+                mediaId:
+                    type: string
+                startDateTime:
+                    type: string
+                endDateTime:
+                    type: string
+                isAllDay:
+                    type: boolean
+                noticeBefore:
+                    type: integer
+                    format: int32
+                type:
+                    type: string
+                recurrenceRule:
+                    type: string
+                isChatOn:
+                    type: boolean
+                location:
+                    $ref: '#/components/schemas/events.v1.LocationDto'
+            description: dto
+        events.v1.GetMemberHistoryRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        events.v1.GetMemberReply:
+            type: object
+            properties:
+                member:
+                    $ref: '#/components/schemas/events.v1.Member'
+        events.v1.InviteMembersReply:
+            type: object
+            properties:
+                status:
+                    type: boolean
+        events.v1.InviteMembersRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                members:
+                    type: array
+                    items:
+                        type: string
+                actorId:
+                    type: string
+        events.v1.KickMemberRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                userId:
+                    type: string
+                actorId:
+                    type: string
+        events.v1.Link:
+            type: object
+            properties:
+                id:
+                    type: string
+                title:
+                    type: string
+                url:
+                    type: string
+                ownerId:
+                    type: string
+                eventId:
+                    type: string
+        events.v1.LinkDto:
+            type: object
+            properties:
+                title:
+                    type: string
+                url:
+                    type: string
+        events.v1.ListAttachmentsReply:
+            type: object
+            properties:
+                attachments:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Attachment'
+                members:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Member'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        events.v1.ListAttachmentsRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                types:
+                    type: array
+                    items:
+                        type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        events.v1.ListEventsRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                isAllDay:
+                    type: boolean
+                isSetRemind:
+                    type: boolean
+                fromDateTime:
+                    type: string
+                toDateTime:
+                    type: string
+                byMemberId:
+                    type: boolean
+                search:
+                    type: string
+                memberStatuses:
+                    type: array
+                    items:
+                        type: string
+                eventTypes:
+                    type: array
+                    items:
+                        type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        events.v1.ListLinksRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        events.v1.ListMembersReply:
+            type: object
+            properties:
+                members:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/events.v1.Member'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        events.v1.ListMembersRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                statuses:
+                    type: array
+                    items:
+                        type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         events.v1.LocationDto:
             type: object
             properties:
@@ -768,6 +2656,39 @@ components:
                 longitude:
                     type: number
                     format: float
+        events.v1.Member:
+            type: object
+            properties:
+                id:
+                    type: string
+                eventId:
+                    type: string
+                userId:
+                    type: string
+                status:
+                    type: string
+                role:
+                    type: string
+                remind:
+                    type: integer
+                    format: int32
+                remindAt:
+                    type: string
+                user:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
+        events.v1.MemberHistory:
+            type: object
+            properties:
+                id:
+                    type: string
+                userId:
+                    type: string
+                statusFrom:
+                    type: string
+                statusTo:
+                    type: string
+                createdAt:
+                    type: string
         events.v1.Membership:
             type: object
             properties:
@@ -781,6 +2702,45 @@ components:
                     type: integer
                     format: int32
                 remindAt:
+                    type: string
+        events.v1.UpdateEventRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                event:
+                    $ref: '#/components/schemas/events.v1.EventDto'
+                actorId:
+                    type: string
+        events.v1.UpdateMemberRemindRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                remind:
+                    type: integer
+                    format: int32
+                actorId:
+                    type: string
+        events.v1.UpdateMemberRoleRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                userId:
+                    type: string
+                role:
+                    type: string
+                actorId:
+                    type: string
+        events.v1.UpdateMemberStatusRequest:
+            type: object
+            properties:
+                eventId:
+                    type: string
+                status:
+                    type: string
+                actorId:
                     type: string
         iam.v1.AuthByCodeRequest:
             type: object
@@ -999,6 +2959,8 @@ components:
         media.v1.UploadMediaRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 content:
                     type: string
                 fileName:
@@ -1008,6 +2970,8 @@ components:
         notifications.v1.DoActionOnNotificationRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 notificationId:
                     type: string
                 action:
@@ -1017,11 +2981,15 @@ components:
         notifications.v1.FcmDeviceRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 token:
                     type: string
         notifications.v1.ListNotificationsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 type:
                     type: string
                 paginate:
@@ -1103,7 +3071,9 @@ components:
                 descending:
                     type: boolean
 tags:
+    - name: BffChats
     - name: BffContacts
+    - name: BffEvents
     - name: BffIam
     - name: BffMedia
     - name: BffNotifications

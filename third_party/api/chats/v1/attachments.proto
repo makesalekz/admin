@@ -3,6 +3,7 @@ syntax = "proto3";
 package chats.v1;
 
 import "google/api/annotations.proto";
+import "api/utils/v1/models.proto";
 import "api/chats/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/chats/api/chats/v1;chats_v1";
@@ -10,8 +11,7 @@ option java_multiple_files = true;
 option java_package = "chats.v1";
 
 service Attachments {
-  rpc DeleteAttachment(DeleteAttachmentRequest)
-      returns (DeleteAttachmentReply) {
+  rpc DeleteAttachment(DeleteAttachmentRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/chats/attachments/{attachmentId}"
     };
@@ -25,17 +25,19 @@ service Attachments {
 }
 
 message DeleteAttachmentRequest {
-  int64 attachmentId = 1;
+  int64 actorId = 1;
+  int64 attachmentId = 2;
 }
-message DeleteAttachmentReply {}
 
 message ListAttachmentsRequest {
-  int64 chatId = 1;
-  repeated string types = 2;
-  PaginateRequest paginate = 3;
+  int64 actorId = 1;
+  int64 chatId = 2;
+  repeated string types = 3;
+  utils.v1.PaginateRequest paginate = 4;
 }
+
 message ListAttachmentsReply {
   repeated Attachment attachments = 1;
   repeated Member members = 2;
-  PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }

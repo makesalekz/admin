@@ -3,6 +3,7 @@ syntax = "proto3";
 package chats.v1;
 
 import "google/api/annotations.proto";
+import "api/utils/v1/models.proto";
 import "api/chats/v1/models.proto";
 import "api/iam/v1/models.proto";
 import "api/events/v1/models.proto";
@@ -26,7 +27,7 @@ service Chats {
     };
   };
   rpc CreateEventChat(CreateEventChatRequest) returns (ChatReply);
-  rpc UpdateGroupChat(UpdateGroupChatRequest) returns (EmptyReply) {
+  rpc UpdateGroupChat(UpdateGroupChatRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}"
       body: "*"
@@ -37,18 +38,18 @@ service Chats {
       get: "/v1/chats/{chatId}"
     };
   };
-  rpc ClearChat(ClearChatRequest) returns (EmptyReply) {
+  rpc ClearChat(ClearChatRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/clear"
       body: "*"
     };
   };
-  rpc DeleteChat(DeleteChatRequest) returns (EmptyReply) {
+  rpc DeleteChat(DeleteChatRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/chats/{chatId}"
     };
   };
-  rpc DoActionOnChat(ChatActionRequest) returns (EmptyReply) {
+  rpc DoActionOnChat(ChatActionRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       put: "/v1/chats/{chatId}/action"
       body: "*"
@@ -89,16 +90,19 @@ service Chats {
 
 message CreateDirectChatRequest {
   int64 userId = 1;
+  int64 actorId = 2;
 }
 
 message CreateGroupChatRequest {
   string title = 1;
   string description = 2;
   string coverImage = 3;
+  int64 actorId = 4;
 }
 
 message CreateEventChatRequest {
   int64 eventId = 1;
+  int64 actorId = 2;
 }
 
 message ChatReply {
@@ -111,55 +115,65 @@ message UpdateGroupChatRequest {
   string title = 2;
   string description = 3;
   string coverImage = 4;
+  int64 actorId = 5;
 }
 
 message ClearChatRequest {
   int64 chatId = 1;
-  optional bool isHard = 2;
+  bool isHard = 2;
+  int64 actorId = 3;
 }
 
 message DeleteChatRequest {
   int64 chatId = 1;
-  optional bool isHard = 2;
+  bool isHard = 2;
+  int64 actorId = 3;
 }
 
 message ChatActionRequest {
   int64 chatId = 1;
-  int64 ownerId = 2;
-  string action = 3;
-  string muteTill = 4;
+  string action = 2;
+  string muteTill = 3;
+  int64 actorId = 4;
 }
 
 message ListChatsRequest {
-  PaginateRequest paginate = 1;
+  int64 actorId = 1;
+  bool unreadOnly = 2;
+  bool isArchived = 3;
+  repeated string types = 4;
+  utils.v1.PaginateRequest paginate = 5;
 }
+
 message ListChatsReply {
   repeated Chat chats = 1;
   repeated iam.v1.UserShort users = 2;
-  PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }
 
 message ChatListRequest {
   int64 chatId = 1;
-  PaginateRequest paginate = 2;
+  utils.v1.PaginateRequest paginate = 2;
 }
 message ListChatLocationsReply {
   repeated Location locations = 1;
-  PaginateReply paginate = 2;
+  utils.v1.PaginateReply paginate = 2;
 }
 
 message ListChatLinksReply {
   repeated Link links = 1;
   repeated iam.v1.UserShort users = 2;
-  PaginateReply paginate = 3;
+  utils.v1.PaginateReply paginate = 3;
 }
 
 message ListChatEventsReply {
-  repeated events.v1.Event events = 1;
-  PaginateReply paginate = 2;
+  repeated int64 eventIds = 1;
+  repeated events.v1.Event events = 2;
+  utils.v1.PaginateReply paginate = 3;
 }
 
 message ListChatContactsReply {
-  repeated contacts.v1.Contact contacts = 1;
-  PaginateReply paginate = 2;
+  repeated int64 contactIds = 1;
+  repeated contacts.v1.Contact contacts = 2;
+  utils.v1.PaginateReply paginate = 3;
 }

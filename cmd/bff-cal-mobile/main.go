@@ -21,7 +21,7 @@ var (
 	// Name is the name of the compiled software.
 	Name string = "bff-cal-mobile"
 	// Version is the version of the compiled software.
-	Version string = "0.6.0"
+	Version string = "0.8.1"
 	// flagconf is the config flag.
 	flagconf string
 

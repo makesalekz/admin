@@ -77,7 +77,7 @@ func (uc *BffNotificationsUseCase) ListNotifications(
 
 func (uc *BffNotificationsUseCase) GetNotificationsCounters(
 	ctx context.Context,
-	req *utils_v1.EmptyRequest,
+	req *utils_v1.ActorRequest,
 ) (*notifications_v1.NotificationCountersReply, error) {
 	return uc.notifications.GetNotificationsCounters(ctx, req)
 }
