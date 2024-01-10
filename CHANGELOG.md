@@ -7,6 +7,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.1] - 10-01-2024
+
+### Fixed [0.8.1]
+
+- Turns out, changing fields numbers in proto file breaks gRPC. Fixed
+
 ## [0.8.0] - 08-01-2024
 
 ### Added [0.8.0]
