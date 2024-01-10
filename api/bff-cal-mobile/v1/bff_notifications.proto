@@ -22,7 +22,7 @@ service BffNotifications {
       body: "*"
     };
   };
-  rpc GetNotificationsCounters(utils.v1.EmptyRequest)
+  rpc GetNotificationsCounters(utils.v1.ActorRequest)
       returns (notifications.v1.NotificationCountersReply) {
     option (google.api.http) = {
       get: "/v1/notifications/counters"

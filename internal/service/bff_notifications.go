@@ -7,25 +7,35 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
 	notifications_v1 "gitlab.calendaria.team/services/notifications/api/notifications/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
 type BffNotificationsService struct {
 	v1.UnimplementedBffNotificationsServer
 
-	uc *biz.BffNotificationsUseCase
+	jwt *jwt.JwtProcessor
+	uc  *biz.BffNotificationsUseCase
 }
 
-func NewBffNotificationsService(uc *biz.BffNotificationsUseCase) *BffNotificationsService {
+func NewBffNotificationsService(
+	uc *biz.BffNotificationsUseCase,
+	jwt *jwt.JwtProcessor) *BffNotificationsService {
 	return &BffNotificationsService{
-		uc: uc,
+		uc:  uc,
+		jwt: jwt,
 	}
 }
 
-func (r *BffNotificationsService) ListNotifications(
+func (s *BffNotificationsService) ListNotifications(
 	ctx context.Context,
 	req *notifications_v1.ListNotificationsRequest,
 ) (*v1.ListNotificationsReply, error) {
-	notifications, err := r.uc.ListNotifications(ctx, req)
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	notifications, err := s.uc.ListNotifications(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -33,11 +43,16 @@ func (r *BffNotificationsService) ListNotifications(
 	return notifications, nil
 }
 
-func (r *BffNotificationsService) GetNotificationsCounters(
+func (s *BffNotificationsService) GetNotificationsCounters(
 	ctx context.Context,
-	req *utils_v1.EmptyRequest,
+	req *utils_v1.ActorRequest,
 ) (*notifications_v1.NotificationCountersReply, error) {
-	notifications, err := r.uc.GetNotificationsCounters(ctx, req)
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	notifications, err := s.uc.GetNotificationsCounters(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -45,11 +60,16 @@ func (r *BffNotificationsService) GetNotificationsCounters(
 	return notifications, nil
 }
 
-func (r *BffNotificationsService) DoActionOnNotification(
+func (s *BffNotificationsService) DoActionOnNotification(
 	ctx context.Context,
 	req *notifications_v1.DoActionOnNotificationRequest,
 ) (*utils_v1.EmptyReply, error) {
-	notifications, err := r.uc.DoActionOnNotification(ctx, req)
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	notifications, err := s.uc.DoActionOnNotification(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -57,11 +77,16 @@ func (r *BffNotificationsService) DoActionOnNotification(
 	return notifications, nil
 }
 
-func (r *BffNotificationsService) CreateFcmDevice(
+func (s *BffNotificationsService) CreateFcmDevice(
 	ctx context.Context,
 	req *notifications_v1.FcmDeviceRequest,
 ) (*utils_v1.EmptyReply, error) {
-	sender, err := r.uc.CreateFcmDevice(ctx, req)
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	sender, err := s.uc.CreateFcmDevice(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -69,11 +94,16 @@ func (r *BffNotificationsService) CreateFcmDevice(
 	return sender, nil
 }
 
-func (r *BffNotificationsService) DeleteFcmDevice(
+func (s *BffNotificationsService) DeleteFcmDevice(
 	ctx context.Context,
 	req *notifications_v1.FcmDeviceRequest,
 ) (*utils_v1.EmptyReply, error) {
-	sender, err := r.uc.DeleteFcmDevice(ctx, req)
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	sender, err := s.uc.DeleteFcmDevice(ctx, req)
 	if err != nil {
 		return nil, err
 	}
