@@ -40,8 +40,6 @@ server:
     type: ClusterIP
     port: 80
     targetPort: 8000
-    port2: 9000
-    targetPort: 9000
     
   ingress:
     enabled: true
