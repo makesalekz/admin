@@ -55,7 +55,7 @@ func (r *NotificationsRemote) ListNotifications(
 
 func (r *NotificationsRemote) GetNotificationsCounters(
 	ctx context.Context,
-	req *utils_v1.EmptyRequest,
+	req *utils_v1.ActorRequest,
 ) (*notifications_v1.NotificationCountersReply, error) {
 	notificationsClient, err := r.GetNotificationClient(ctx)
 	if err != nil {

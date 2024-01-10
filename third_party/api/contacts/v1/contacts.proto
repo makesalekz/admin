@@ -31,11 +31,13 @@ service Contacts {
 }
 
 message CreateContactRequest {
-  ContactDto contact = 1;
+  int64 actorId = 1;
+  ContactDto contact = 2;
 }
 
 message CreateContactsRequest {
-  repeated ContactDto contacts = 1;
+  int64 actorId = 1;
+  repeated ContactDto contacts = 2;
 }
 
 message ContactDto {
@@ -50,11 +52,13 @@ message UpdateContactRequest {
 }
 
 message DeleteContactRequest {
-  int64 contactId = 1;
+  int64 actorId = 1;
+  int64 contactId = 2;
 }
 
 message DeleteUserRequest {
-  int64 userId = 1;
+  int64 actorId = 1;
+  int64 userId = 2;
 }
 
 message GetContactRequest {
@@ -74,6 +78,7 @@ message GetContactsReply {
 }
 
 message ListContactsRequest {
+  int64 actorId = 1;
   // A general string which will be used for search, similar to DB %LIKE%
   optional string query = 5;
   optional bool withBlocked = 6;
@@ -86,7 +91,8 @@ message ListContactsReply {
 }
 
 message GetLabelsByUserIdRequest {
-  int64 userId = 1;
+  int64 actorId = 1;
+  int64 userId = 2;
 }
 
 message GetLabelsByUserIdResponse {

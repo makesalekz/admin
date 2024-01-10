@@ -776,6 +776,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1322,6 +1326,11 @@ paths:
             tags:
                 - BffNotifications
             operationId: BffNotifications_GetNotificationsCounters
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1352,6 +1361,10 @@ paths:
                 - BffNotifications
             operationId: BffNotifications_DeleteFcmDevice
             parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
                 - name: token
                   in: query
                   schema:
@@ -2262,11 +2275,15 @@ components:
         contacts.v1.CreateContactRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 contact:
                     $ref: '#/components/schemas/contacts.v1.ContactDto'
         contacts.v1.CreateContactsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 contacts:
                     type: array
                     items:
@@ -2274,6 +2291,8 @@ components:
         contacts.v1.GetLabelsByUserIdRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 userId:
                     type: string
         contacts.v1.GetLabelsByUserIdResponse:
@@ -2286,6 +2305,8 @@ components:
         contacts.v1.ListContactsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 query:
                     type: string
                     description: A general string which will be used for search, similar to DB %LIKE%
@@ -2323,6 +2344,8 @@ components:
         contacts.v1.RelationUserRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 userId:
                     type: string
                 action:
@@ -2936,6 +2959,8 @@ components:
         media.v1.UploadMediaRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 content:
                     type: string
                 fileName:
@@ -2945,6 +2970,8 @@ components:
         notifications.v1.DoActionOnNotificationRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 notificationId:
                     type: string
                 action:
@@ -2954,11 +2981,15 @@ components:
         notifications.v1.FcmDeviceRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 token:
                     type: string
         notifications.v1.ListNotificationsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 type:
                     type: string
                 paginate:

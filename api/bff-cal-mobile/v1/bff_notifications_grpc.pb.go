@@ -33,7 +33,7 @@ const (
 // For semantics around ctx use and closing/ending streaming RPCs, please refer to https://pkg.go.dev/google.golang.org/grpc/?tab=doc#ClientConn.NewStream.
 type BffNotificationsClient interface {
 	ListNotifications(ctx context.Context, in *v1.ListNotificationsRequest, opts ...grpc.CallOption) (*ListNotificationsReply, error)
-	GetNotificationsCounters(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.NotificationCountersReply, error)
+	GetNotificationsCounters(ctx context.Context, in *v11.ActorRequest, opts ...grpc.CallOption) (*v1.NotificationCountersReply, error)
 	DoActionOnNotification(ctx context.Context, in *v1.DoActionOnNotificationRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	CreateFcmDevice(ctx context.Context, in *v1.FcmDeviceRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	DeleteFcmDevice(ctx context.Context, in *v1.FcmDeviceRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -56,7 +56,7 @@ func (c *bffNotificationsClient) ListNotifications(ctx context.Context, in *v1.L
 	return out, nil
 }
 
-func (c *bffNotificationsClient) GetNotificationsCounters(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.NotificationCountersReply, error) {
+func (c *bffNotificationsClient) GetNotificationsCounters(ctx context.Context, in *v11.ActorRequest, opts ...grpc.CallOption) (*v1.NotificationCountersReply, error) {
 	out := new(v1.NotificationCountersReply)
 	err := c.cc.Invoke(ctx, BffNotifications_GetNotificationsCounters_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -97,7 +97,7 @@ func (c *bffNotificationsClient) DeleteFcmDevice(ctx context.Context, in *v1.Fcm
 // for forward compatibility
 type BffNotificationsServer interface {
 	ListNotifications(context.Context, *v1.ListNotificationsRequest) (*ListNotificationsReply, error)
-	GetNotificationsCounters(context.Context, *v11.EmptyRequest) (*v1.NotificationCountersReply, error)
+	GetNotificationsCounters(context.Context, *v11.ActorRequest) (*v1.NotificationCountersReply, error)
 	DoActionOnNotification(context.Context, *v1.DoActionOnNotificationRequest) (*v11.EmptyReply, error)
 	CreateFcmDevice(context.Context, *v1.FcmDeviceRequest) (*v11.EmptyReply, error)
 	DeleteFcmDevice(context.Context, *v1.FcmDeviceRequest) (*v11.EmptyReply, error)
@@ -111,7 +111,7 @@ type UnimplementedBffNotificationsServer struct {
 func (UnimplementedBffNotificationsServer) ListNotifications(context.Context, *v1.ListNotificationsRequest) (*ListNotificationsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListNotifications not implemented")
 }
-func (UnimplementedBffNotificationsServer) GetNotificationsCounters(context.Context, *v11.EmptyRequest) (*v1.NotificationCountersReply, error) {
+func (UnimplementedBffNotificationsServer) GetNotificationsCounters(context.Context, *v11.ActorRequest) (*v1.NotificationCountersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetNotificationsCounters not implemented")
 }
 func (UnimplementedBffNotificationsServer) DoActionOnNotification(context.Context, *v1.DoActionOnNotificationRequest) (*v11.EmptyReply, error) {
@@ -155,7 +155,7 @@ func _BffNotifications_ListNotifications_Handler(srv interface{}, ctx context.Co
 }
 
 func _BffNotifications_GetNotificationsCounters_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v11.EmptyRequest)
+	in := new(v11.ActorRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -167,7 +167,7 @@ func _BffNotifications_GetNotificationsCounters_Handler(srv interface{}, ctx con
 		FullMethod: BffNotifications_GetNotificationsCounters_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffNotificationsServer).GetNotificationsCounters(ctx, req.(*v11.EmptyRequest))
+		return srv.(BffNotificationsServer).GetNotificationsCounters(ctx, req.(*v11.ActorRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
