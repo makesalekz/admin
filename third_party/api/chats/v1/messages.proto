@@ -51,7 +51,7 @@ message SendMessageRequest {
 }
 message MessageReply {
   Message message = 1;
-  repeated iam.v1.UserShort users = 2;
+  repeated iam.v1.UserShort users = 2;  // TODO: Remove. Deprecated
 }
 
 message ListMessagesRequest {
@@ -62,7 +62,7 @@ message ListMessagesRequest {
 }
 message ListMessagesReply {
   repeated Message messages = 1;
-  repeated iam.v1.UserShort users = 2;
+  repeated iam.v1.UserShort users = 2;  // TODO: Remove. Deprecated
   utils.v1.PaginateReply paginate = 3;
 }
 

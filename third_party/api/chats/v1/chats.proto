@@ -107,7 +107,7 @@ message CreateEventChatRequest {
 
 message ChatReply {
   Chat chat = 1;
-  repeated iam.v1.UserShort users = 2;
+  repeated iam.v1.UserShort users = 2;  // TODO: Remove. Deprecated
 }
 
 message UpdateGroupChatRequest {
@@ -147,11 +147,12 @@ message ListChatsRequest {
 
 message ListChatsReply {
   repeated Chat chats = 1;
-  repeated iam.v1.UserShort users = 2;
+  repeated iam.v1.UserShort users = 2;  // TODO: Remove. Deprecated
   utils.v1.PaginateReply paginate = 3;
 }
 
 message ChatListRequest {
+  int64 actorId = 3;
   int64 chatId = 1;
   utils.v1.PaginateRequest paginate = 2;
 }
@@ -162,18 +163,18 @@ message ListChatLocationsReply {
 
 message ListChatLinksReply {
   repeated Link links = 1;
-  repeated iam.v1.UserShort users = 2;
+  repeated iam.v1.UserShort users = 2;  // TODO: Remove. Deprecated
   utils.v1.PaginateReply paginate = 3;
 }
 
 message ListChatEventsReply {
   repeated int64 eventIds = 1;
-  repeated events.v1.Event events = 2;
+  repeated events.v1.Event events = 2;  // TODO: Remove. Deprecated
   utils.v1.PaginateReply paginate = 3;
 }
 
 message ListChatContactsReply {
   repeated int64 contactIds = 1;
-  repeated contacts.v1.Contact contacts = 2;
+  repeated contacts.v1.Contact contacts = 2;  // TODO: Remove. Deprecated
   utils.v1.PaginateReply paginate = 3;
 }

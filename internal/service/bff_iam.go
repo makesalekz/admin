@@ -7,30 +7,43 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
 type BffIamService struct {
 	v1.UnimplementedBffIamServer
 
-	uc *biz.BffIamUseCase
+	jwt *jwt.JwtProcessor
+	uc  *biz.BffIamUseCase
 }
 
-func NewBffIamService(uc *biz.BffIamUseCase) *BffIamService {
+func NewBffIamService(jwt *jwt.JwtProcessor, uc *biz.BffIamUseCase) *BffIamService {
 	return &BffIamService{
-		uc: uc,
+		jwt: jwt,
+		uc:  uc,
 	}
 }
 
-func (s *BffIamService) DeleteOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) (*utils_v1.EmptyReply, error) {
-	err := s.uc.DeleteOwnProfile(ctx)
+func (s *BffIamService) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*utils_v1.EmptyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	err := s.uc.DeleteOwnProfile(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
 	return &utils_v1.EmptyReply{}, nil
 }
-func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.UserFullReply, error) {
-	user, err := s.uc.GetOwnProfile(ctx)
+func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	user, err := s.uc.GetOwnProfile(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -98,7 +111,12 @@ func (s *BffIamService) RefreshToken(ctx context.Context, req *iam_v1.TenantRequ
 	return token, nil
 }
 
-func (s *BffIamService) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
+func (s *BffIamService) GetPrivacy(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.PrivacyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	privacies, err := s.uc.GetPrivacy(ctx, req)
 	if err != nil {
 		return nil, err
@@ -115,7 +133,12 @@ func (s *BffIamService) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyRe
 	return privacies, nil
 }
 
-func (s *BffIamService) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
+func (s *BffIamService) GetSettings(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.SettingsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	settings, err := s.uc.GetSettings(ctx, req)
 	if err != nil {
 		return nil, err

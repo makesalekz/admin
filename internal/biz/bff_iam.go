@@ -134,12 +134,12 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserReq
 	return replyUser, nil
 }
 
-func (uc *BffIamUseCase) DeleteOwnProfile(ctx context.Context) error {
-	return uc.iam.DeleteOwnProfile(ctx)
+func (uc *BffIamUseCase) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) error {
+	return uc.iam.DeleteOwnProfile(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetOwnProfile(ctx context.Context) (*iam_v1.UserFullReply, error) {
-	return uc.iam.GetOwnProfile(ctx)
+func (uc *BffIamUseCase) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
+	return uc.iam.GetOwnProfile(ctx, req)
 }
 
 func (uc *BffIamUseCase) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
@@ -166,7 +166,7 @@ func (uc *BffIamUseCase) RefreshToken(ctx context.Context, req *iam_v1.TenantReq
 	return uc.iam.RefreshToken(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
+func (uc *BffIamUseCase) GetPrivacy(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.PrivacyReply, error) {
 	return uc.iam.GetPrivacy(ctx, req)
 }
 
@@ -174,7 +174,7 @@ func (uc *BffIamUseCase) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyR
 	return uc.iam.UpdatePrivacy(ctx, req)
 }
 
-func (uc *BffIamUseCase) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
+func (uc *BffIamUseCase) GetSettings(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.SettingsReply, error) {
 	return uc.iam.GetSettings(ctx, req)
 }
 
