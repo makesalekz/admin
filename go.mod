@@ -8,15 +8,15 @@ require (
 	github.com/go-kratos/kratos/v2 v2.7.2
 	github.com/google/wire v0.5.0
 	github.com/prometheus/client_golang v1.18.0
-	gitlab.calendaria.team/services/chats v0.3.4
-	gitlab.calendaria.team/services/contacts v1.3.0
-	gitlab.calendaria.team/services/events v0.2.7
-	gitlab.calendaria.team/services/iam v1.1.1
+	gitlab.calendaria.team/services/chats v0.3.5
+	gitlab.calendaria.team/services/contacts v1.3.1
+	gitlab.calendaria.team/services/events v0.3.1
+	gitlab.calendaria.team/services/iam v1.3.0
 	gitlab.calendaria.team/services/media v1.1.0
 	gitlab.calendaria.team/services/notifications v1.1.0
-	gitlab.calendaria.team/services/utils v0.0.9
+	gitlab.calendaria.team/services/utils v0.0.10
 	go.uber.org/automaxprocs v1.5.3
-	golang.org/x/exp v0.0.0-20240103183307-be819d1f06fc
+	golang.org/x/exp v0.0.0-20240110193028-0dcbfd608b1e
 	google.golang.org/genproto/googleapis/api v0.0.0-20240108191215-35c7eff3a6b1
 	google.golang.org/grpc v1.60.1
 	google.golang.org/protobuf v1.32.0

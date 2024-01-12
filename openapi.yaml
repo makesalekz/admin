@@ -1331,6 +1331,10 @@ paths:
                   in: query
                   schema:
                     type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1448,6 +1452,15 @@ paths:
                 GetOwnProfile
                  This is self explanotory, returns own profile
             operationId: BffIam_GetOwnProfile
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1482,6 +1495,15 @@ paths:
                 DeleteOwnProfile
                  This is self explanotory, delete own profile
             operationId: BffIam_DeleteOwnProfile
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1494,6 +1516,15 @@ paths:
             tags:
                 - BffIam
             operationId: BffIam_GetPrivacy
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1523,6 +1554,15 @@ paths:
             tags:
                 - BffIam
             operationId: BffIam_GetSettings
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1917,6 +1957,8 @@ components:
         chats.v1.ChatListRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 paginate:
@@ -2527,6 +2569,10 @@ components:
             properties:
                 status:
                     type: boolean
+                privateUsers:
+                    type: array
+                    items:
+                        type: string
         events.v1.InviteMembersRequest:
             type: object
             properties:
@@ -2769,6 +2815,9 @@ components:
         iam.v1.GetUsersRequest:
             type: object
             properties:
+                actorId:
+                    type: string
+                    description: TODO. Deprecated. Marked for deletion
                 ids:
                     type: array
                     items:
@@ -2785,7 +2834,10 @@ components:
                     type: string
                 withRelation:
                     type: boolean
+                    description: TODO. Deprecated. Marked for deletion
                 withPrivacies:
+                    type: boolean
+                withVerified:
                     type: boolean
                 sort:
                     $ref: '#/components/schemas/utils.v1.SortRequest'
@@ -2801,6 +2853,8 @@ components:
         iam.v1.PrivacyRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 settings:
                     type: object
                     additionalProperties:
@@ -2822,6 +2876,8 @@ components:
         iam.v1.SettingsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 settings:
                     type: object
                     additionalProperties:
@@ -2829,6 +2885,8 @@ components:
         iam.v1.TenantRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 tenantId:
                     type: string
         iam.v1.TenantShort:
@@ -2848,6 +2906,8 @@ components:
         iam.v1.UpdateOwnProfileRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 phone:
                     type: string
                 email:
@@ -2889,6 +2949,10 @@ components:
                     type: string
                 bioUpdatedAt:
                     type: string
+                isPhoneVerified:
+                    type: boolean
+                isEmailVerified:
+                    type: boolean
         iam.v1.UserFullReply:
             type: object
             properties:
@@ -2918,8 +2982,14 @@ components:
                     type: string
                 lastLoginAt:
                     type: string
+                isPhoneVerified:
+                    type: boolean
+                isEmailVerified:
+                    type: boolean
                 relation:
-                    $ref: '#/components/schemas/iam.v1.Relation'
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.Relation'
+                    description: Deprecated. Marked for deletion
                 privacies:
                     type: object
                     additionalProperties:

@@ -18,7 +18,7 @@ option java_package = "bff_cal_mobile.v1";
 service BffIam {
   // GetOwnProfile
   // This is self explanotory, returns own profile
-  rpc GetOwnProfile(utils.v1.EmptyRequest) returns (iam.v1.UserFullReply) {
+  rpc GetOwnProfile(utils.v1.ActorRequest) returns (iam.v1.UserFullReply) {
     option (google.api.http) = {
       get: "/v1/users/me"
     };
@@ -34,7 +34,7 @@ service BffIam {
   };
   // DeleteOwnProfile
   // This is self explanotory, delete own profile
-  rpc DeleteOwnProfile(utils.v1.EmptyRequest) returns (utils.v1.EmptyReply) {
+  rpc DeleteOwnProfile(utils.v1.ActorRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/users/me"
     };
@@ -63,7 +63,7 @@ service BffIam {
       body: "*"
     };
   };
-  rpc GetSettings(utils.v1.EmptyRequest) returns (iam.v1.SettingsReply) {
+  rpc GetSettings(utils.v1.ActorRequest) returns (iam.v1.SettingsReply) {
     option (google.api.http) = {
       get: "/v1/users/me/settings"
     };
@@ -74,7 +74,7 @@ service BffIam {
       body: "*"
     };
   };
-  rpc GetPrivacy(utils.v1.EmptyRequest) returns (iam.v1.PrivacyReply) {
+  rpc GetPrivacy(utils.v1.ActorRequest) returns (iam.v1.PrivacyReply) {
     option (google.api.http) = {
       get: "/v1/users/me/privacy"
     };

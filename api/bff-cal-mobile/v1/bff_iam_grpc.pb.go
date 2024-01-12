@@ -42,13 +42,13 @@ const (
 type BffIamClient interface {
 	// GetOwnProfile
 	// This is self explanotory, returns own profile
-	GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error)
+	GetOwnProfile(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error)
 	// UpdateOwnProfile
 	// This is self explanotory, update own profile
 	UpdateOwnProfile(ctx context.Context, in *v11.UpdateOwnProfileRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error)
 	// DeleteOwnProfile
 	// This is self explanotory, delete own profile
-	DeleteOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
+	DeleteOwnProfile(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error)
 	// GetUserFull
 	// Returns full information about user
 	// Request: userId of seeking user
@@ -60,9 +60,9 @@ type BffIamClient interface {
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
 	GetUsers(ctx context.Context, in *v11.GetUsersRequest, opts ...grpc.CallOption) (*v11.GetUsersReply, error)
-	GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error)
+	GetSettings(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error)
 	UpdateSettings(ctx context.Context, in *v11.SettingsRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error)
-	GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error)
+	GetPrivacy(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error)
 	UpdatePrivacy(ctx context.Context, in *v11.PrivacyRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error)
 	// Auth by Phone
 	// request: phone number
@@ -83,7 +83,7 @@ func NewBffIamClient(cc grpc.ClientConnInterface) BffIamClient {
 	return &bffIamClient{cc}
 }
 
-func (c *bffIamClient) GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error) {
+func (c *bffIamClient) GetOwnProfile(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v11.UserFullReply, error) {
 	out := new(v11.UserFullReply)
 	err := c.cc.Invoke(ctx, BffIam_GetOwnProfile_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -101,7 +101,7 @@ func (c *bffIamClient) UpdateOwnProfile(ctx context.Context, in *v11.UpdateOwnPr
 	return out, nil
 }
 
-func (c *bffIamClient) DeleteOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
+func (c *bffIamClient) DeleteOwnProfile(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v1.EmptyReply, error) {
 	out := new(v1.EmptyReply)
 	err := c.cc.Invoke(ctx, BffIam_DeleteOwnProfile_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -137,7 +137,7 @@ func (c *bffIamClient) GetUsers(ctx context.Context, in *v11.GetUsersRequest, op
 	return out, nil
 }
 
-func (c *bffIamClient) GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error) {
+func (c *bffIamClient) GetSettings(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v11.SettingsReply, error) {
 	out := new(v11.SettingsReply)
 	err := c.cc.Invoke(ctx, BffIam_GetSettings_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -155,7 +155,7 @@ func (c *bffIamClient) UpdateSettings(ctx context.Context, in *v11.SettingsReque
 	return out, nil
 }
 
-func (c *bffIamClient) GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error) {
+func (c *bffIamClient) GetPrivacy(ctx context.Context, in *v1.ActorRequest, opts ...grpc.CallOption) (*v11.PrivacyReply, error) {
 	out := new(v11.PrivacyReply)
 	err := c.cc.Invoke(ctx, BffIam_GetPrivacy_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -206,13 +206,13 @@ func (c *bffIamClient) RefreshToken(ctx context.Context, in *v11.TenantRequest, 
 type BffIamServer interface {
 	// GetOwnProfile
 	// This is self explanotory, returns own profile
-	GetOwnProfile(context.Context, *v1.EmptyRequest) (*v11.UserFullReply, error)
+	GetOwnProfile(context.Context, *v1.ActorRequest) (*v11.UserFullReply, error)
 	// UpdateOwnProfile
 	// This is self explanotory, update own profile
 	UpdateOwnProfile(context.Context, *v11.UpdateOwnProfileRequest) (*v11.UserFullReply, error)
 	// DeleteOwnProfile
 	// This is self explanotory, delete own profile
-	DeleteOwnProfile(context.Context, *v1.EmptyRequest) (*v1.EmptyReply, error)
+	DeleteOwnProfile(context.Context, *v1.ActorRequest) (*v1.EmptyReply, error)
 	// GetUserFull
 	// Returns full information about user
 	// Request: userId of seeking user
@@ -224,9 +224,9 @@ type BffIamServer interface {
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
 	GetUsers(context.Context, *v11.GetUsersRequest) (*v11.GetUsersReply, error)
-	GetSettings(context.Context, *v1.EmptyRequest) (*v11.SettingsReply, error)
+	GetSettings(context.Context, *v1.ActorRequest) (*v11.SettingsReply, error)
 	UpdateSettings(context.Context, *v11.SettingsRequest) (*v11.SettingsReply, error)
-	GetPrivacy(context.Context, *v1.EmptyRequest) (*v11.PrivacyReply, error)
+	GetPrivacy(context.Context, *v1.ActorRequest) (*v11.PrivacyReply, error)
 	UpdatePrivacy(context.Context, *v11.PrivacyRequest) (*v11.PrivacyReply, error)
 	// Auth by Phone
 	// request: phone number
@@ -244,13 +244,13 @@ type BffIamServer interface {
 type UnimplementedBffIamServer struct {
 }
 
-func (UnimplementedBffIamServer) GetOwnProfile(context.Context, *v1.EmptyRequest) (*v11.UserFullReply, error) {
+func (UnimplementedBffIamServer) GetOwnProfile(context.Context, *v1.ActorRequest) (*v11.UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetOwnProfile not implemented")
 }
 func (UnimplementedBffIamServer) UpdateOwnProfile(context.Context, *v11.UpdateOwnProfileRequest) (*v11.UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateOwnProfile not implemented")
 }
-func (UnimplementedBffIamServer) DeleteOwnProfile(context.Context, *v1.EmptyRequest) (*v1.EmptyReply, error) {
+func (UnimplementedBffIamServer) DeleteOwnProfile(context.Context, *v1.ActorRequest) (*v1.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteOwnProfile not implemented")
 }
 func (UnimplementedBffIamServer) GetUserFull(context.Context, *v11.GetUserRequest) (*UserFullReply, error) {
@@ -262,13 +262,13 @@ func (UnimplementedBffIamServer) GetUser(context.Context, *v11.GetUserRequest) (
 func (UnimplementedBffIamServer) GetUsers(context.Context, *v11.GetUsersRequest) (*v11.GetUsersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUsers not implemented")
 }
-func (UnimplementedBffIamServer) GetSettings(context.Context, *v1.EmptyRequest) (*v11.SettingsReply, error) {
+func (UnimplementedBffIamServer) GetSettings(context.Context, *v1.ActorRequest) (*v11.SettingsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetSettings not implemented")
 }
 func (UnimplementedBffIamServer) UpdateSettings(context.Context, *v11.SettingsRequest) (*v11.SettingsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateSettings not implemented")
 }
-func (UnimplementedBffIamServer) GetPrivacy(context.Context, *v1.EmptyRequest) (*v11.PrivacyReply, error) {
+func (UnimplementedBffIamServer) GetPrivacy(context.Context, *v1.ActorRequest) (*v11.PrivacyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetPrivacy not implemented")
 }
 func (UnimplementedBffIamServer) UpdatePrivacy(context.Context, *v11.PrivacyRequest) (*v11.PrivacyReply, error) {
@@ -297,7 +297,7 @@ func RegisterBffIamServer(s grpc.ServiceRegistrar, srv BffIamServer) {
 }
 
 func _BffIam_GetOwnProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.EmptyRequest)
+	in := new(v1.ActorRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -309,7 +309,7 @@ func _BffIam_GetOwnProfile_Handler(srv interface{}, ctx context.Context, dec fun
 		FullMethod: BffIam_GetOwnProfile_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetOwnProfile(ctx, req.(*v1.EmptyRequest))
+		return srv.(BffIamServer).GetOwnProfile(ctx, req.(*v1.ActorRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -333,7 +333,7 @@ func _BffIam_UpdateOwnProfile_Handler(srv interface{}, ctx context.Context, dec 
 }
 
 func _BffIam_DeleteOwnProfile_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.EmptyRequest)
+	in := new(v1.ActorRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -345,7 +345,7 @@ func _BffIam_DeleteOwnProfile_Handler(srv interface{}, ctx context.Context, dec 
 		FullMethod: BffIam_DeleteOwnProfile_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).DeleteOwnProfile(ctx, req.(*v1.EmptyRequest))
+		return srv.(BffIamServer).DeleteOwnProfile(ctx, req.(*v1.ActorRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -405,7 +405,7 @@ func _BffIam_GetUsers_Handler(srv interface{}, ctx context.Context, dec func(int
 }
 
 func _BffIam_GetSettings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.EmptyRequest)
+	in := new(v1.ActorRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -417,7 +417,7 @@ func _BffIam_GetSettings_Handler(srv interface{}, ctx context.Context, dec func(
 		FullMethod: BffIam_GetSettings_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetSettings(ctx, req.(*v1.EmptyRequest))
+		return srv.(BffIamServer).GetSettings(ctx, req.(*v1.ActorRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -441,7 +441,7 @@ func _BffIam_UpdateSettings_Handler(srv interface{}, ctx context.Context, dec fu
 }
 
 func _BffIam_GetPrivacy_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.EmptyRequest)
+	in := new(v1.ActorRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -453,7 +453,7 @@ func _BffIam_GetPrivacy_Handler(srv interface{}, ctx context.Context, dec func(i
 		FullMethod: BffIam_GetPrivacy_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetPrivacy(ctx, req.(*v1.EmptyRequest))
+		return srv.(BffIamServer).GetPrivacy(ctx, req.(*v1.ActorRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

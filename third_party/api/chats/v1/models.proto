@@ -72,7 +72,7 @@ message Chat {
   Membership membership = 10;
   optional Message lastMessage = 11;
   optional int64 eventId = 12;
-  optional events.v1.Event event = 13;
+  optional events.v1.Event event = 13;  // TODO: Remove. Deprecated
 }
 
 message Member {
@@ -81,7 +81,7 @@ message Member {
   string role = 3;
 
   optional int64 userId = 4;
-  optional iam.v1.UserShort user = 5;
+  optional iam.v1.UserShort user = 5;  // TODO: Remove. Deprecated
 }
 
 message Membership {
@@ -118,9 +118,9 @@ message MessageContent {
   optional Message replyTo = 2;
   optional Location location = 3;
   optional int64 eventId = 4;
-  optional events.v1.Event event = 5;
+  optional events.v1.Event event = 5;  // TODO: Remove. Deprecated
   optional int64 contactId = 6;
-  optional contacts.v1.Contact contact = 7;
+  optional contacts.v1.Contact contact = 7;  // TODO: Remove. Deprecated
 
   repeated Attachment attachments = 8;
   repeated MessageAdditions additions = 9;

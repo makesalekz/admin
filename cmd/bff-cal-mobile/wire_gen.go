@@ -64,7 +64,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffIamService := service.NewBffIamService(bffIamUseCase)
+	bffIamService := service.NewBffIamService(jwtProcessor, bffIamUseCase)
 	bffContactsUseCase, err := biz.NewBffContactsUseCase(iamRemote, contactsRemote)
 	if err != nil {
 		return nil, nil, err
