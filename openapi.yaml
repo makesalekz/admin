@@ -1452,6 +1452,15 @@ paths:
                 GetOwnProfile
                  This is self explanotory, returns own profile
             operationId: BffIam_GetOwnProfile
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1486,6 +1495,15 @@ paths:
                 DeleteOwnProfile
                  This is self explanotory, delete own profile
             operationId: BffIam_DeleteOwnProfile
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1498,6 +1516,15 @@ paths:
             tags:
                 - BffIam
             operationId: BffIam_GetPrivacy
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1527,6 +1554,15 @@ paths:
             tags:
                 - BffIam
             operationId: BffIam_GetSettings
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK

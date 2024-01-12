@@ -46,12 +46,12 @@ type BffIamHTTPServer interface {
 	AuthByPhone(context.Context, *v11.AuthByPhoneRequest) (*v11.AuthByPhoneReply, error)
 	// DeleteOwnProfile DeleteOwnProfile
 	// This is self explanotory, delete own profile
-	DeleteOwnProfile(context.Context, *v1.EmptyRequest) (*v1.EmptyReply, error)
+	DeleteOwnProfile(context.Context, *v1.ActorRequest) (*v1.EmptyReply, error)
 	// GetOwnProfile GetOwnProfile
 	// This is self explanotory, returns own profile
-	GetOwnProfile(context.Context, *v1.EmptyRequest) (*v11.UserFullReply, error)
-	GetPrivacy(context.Context, *v1.EmptyRequest) (*v11.PrivacyReply, error)
-	GetSettings(context.Context, *v1.EmptyRequest) (*v11.SettingsReply, error)
+	GetOwnProfile(context.Context, *v1.ActorRequest) (*v11.UserFullReply, error)
+	GetPrivacy(context.Context, *v1.ActorRequest) (*v11.PrivacyReply, error)
+	GetSettings(context.Context, *v1.ActorRequest) (*v11.SettingsReply, error)
 	// GetUser GetUser
 	// get single user
 	GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error)
@@ -90,13 +90,13 @@ func RegisterBffIamHTTPServer(s *http.Server, srv BffIamHTTPServer) {
 
 func _BffIam_GetOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.EmptyRequest
+		var in v1.ActorRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBffIamGetOwnProfile)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetOwnProfile(ctx, req.(*v1.EmptyRequest))
+			return srv.GetOwnProfile(ctx, req.(*v1.ActorRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -131,13 +131,13 @@ func _BffIam_UpdateOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.
 
 func _BffIam_DeleteOwnProfile0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.EmptyRequest
+		var in v1.ActorRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBffIamDeleteOwnProfile)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeleteOwnProfile(ctx, req.(*v1.EmptyRequest))
+			return srv.DeleteOwnProfile(ctx, req.(*v1.ActorRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -216,13 +216,13 @@ func _BffIam_GetUsers0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context)
 
 func _BffIam_GetSettings0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.EmptyRequest
+		var in v1.ActorRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBffIamGetSettings)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetSettings(ctx, req.(*v1.EmptyRequest))
+			return srv.GetSettings(ctx, req.(*v1.ActorRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -257,13 +257,13 @@ func _BffIam_UpdateSettings0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Co
 
 func _BffIam_GetPrivacy0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.EmptyRequest
+		var in v1.ActorRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
 		http.SetOperation(ctx, OperationBffIamGetPrivacy)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetPrivacy(ctx, req.(*v1.EmptyRequest))
+			return srv.GetPrivacy(ctx, req.(*v1.ActorRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -365,10 +365,10 @@ func _BffIam_RefreshToken0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Cont
 type BffIamHTTPClient interface {
 	AuthByCode(ctx context.Context, req *v11.AuthByCodeRequest, opts ...http.CallOption) (rsp *v11.TokenReply, err error)
 	AuthByPhone(ctx context.Context, req *v11.AuthByPhoneRequest, opts ...http.CallOption) (rsp *v11.AuthByPhoneReply, err error)
-	DeleteOwnProfile(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
-	GetOwnProfile(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.UserFullReply, err error)
-	GetPrivacy(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.PrivacyReply, err error)
-	GetSettings(ctx context.Context, req *v1.EmptyRequest, opts ...http.CallOption) (rsp *v11.SettingsReply, err error)
+	DeleteOwnProfile(ctx context.Context, req *v1.ActorRequest, opts ...http.CallOption) (rsp *v1.EmptyReply, err error)
+	GetOwnProfile(ctx context.Context, req *v1.ActorRequest, opts ...http.CallOption) (rsp *v11.UserFullReply, err error)
+	GetPrivacy(ctx context.Context, req *v1.ActorRequest, opts ...http.CallOption) (rsp *v11.PrivacyReply, err error)
+	GetSettings(ctx context.Context, req *v1.ActorRequest, opts ...http.CallOption) (rsp *v11.SettingsReply, err error)
 	GetUser(ctx context.Context, req *v11.GetUserRequest, opts ...http.CallOption) (rsp *v11.UserReply, err error)
 	GetUserFull(ctx context.Context, req *v11.GetUserRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
 	GetUsers(ctx context.Context, req *v11.GetUsersRequest, opts ...http.CallOption) (rsp *v11.GetUsersReply, err error)
@@ -412,7 +412,7 @@ func (c *BffIamHTTPClientImpl) AuthByPhone(ctx context.Context, in *v11.AuthByPh
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) DeleteOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*v1.EmptyReply, error) {
+func (c *BffIamHTTPClientImpl) DeleteOwnProfile(ctx context.Context, in *v1.ActorRequest, opts ...http.CallOption) (*v1.EmptyReply, error) {
 	var out v1.EmptyReply
 	pattern := "/v1/users/me"
 	path := binding.EncodeURL(pattern, in, true)
@@ -425,7 +425,7 @@ func (c *BffIamHTTPClientImpl) DeleteOwnProfile(ctx context.Context, in *v1.Empt
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetOwnProfile(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*v11.UserFullReply, error) {
+func (c *BffIamHTTPClientImpl) GetOwnProfile(ctx context.Context, in *v1.ActorRequest, opts ...http.CallOption) (*v11.UserFullReply, error) {
 	var out v11.UserFullReply
 	pattern := "/v1/users/me"
 	path := binding.EncodeURL(pattern, in, true)
@@ -438,7 +438,7 @@ func (c *BffIamHTTPClientImpl) GetOwnProfile(ctx context.Context, in *v1.EmptyRe
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetPrivacy(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*v11.PrivacyReply, error) {
+func (c *BffIamHTTPClientImpl) GetPrivacy(ctx context.Context, in *v1.ActorRequest, opts ...http.CallOption) (*v11.PrivacyReply, error) {
 	var out v11.PrivacyReply
 	pattern := "/v1/users/me/privacy"
 	path := binding.EncodeURL(pattern, in, true)
@@ -451,7 +451,7 @@ func (c *BffIamHTTPClientImpl) GetPrivacy(ctx context.Context, in *v1.EmptyReque
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetSettings(ctx context.Context, in *v1.EmptyRequest, opts ...http.CallOption) (*v11.SettingsReply, error) {
+func (c *BffIamHTTPClientImpl) GetSettings(ctx context.Context, in *v1.ActorRequest, opts ...http.CallOption) (*v11.SettingsReply, error) {
 	var out v11.SettingsReply
 	pattern := "/v1/users/me/settings"
 	path := binding.EncodeURL(pattern, in, true)
