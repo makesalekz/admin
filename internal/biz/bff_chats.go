@@ -131,6 +131,10 @@ func (uc *BffChatsUseCase) gatherUserIds(
 	userIds := make(map[int64]struct{})
 
 	for _, chat := range chats {
+		if chat.CompanionId != nil && *chat.CompanionId != 0 {
+			userIds[*chat.CompanionId] = struct{}{}
+		}
+
 		lastMessage := chat.LastMessage
 
 		lastMessageUserIds := uc.gatherMessagesUserIds(ctx, lastMessage)
