@@ -118,15 +118,12 @@ func (s *BffIamService) RefreshToken(ctx context.Context, req *iam_v1.TenantRequ
 		return nil, v1.ErrorUnauthorized("invalid token")
 	}
 
-	req.TenantId = claims.GetTenantId()
-	if req.ActorId == 0 {
-		return nil, v1.ErrorUnauthorized("invalid token")
-	}
-
 	req.ActorId = claims.GetUserId()
 	if req.ActorId == 0 {
 		return nil, v1.ErrorUnauthorized("invalid token")
 	}
+
+	req.TenantId = claims.GetTenantId()
 
 	token, err := s.uc.RefreshToken(ctx, req)
 	if err != nil {
