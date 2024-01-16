@@ -45,6 +45,10 @@ func NewBffChatsUseCase(
 func (uc *BffChatsUseCase) gatherMessagesEventIds(messages ...*chats_v1.Message) map[int64]struct{} {
 	eventIds := map[int64]struct{}{}
 	for _, message := range messages {
+		if message == nil {
+			continue
+		}
+
 		if message.Content != nil && message.Content.EventId != nil {
 			eventIds[*message.Content.EventId] = struct{}{}
 		}
@@ -56,6 +60,10 @@ func (uc *BffChatsUseCase) gatherMessagesEventIds(messages ...*chats_v1.Message)
 func (uc *BffChatsUseCase) gatherMessagesContactIds(messages ...*chats_v1.Message) map[int64]struct{} {
 	contactIds := map[int64]struct{}{}
 	for _, message := range messages {
+		if message == nil {
+			continue
+		}
+
 		if message.Content != nil && message.Content.ContactId != nil {
 			contactIds[*message.Content.ContactId] = struct{}{}
 		}
@@ -73,6 +81,10 @@ func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages .
 	userIds := map[int64]struct{}{userId: {}}
 
 	for _, message := range messages {
+		if message == nil {
+			continue
+		}
+
 		userIds[message.UserId] = struct{}{}
 
 		if message.Action != nil {
@@ -96,9 +108,15 @@ func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages .
 func (uc *BffChatsUseCase) gatherEventIds(chats ...*chats_v1.Chat) []int64 {
 	eventIds := make(map[int64]struct{})
 	for _, chat := range chats {
+		if chat == nil {
+			continue
+		}
+
 		lastMessage := chat.LastMessage
-		lastMessageEventIds := uc.gatherMessagesEventIds(lastMessage)
-		maps.Copy(eventIds, lastMessageEventIds)
+		if lastMessage != nil {
+			lastMessageEventIds := uc.gatherMessagesEventIds(lastMessage)
+			maps.Copy(eventIds, lastMessageEventIds)
+		}
 
 		if chat.EventId != nil {
 			eventIds[*chat.EventId] = struct{}{}
@@ -111,10 +129,15 @@ func (uc *BffChatsUseCase) gatherEventIds(chats ...*chats_v1.Chat) []int64 {
 func (uc *BffChatsUseCase) gatherContactIds(chats ...*chats_v1.Chat) []int64 {
 	contactIds := make(map[int64]struct{})
 	for _, chat := range chats {
-		lastMessage := chat.LastMessage
+		if chat == nil {
+			continue
+		}
 
-		lastMessageContactIds := uc.gatherMessagesContactIds(lastMessage)
-		maps.Copy(contactIds, lastMessageContactIds)
+		lastMessage := chat.LastMessage
+		if lastMessage != nil {
+			lastMessageContactIds := uc.gatherMessagesContactIds(lastMessage)
+			maps.Copy(contactIds, lastMessageContactIds)
+		}
 	}
 
 	return maps.Keys(contactIds)
@@ -131,33 +154,52 @@ func (uc *BffChatsUseCase) gatherUserIds(
 	userIds := make(map[int64]struct{})
 
 	for _, chat := range chats {
+		if chat == nil {
+			continue
+		}
+
 		if chat.CompanionId != nil && *chat.CompanionId != 0 {
 			userIds[*chat.CompanionId] = struct{}{}
 		}
 
 		lastMessage := chat.LastMessage
-
-		lastMessageUserIds := uc.gatherMessagesUserIds(ctx, lastMessage)
-		maps.Copy(userIds, lastMessageUserIds)
+		if lastMessage != nil {
+			lastMessageUserIds := uc.gatherMessagesUserIds(ctx, lastMessage)
+			maps.Copy(userIds, lastMessageUserIds)
+		}
 	}
 
 	for _, event := range events {
-		userIds[event.OwnerId] = struct{}{}
+		if event != nil {
+			userIds[event.OwnerId] = struct{}{}
+		}
 	}
 
 	for _, attachment := range attachments {
+		if attachment == nil {
+			continue
+		}
+
 		if attachment.Media != nil && attachment.Media.OwnerId != 0 {
 			userIds[attachment.Media.OwnerId] = struct{}{}
 		}
 	}
 
 	for _, member := range members {
+		if member == nil {
+			continue
+		}
+
 		if member.UserId != nil {
 			userIds[*member.UserId] = struct{}{}
 		}
 	}
 
 	for _, link := range links {
+		if link == nil {
+			continue
+		}
+
 		userIds[link.OwnerId] = struct{}{}
 	}
 
