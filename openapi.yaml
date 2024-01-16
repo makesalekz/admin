@@ -692,7 +692,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/contacts.v1.GetLabelsByUserIdRequest'
+                            $ref: '#/components/schemas/contacts.v1.UserIdRequest'
                 required: true
             responses:
                 "200":
@@ -717,7 +717,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/contacts.v1.UsersReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UsersReply'
     /v1/contacts/users/{userId}/action:
         put:
             tags:
@@ -1601,6 +1601,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1621,6 +1625,10 @@ paths:
                 - name: userId
                   in: path
                   required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
                   schema:
                     type: string
             responses:
@@ -1645,6 +1653,10 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/events.v1.Event'
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.Contact'
         bff_cal_mobile.v1.ContactForIam:
             type: object
             properties:
@@ -1697,6 +1709,10 @@ components:
         bff_cal_mobile.v1.ListChatContactsReply:
             type: object
             properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
                 contacts:
                     type: array
                     items:
@@ -1881,6 +1897,17 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/iam.v1.TenantShort'
+        bff_cal_mobile.v1.UsersReply:
+            type: object
+            properties:
+                userIds:
+                    type: array
+                    items:
+                        type: string
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
         chats.v1.Attachment:
             type: object
             properties:
@@ -2330,13 +2357,6 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/contacts.v1.ContactDto'
-        contacts.v1.GetLabelsByUserIdRequest:
-            type: object
-            properties:
-                actorId:
-                    type: string
-                userId:
-                    type: string
         contacts.v1.GetLabelsByUserIdResponse:
             type: object
             properties:
@@ -2399,18 +2419,13 @@ components:
                     type: string
                 label:
                     type: string
-        contacts.v1.UsersReply:
+        contacts.v1.UserIdRequest:
             type: object
             properties:
-                userIds:
-                    type: array
-                    items:
-                        type: string
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
-                    description: DEPRECATED. Marked for removal. Breaks convention. Will be moved to Bff
+                actorId:
+                    type: string
+                userId:
+                    type: string
         events.v1.Attachment:
             type: object
             properties:

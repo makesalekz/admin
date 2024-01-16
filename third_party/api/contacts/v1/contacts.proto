@@ -14,7 +14,7 @@ service Contacts {
   rpc CreateContacts(CreateContactsRequest) returns (utils.v1.EmptyReply);
   rpc UpdateContact(UpdateContactRequest) returns (ContactReply);
   rpc DeleteContact(DeleteContactRequest) returns (utils.v1.EmptyReply);
-  rpc DeleteUser(DeleteUserRequest) returns (utils.v1.EmptyReply);
+  rpc DeleteUser(UserIdRequest) returns (utils.v1.EmptyReply);
   rpc GetContact(GetContactRequest) returns (ContactReply);
   rpc GetContacts(GetContactsRequest) returns (GetContactsReply);
 
@@ -26,8 +26,9 @@ service Contacts {
   // Request: userId of whom we need to get all labels
   // Returns: list of labels which user has in our contacts, including the empty
   // ones
-  rpc GetLabelsByUserId(GetLabelsByUserIdRequest)
-      returns (GetLabelsByUserIdResponse);
+  rpc GetLabelsByUserId(UserIdRequest) returns (GetLabelsByUserIdResponse);
+  rpc GetContactsByUserId(UserIdRequest) returns (GetContactsReply);
+  rpc GetContactsByUserIds(UserIdsRequest) returns (GetContactsReply);
 }
 
 message CreateContactRequest {
@@ -54,11 +55,6 @@ message UpdateContactRequest {
 message DeleteContactRequest {
   int64 actorId = 1;
   int64 contactId = 2;
-}
-
-message DeleteUserRequest {
-  int64 actorId = 1;
-  int64 userId = 2;
 }
 
 message GetContactRequest {
@@ -90,9 +86,14 @@ message ListContactsReply {
   PaginateReply paginate = 2;
 }
 
-message GetLabelsByUserIdRequest {
+message UserIdRequest {
   int64 actorId = 1;
   int64 userId = 2;
+}
+
+message UserIdsRequest {
+  int64 actorId = 1;
+  repeated int64 userIds = 2;
 }
 
 message GetLabelsByUserIdResponse {

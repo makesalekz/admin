@@ -14,6 +14,7 @@ import (
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
 	"golang.org/x/exp/maps"
+	"golang.org/x/exp/slices"
 )
 
 type BffChatsUseCase struct {
@@ -42,6 +43,20 @@ func NewBffChatsUseCase(
 	}, nil
 }
 
+func (uc *BffChatsUseCase) excludeContactIds(contacts []*contacts_v1.Contact, contactIds []int64) []int64 {
+	contactMap := make(map[int64]*contacts_v1.Contact)
+	for _, contact := range contacts {
+		contactMap[contact.Id] = contact
+	}
+
+	contactIds = slices.DeleteFunc(contactIds, func(id int64) bool {
+		_, ok := contactMap[id]
+		return ok
+	})
+
+	return contactIds
+}
+
 func (uc *BffChatsUseCase) gatherMessagesEventIds(messages ...*chats_v1.Message) map[int64]struct{} {
 	eventIds := map[int64]struct{}{}
 	for _, message := range messages {
@@ -60,10 +75,6 @@ func (uc *BffChatsUseCase) gatherMessagesEventIds(messages ...*chats_v1.Message)
 func (uc *BffChatsUseCase) gatherMessagesContactIds(messages ...*chats_v1.Message) map[int64]struct{} {
 	contactIds := map[int64]struct{}{}
 	for _, message := range messages {
-		if message == nil {
-			continue
-		}
-
 		if message.Content != nil && message.Content.ContactId != nil {
 			contactIds[*message.Content.ContactId] = struct{}{}
 		}
@@ -149,6 +160,7 @@ func (uc *BffChatsUseCase) gatherUserIds(
 	attachments []*chats_v1.Attachment,
 	members []*chats_v1.Member,
 	links []*chats_v1.Link,
+	contacts []*contacts_v1.Contact,
 	chats ...*chats_v1.Chat,
 ) []int64 {
 	userIds := make(map[int64]struct{})
@@ -203,6 +215,12 @@ func (uc *BffChatsUseCase) gatherUserIds(
 		userIds[link.OwnerId] = struct{}{}
 	}
 
+	for _, contact := range contacts {
+		if contact.UserId != nil {
+			userIds[*contact.UserId] = struct{}{}
+		}
+	}
+
 	return maps.Keys(userIds)
 }
 
@@ -220,6 +238,16 @@ func (uc *BffChatsUseCase) CreateDirectChat(ctx context.Context, req *chats_v1.C
 		return nil, err
 	}
 	chatReply.Chat = directChat.Chat
+
+	if directChat.Chat.CompanionId != nil {
+		contact, err := uc.contacts.GetContactsByUserId(ctx, &contacts_v1.UserIdRequest{ActorId: req.ActorId, UserId: *directChat.Chat.CompanionId})
+		if err != nil {
+			uc.log.Error("can't get contacts, %s", err.Error())
+
+			return chatReply, nil
+		}
+		chatReply.Contacts = contact.Contacts
+	}
 
 	return chatReply, nil
 }
@@ -257,6 +285,12 @@ func (uc *BffChatsUseCase) CreateEventChat(ctx context.Context, req *chats_v1.Cr
 	}
 	chatReply.Chat = eventChat.Chat
 
+	event, err := uc.events.GetEvent(ctx, &events_v1.EventRequest{ActorId: req.ActorId, EventId: req.EventId})
+	if err != nil {
+		return nil, err
+	}
+	chatReply.Events = []*events_v1.Event{event.Event}
+
 	return chatReply, nil
 }
 
@@ -282,6 +316,7 @@ func (uc *BffChatsUseCase) GetChat(ctx context.Context, req *chats_v1.ChatReques
 		nil,
 		nil,
 		nil,
+		nil,
 		chat.Chat,
 	)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
@@ -291,6 +326,23 @@ func (uc *BffChatsUseCase) GetChat(ctx context.Context, req *chats_v1.ChatReques
 		return chatReply, nil
 	}
 	chatReply.Users = users.Users
+
+	contacts, err := uc.contacts.GetContactsByUserIds(ctx, &contacts_v1.UserIdsRequest{ActorId: req.ActorId, UserIds: userIds})
+	if err != nil {
+		return nil, err
+	}
+	chatReply.Contacts = contacts.Contacts
+
+	contactIds := uc.excludeContactIds(contacts.Contacts, uc.gatherContactIds(chat.Chat))
+	if len(contactIds) > 0 {
+		contacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: contactIds})
+		if err != nil {
+			uc.log.Error("can't get contacts, %s", err.Error())
+
+			return chatReply, nil
+		}
+		chatReply.Contacts = append(chatReply.Contacts, contacts.Contacts...)
+	}
 
 	return chatReply, nil
 }
@@ -320,6 +372,7 @@ func (uc *BffChatsUseCase) ListChats(ctx context.Context, req *chats_v1.ListChat
 		nil,
 		nil,
 		nil,
+		nil,
 		chats.Chats...,
 	)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
@@ -330,14 +383,22 @@ func (uc *BffChatsUseCase) ListChats(ctx context.Context, req *chats_v1.ListChat
 	}
 	chatReply.Users = users.Users
 
-	contactIds := uc.gatherContactIds(chats.Chats...)
-	contacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: contactIds})
+	contacts, err := uc.contacts.GetContactsByUserIds(ctx, &contacts_v1.UserIdsRequest{ActorId: req.ActorId, UserIds: userIds})
 	if err != nil {
-		uc.log.Error("can't get contacts, %s", err.Error())
-
-		return chatReply, nil
+		return nil, err
 	}
 	chatReply.Contacts = contacts.Contacts
+
+	contactIds := uc.excludeContactIds(contacts.Contacts, uc.gatherContactIds(chatReply.Chats...))
+	if len(contactIds) > 0 {
+		contacts, err := uc.contacts.GetContacts(ctx, &contacts_v1.GetContactsRequest{Ids: contactIds})
+		if err != nil {
+			uc.log.Error("can't get contacts, %s", err.Error())
+
+			return chatReply, nil
+		}
+		chatReply.Contacts = append(chatReply.Contacts, contacts.Contacts...)
+	}
 
 	return chatReply, nil
 }
@@ -358,6 +419,7 @@ func (uc *BffChatsUseCase) ListChatLinks(ctx context.Context, req *chats_v1.Chat
 		nil,
 		nil,
 		links.Links,
+		nil,
 	)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
@@ -391,6 +453,7 @@ func (uc *BffChatsUseCase) ListChatEvents(ctx context.Context, req *chats_v1.Cha
 		nil,
 		nil,
 		nil,
+		nil,
 	)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
@@ -418,6 +481,22 @@ func (uc *BffChatsUseCase) ListChatContacts(ctx context.Context, req *chats_v1.C
 	}
 	chatReply.Contacts = contacts.Contacts
 
+	userIds := uc.gatherUserIds(
+		ctx,
+		nil,
+		nil,
+		nil,
+		nil,
+		contacts.Contacts,
+	)
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
+	if err != nil {
+		uc.log.Error("can't get users, %s", err.Error())
+
+		return chatReply, nil
+	}
+	chatReply.Users = users.Users
+
 	return chatReply, nil
 }
 
@@ -437,6 +516,7 @@ func (uc *BffChatsUseCase) ListAttachments(ctx context.Context, req *chats_v1.Li
 		nil,
 		attachments.Attachments,
 		attachments.Members,
+		nil,
 		nil,
 	)
 
@@ -466,6 +546,7 @@ func (uc *BffChatsUseCase) ListMembers(ctx context.Context, req *chats_v1.ListMe
 		nil,
 		nil,
 		members.Members,
+		nil,
 		nil,
 	)
 

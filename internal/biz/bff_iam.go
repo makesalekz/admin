@@ -32,8 +32,8 @@ func NewBffIamUseCase(
 	}, nil
 }
 
-func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) (*v1.ContactForIam, error) {
-	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.GetLabelsByUserIdRequest{UserId: userId})
+func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, actorId int64, userId int64) (*v1.ContactForIam, error) {
+	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.UserIdRequest{ActorId: actorId, UserId: userId})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
 			return nil, nil
@@ -50,8 +50,8 @@ func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, userId int64) 
 	return contact, nil
 }
 
-func (uc *BffIamUseCase) getChatMembership(ctx context.Context, userId int64) (*chats_v1.Membership, error) {
-	chatMembership, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{UserId: userId})
+func (uc *BffIamUseCase) getChatMembership(ctx context.Context, actorId int64, userId int64) (*chats_v1.Membership, error) {
+	chatMembership, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{ActorId: actorId, UserId: userId})
 	if err != nil {
 		if chats_v1.IsNotFound(err) {
 			return nil, nil
@@ -62,13 +62,13 @@ func (uc *BffIamUseCase) getChatMembership(ctx context.Context, userId int64) (*
 	return chatMembership.GetMembership(), nil
 }
 
-func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*v1.UserFullReply) error {
+func (uc *BffIamUseCase) includeRelations(ctx context.Context, actorId int64, users ...*v1.UserFullReply) error {
 	userIds := make([]int64, len(users))
 	for i, user := range users {
 		userIds[i] = user.User.Id
 	}
 
-	relationsReply, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{UserIds: userIds})
+	relationsReply, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{ActorId: actorId, UserIds: userIds})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
 			return nil
@@ -101,8 +101,8 @@ func (uc *BffIamUseCase) includeRelations(ctx context.Context, users ...*v1.User
 	return nil
 }
 
-func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*v1.UserFullReply, error) {
-	user, err := uc.iam.GetUserFull(ctx, req)
+func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *v1.GetUserRequest) (*v1.UserFullReply, error) {
+	user, err := uc.iam.GetUserFull(ctx, &iam_v1.GetUserRequest{UserId: req.UserId})
 	if err != nil {
 		return nil, err
 	}
@@ -112,19 +112,19 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserReq
 		Tenants: user.Tenants,
 	}
 
-	contactLabel, err := uc.getUserContactLabel(ctx, user.User.Id)
+	contactLabel, err := uc.getUserContactLabel(ctx, req.ActorId, user.User.Id)
 	if err != nil {
 		return nil, err
 	} else {
 		replyUser.Contact = contactLabel
 	}
 
-	err = uc.includeRelations(ctx, replyUser)
+	err = uc.includeRelations(ctx, req.ActorId, replyUser)
 	if err != nil {
 		return replyUser, err
 	}
 
-	membership, err := uc.getChatMembership(ctx, user.User.Id)
+	membership, err := uc.getChatMembership(ctx, req.ActorId, user.User.Id)
 	if err != nil {
 		return nil, err
 	} else {
@@ -134,16 +134,16 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *iam_v1.GetUserReq
 	return replyUser, nil
 }
 
+func (uc *BffIamUseCase) GetUser(ctx context.Context, req *v1.GetUserRequest) (*iam_v1.UserReply, error) {
+	return uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.UserId})
+}
+
 func (uc *BffIamUseCase) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) error {
 	return uc.iam.DeleteOwnProfile(ctx, req)
 }
 
 func (uc *BffIamUseCase) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
 	return uc.iam.GetOwnProfile(ctx, req)
-}
-
-func (uc *BffIamUseCase) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
-	return uc.iam.GetUser(ctx, req)
 }
 
 func (uc *BffIamUseCase) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {

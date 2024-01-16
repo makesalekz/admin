@@ -1,9 +1,11 @@
 package main
 
 import (
+	"encoding/json"
 	"flag"
 	"os"
 
+	kratoszap "github.com/go-kratos/kratos/contrib/log/zap/v2"
 	"github.com/go-kratos/kratos/v2"
 	kconfig "github.com/go-kratos/kratos/v2/config"
 	"github.com/go-kratos/kratos/v2/config/file"
@@ -12,6 +14,8 @@ import (
 	"github.com/go-kratos/kratos/v2/transport/http"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	"gitlab.calendaria.team/services/utils/v1/config"
+	u_log "gitlab.calendaria.team/services/utils/v1/log"
+	"go.uber.org/zap"
 
 	_ "go.uber.org/automaxprocs"
 )
@@ -49,7 +53,7 @@ func newApp(logger log.Logger, c *config.Config, hs *http.Server) *kratos.App {
 
 func main() {
 	flag.Parse()
-	logger := log.With(log.NewStdLogger(os.Stdout),
+	logger := log.With(u_log.NewStdLogger(),
 		"ts", log.DefaultTimestamp,
 		"caller", log.DefaultCaller,
 		"service.id", id,
@@ -85,4 +89,28 @@ func main() {
 	if err := app.Run(); err != nil {
 		panic(err)
 	}
+}
+
+func NewStdLogger() *kratoszap.Logger {
+	rawJSON := []byte(`{
+		"level": "debug",
+		"encoding": "json",
+		"outputPaths": ["stdout"],
+		"errorOutputPaths": ["stderr"],
+		"encoderConfig": {
+		  "levelKey": "level",
+		  "levelEncoder": "capital"
+		}
+	  }`)
+
+	var cfg zap.Config
+	if err := json.Unmarshal(rawJSON, &cfg); err != nil {
+		panic(err)
+	}
+
+	zapLogger := zap.Must(cfg.Build())
+
+	klogger := kratoszap.NewLogger(zapLogger)
+
+	return klogger
 }

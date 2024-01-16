@@ -92,12 +92,6 @@ func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v
 
 	if contact.Contact.UserId != nil && *contact.Contact.UserId != 0 {
 		userReply, err = uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
-	} else { // in case if queue wasn't fast enough
-		userReply, err = uc.iam.GetUserByFilter(ctx, &iam_v1.GetUserByFilterRequest{
-			Search: &iam_v1.SearchFilter{
-				Fields: &iam_v1.SearchFilter_Phone{Phone: contact.Contact.Phone},
-			},
-		})
 	}
 
 	if err != nil {
@@ -109,6 +103,24 @@ func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v
 	return replyContact, nil
 }
 
+func (uc *BffContactsUseCase) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*v1.UsersReply, error) {
+	reply, err := uc.contacts.GetBlockedUsers(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	replyUsers := &v1.UsersReply{
+		UserIds: reply.UserIds,
+	}
+
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: reply.UserIds})
+	if err != nil {
+		return nil, err
+	}
+	replyUsers.Users = users.Users
+
+	return replyUsers, nil
+}
+
 func (uc *BffContactsUseCase) CreateContacts(ctx context.Context, req *contacts_v1.CreateContactsRequest) (*utils_v1.EmptyReply, error) {
 	return uc.contacts.CreateContacts(ctx, req)
 }
@@ -117,11 +129,7 @@ func (uc *BffContactsUseCase) DeleteContact(ctx context.Context, req *contacts_v
 	return uc.contacts.DeleteContact(ctx, req)
 }
 
-func (uc *BffContactsUseCase) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*contacts_v1.UsersReply, error) {
-	return uc.contacts.GetBlockedUsers(ctx, req)
-}
-
-func (uc *BffContactsUseCase) GetLabelsByUserId(ctx context.Context, req *contacts_v1.GetLabelsByUserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
+func (uc *BffContactsUseCase) GetLabelsByUserId(ctx context.Context, req *contacts_v1.UserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
 	return uc.contacts.GetLabelsByUserId(ctx, req)
 }
 
