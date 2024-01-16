@@ -75,6 +75,10 @@ func (uc *BffChatsUseCase) gatherMessagesEventIds(messages ...*chats_v1.Message)
 func (uc *BffChatsUseCase) gatherMessagesContactIds(messages ...*chats_v1.Message) map[int64]struct{} {
 	contactIds := map[int64]struct{}{}
 	for _, message := range messages {
+		if message == nil {
+			continue
+		}
+
 		if message.Content != nil && message.Content.ContactId != nil {
 			contactIds[*message.Content.ContactId] = struct{}{}
 		}
@@ -216,6 +220,10 @@ func (uc *BffChatsUseCase) gatherUserIds(
 	}
 
 	for _, contact := range contacts {
+		if contact == nil {
+			continue
+		}
+
 		if contact.UserId != nil {
 			userIds[*contact.UserId] = struct{}{}
 		}
@@ -266,30 +274,6 @@ func (uc *BffChatsUseCase) CreateGroupChat(ctx context.Context, req *chats_v1.Cr
 		return nil, err
 	}
 	chatReply.Chat = groupChat.Chat
-
-	return chatReply, nil
-}
-
-func (uc *BffChatsUseCase) CreateEventChat(ctx context.Context, req *chats_v1.CreateEventChatRequest) (*v1.ChatReply, error) {
-	chatReply := &v1.ChatReply{}
-
-	owner, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.ActorId})
-	if err != nil {
-		return nil, chats_v1.ErrorServiceFailed("iam (get user): %s", err.Error())
-	}
-	chatReply.Users = []*iam_v1.UserShort{owner.User}
-
-	eventChat, err := uc.chats.CreateEventChat(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-	chatReply.Chat = eventChat.Chat
-
-	event, err := uc.events.GetEvent(ctx, &events_v1.EventRequest{ActorId: req.ActorId, EventId: req.EventId})
-	if err != nil {
-		return nil, err
-	}
-	chatReply.Events = []*events_v1.Event{event.Event}
 
 	return chatReply, nil
 }
