@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.2] - 16-01-2024
+
+### Fixed [0.8.2]
+
+- Fixed nil pointer reference
+- Fixed actor id absence in few methods
+
 ## [0.8.1] - 10-01-2024
 
 ### Fixed [0.8.1]
