@@ -113,17 +113,10 @@ func (s *BffIamService) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhone
 	return authByTokenReply, nil
 }
 func (s *BffIamService) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest) (*iam_v1.TokenReply, error) {
-	claims, ok := s.jwt.GetClaimsFromContext(ctx)
-	if !ok {
-		return nil, v1.ErrorUnauthorized("invalid token")
-	}
-
-	req.ActorId = claims.GetUserId()
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
 	if req.ActorId == 0 {
 		return nil, v1.ErrorUnauthorized("invalid token")
 	}
-
-	req.TenantId = claims.GetTenantId()
 
 	token, err := s.uc.RefreshToken(ctx, req)
 	if err != nil {
