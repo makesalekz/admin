@@ -108,6 +108,10 @@ func (uc *BffChatsUseCase) gatherMessagesUserIds(userId int64, messages ...*chat
 		if message.Content != nil && message.Content.ReplyTo != nil {
 			userIds[message.Content.ReplyTo.UserId] = struct{}{}
 		}
+
+		if message.Content != nil && message.Content.Event != nil {
+			userIds[message.Content.Event.OwnerId] = struct{}{}
+		}
 	}
 
 	return userIds
