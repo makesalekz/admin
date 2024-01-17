@@ -12,7 +12,6 @@ import (
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
-	"gitlab.calendaria.team/services/utils/v1/jwt"
 	"golang.org/x/exp/maps"
 	"golang.org/x/exp/slices"
 )
@@ -23,7 +22,6 @@ type BffChatsUseCase struct {
 	iam      *data.IamRemote
 	events   *data.EventsRemote
 	contacts *data.ContactsRemote
-	jwt      jwt.JwtProcessor
 }
 
 // NewGreeterUsecase new a Greeter usecase.
@@ -87,12 +85,7 @@ func (uc *BffChatsUseCase) gatherMessagesContactIds(messages ...*chats_v1.Messag
 	return contactIds
 }
 
-func (uc *BffChatsUseCase) gatherMessagesUserIds(ctx context.Context, messages ...*chats_v1.Message) map[int64]struct{} {
-	userId := uc.jwt.GetUserIdFromContext(ctx)
-	if userId == 0 {
-		return nil
-	}
-
+func (uc *BffChatsUseCase) gatherMessagesUserIds(userId int64, messages ...*chats_v1.Message) map[int64]struct{} {
 	userIds := map[int64]struct{}{userId: {}}
 
 	for _, message := range messages {
@@ -159,7 +152,7 @@ func (uc *BffChatsUseCase) gatherContactIds(chats ...*chats_v1.Chat) []int64 {
 }
 
 func (uc *BffChatsUseCase) gatherUserIds(
-	ctx context.Context,
+	actorId int64,
 	events []*events_v1.Event,
 	attachments []*chats_v1.Attachment,
 	members []*chats_v1.Member,
@@ -180,7 +173,7 @@ func (uc *BffChatsUseCase) gatherUserIds(
 
 		lastMessage := chat.LastMessage
 		if lastMessage != nil {
-			lastMessageUserIds := uc.gatherMessagesUserIds(ctx, lastMessage)
+			lastMessageUserIds := uc.gatherMessagesUserIds(actorId, lastMessage)
 			maps.Copy(userIds, lastMessageUserIds)
 		}
 	}
@@ -295,7 +288,7 @@ func (uc *BffChatsUseCase) GetChat(ctx context.Context, req *chats_v1.ChatReques
 	chatReply.Events = events.Events
 
 	userIds := uc.gatherUserIds(
-		ctx,
+		req.ActorId,
 		events.Events,
 		nil,
 		nil,
@@ -351,7 +344,7 @@ func (uc *BffChatsUseCase) ListChats(ctx context.Context, req *chats_v1.ListChat
 	chatReply.Events = events.Events
 
 	userIds := uc.gatherUserIds(
-		ctx,
+		req.ActorId,
 		events.Events,
 		nil,
 		nil,
@@ -398,7 +391,7 @@ func (uc *BffChatsUseCase) ListChatLinks(ctx context.Context, req *chats_v1.Chat
 	}
 
 	userIds := uc.gatherUserIds(
-		ctx,
+		req.ActorId,
 		nil,
 		nil,
 		nil,
@@ -432,7 +425,7 @@ func (uc *BffChatsUseCase) ListChatEvents(ctx context.Context, req *chats_v1.Cha
 	chatReply.Events = events.Events
 
 	userIds := uc.gatherUserIds(
-		ctx,
+		req.ActorId,
 		events.Events,
 		nil,
 		nil,
@@ -466,7 +459,7 @@ func (uc *BffChatsUseCase) ListChatContacts(ctx context.Context, req *chats_v1.C
 	chatReply.Contacts = contacts.Contacts
 
 	userIds := uc.gatherUserIds(
-		ctx,
+		req.ActorId,
 		nil,
 		nil,
 		nil,
@@ -496,7 +489,7 @@ func (uc *BffChatsUseCase) ListAttachments(ctx context.Context, req *chats_v1.Li
 	}
 
 	userIds := uc.gatherUserIds(
-		ctx,
+		req.ActorId,
 		nil,
 		attachments.Attachments,
 		attachments.Members,
@@ -526,7 +519,7 @@ func (uc *BffChatsUseCase) ListMembers(ctx context.Context, req *chats_v1.ListMe
 	}
 
 	userIds := uc.gatherUserIds(
-		ctx,
+		req.ActorId,
 		nil,
 		nil,
 		members.Members,
@@ -568,7 +561,7 @@ func (uc *BffChatsUseCase) SendMessage(ctx context.Context, req *chats_v1.SendMe
 	}
 	messageReply.Message = message.Message
 
-	userIds := uc.gatherMessagesUserIds(ctx, message.Message)
+	userIds := uc.gatherMessagesUserIds(req.ActorId, message.Message)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 	if err != nil {
 		uc.log.Error("can't get users, %s", err.Error())
@@ -596,7 +589,7 @@ func (uc *BffChatsUseCase) ListMessages(ctx context.Context, req *chats_v1.ListM
 	go func() {
 		defer wg.Done()
 
-		userIds := uc.gatherMessagesUserIds(ctx, messages.Messages...)
+		userIds := uc.gatherMessagesUserIds(req.ActorId, messages.Messages...)
 		users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 		if err != nil {
 			uc.log.Error("can't get users, %s", err.Error())
@@ -648,7 +641,7 @@ func (uc *BffChatsUseCase) DoActionOnMessage(ctx context.Context, req *chats_v1.
 		Message: message.Message,
 	}
 
-	userIds := uc.gatherMessagesUserIds(ctx, message.Message)
+	userIds := uc.gatherMessagesUserIds(req.ActorId, message.Message)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 	if err != nil {
 		uc.log.Error("can't get users, %s", err.Error())
