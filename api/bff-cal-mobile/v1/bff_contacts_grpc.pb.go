@@ -46,8 +46,8 @@ type BffContactsClient interface {
 	// Request: userId of whom we need to get all labels
 	// Returns: list of labels which user has in our contacts, including the empty
 	// ones
-	GetLabelsByUserId(ctx context.Context, in *v1.GetLabelsByUserIdRequest, opts ...grpc.CallOption) (*v1.GetLabelsByUserIdResponse, error)
-	GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...grpc.CallOption) (*v1.UsersReply, error)
+	GetLabelsByUserId(ctx context.Context, in *v1.UserIdRequest, opts ...grpc.CallOption) (*v1.GetLabelsByUserIdResponse, error)
+	GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...grpc.CallOption) (*UsersReply, error)
 	UpdateRelation(ctx context.Context, in *v1.RelationUserRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 }
 
@@ -104,7 +104,7 @@ func (c *bffContactsClient) ListContacts(ctx context.Context, in *v1.ListContact
 	return out, nil
 }
 
-func (c *bffContactsClient) GetLabelsByUserId(ctx context.Context, in *v1.GetLabelsByUserIdRequest, opts ...grpc.CallOption) (*v1.GetLabelsByUserIdResponse, error) {
+func (c *bffContactsClient) GetLabelsByUserId(ctx context.Context, in *v1.UserIdRequest, opts ...grpc.CallOption) (*v1.GetLabelsByUserIdResponse, error) {
 	out := new(v1.GetLabelsByUserIdResponse)
 	err := c.cc.Invoke(ctx, BffContacts_GetLabelsByUserId_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -113,8 +113,8 @@ func (c *bffContactsClient) GetLabelsByUserId(ctx context.Context, in *v1.GetLab
 	return out, nil
 }
 
-func (c *bffContactsClient) GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...grpc.CallOption) (*v1.UsersReply, error) {
-	out := new(v1.UsersReply)
+func (c *bffContactsClient) GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...grpc.CallOption) (*UsersReply, error) {
+	out := new(UsersReply)
 	err := c.cc.Invoke(ctx, BffContacts_GetBlockedUsers_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -146,8 +146,8 @@ type BffContactsServer interface {
 	// Request: userId of whom we need to get all labels
 	// Returns: list of labels which user has in our contacts, including the empty
 	// ones
-	GetLabelsByUserId(context.Context, *v1.GetLabelsByUserIdRequest) (*v1.GetLabelsByUserIdResponse, error)
-	GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error)
+	GetLabelsByUserId(context.Context, *v1.UserIdRequest) (*v1.GetLabelsByUserIdResponse, error)
+	GetBlockedUsers(context.Context, *v1.UserRequest) (*UsersReply, error)
 	UpdateRelation(context.Context, *v1.RelationUserRequest) (*v11.EmptyReply, error)
 	mustEmbedUnimplementedBffContactsServer()
 }
@@ -171,10 +171,10 @@ func (UnimplementedBffContactsServer) DeleteContact(context.Context, *v1.DeleteC
 func (UnimplementedBffContactsServer) ListContacts(context.Context, *v1.ListContactsRequest) (*ListContactsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListContacts not implemented")
 }
-func (UnimplementedBffContactsServer) GetLabelsByUserId(context.Context, *v1.GetLabelsByUserIdRequest) (*v1.GetLabelsByUserIdResponse, error) {
+func (UnimplementedBffContactsServer) GetLabelsByUserId(context.Context, *v1.UserIdRequest) (*v1.GetLabelsByUserIdResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetLabelsByUserId not implemented")
 }
-func (UnimplementedBffContactsServer) GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error) {
+func (UnimplementedBffContactsServer) GetBlockedUsers(context.Context, *v1.UserRequest) (*UsersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetBlockedUsers not implemented")
 }
 func (UnimplementedBffContactsServer) UpdateRelation(context.Context, *v1.RelationUserRequest) (*v11.EmptyReply, error) {
@@ -284,7 +284,7 @@ func _BffContacts_ListContacts_Handler(srv interface{}, ctx context.Context, dec
 }
 
 func _BffContacts_GetLabelsByUserId_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.GetLabelsByUserIdRequest)
+	in := new(v1.UserIdRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -296,7 +296,7 @@ func _BffContacts_GetLabelsByUserId_Handler(srv interface{}, ctx context.Context
 		FullMethod: BffContacts_GetLabelsByUserId_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffContactsServer).GetLabelsByUserId(ctx, req.(*v1.GetLabelsByUserIdRequest))
+		return srv.(BffContactsServer).GetLabelsByUserId(ctx, req.(*v1.UserIdRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

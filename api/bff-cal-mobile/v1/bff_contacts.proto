@@ -53,15 +53,14 @@ service BffContacts {
   // Request: userId of whom we need to get all labels
   // Returns: list of labels which user has in our contacts, including the empty
   // ones
-  rpc GetLabelsByUserId(contacts.v1.GetLabelsByUserIdRequest)
+  rpc GetLabelsByUserId(contacts.v1.UserIdRequest)
       returns (contacts.v1.GetLabelsByUserIdResponse) {
     option (google.api.http) = {
       post: "/v1/contacts/user/labels"
       body: "*"
     };
   };
-  rpc GetBlockedUsers(contacts.v1.UserRequest)
-      returns (contacts.v1.UsersReply) {
+  rpc GetBlockedUsers(contacts.v1.UserRequest) returns (UsersReply) {
     option (google.api.http) = {
       get: "/v1/contacts/users/blocked/list"
     };
@@ -73,6 +72,11 @@ service BffContacts {
       body: "*"
     };
   }
+}
+
+message UsersReply {
+  repeated int64 userIds = 1;
+  repeated iam.v1.UserShort users = 2;
 }
 
 message ListContactsReply {

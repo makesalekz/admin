@@ -136,7 +136,7 @@ func NewHTTPServer(
 }
 
 func registerTechRoutes(s *khttp.Server) {
-	prometheus.MustRegister(_metricSeconds, _metricRequests)
+	prometheus.MustRegister(_metricSeconds, _metricRequests, _activeRequests)
 
 	s.Handle("/metrics", promhttp.Handler())
 }
