@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.3] - 16-01-2024
+
+### Added [0.8.3]
+
+- Added contacts to [`POST /v1/chats`](openapi.yaml#/BffChats/BffChats_CreateDirectChat)
+- Added contacts to [`GET: /v1/chats/{chatId}`](openapi.yaml#/BffChats/BffChats_GetChat)
+- Added users to [`POST /v1/chats/{chatId}/contacts`](openapi.yaml#/BffChats/BffChats_ListChatContacts)
+- Moved users acquisition from target service to BFF in [`GET /v1/contacts/users/blocked/list`](openapi.yaml#/BffContacts/BffContacts_GetBlockedUsers)
+
+## [0.8.2] - 16-01-2024
+
+### Fixed [0.8.2]
+
+- Fixed nil pointer reference
+- Fixed actor id absence in few methods
+
 ## [0.8.1] - 10-01-2024
 
 ### Fixed [0.8.1]

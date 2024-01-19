@@ -12,6 +12,7 @@ import (
 	"github.com/go-kratos/kratos/v2/transport/http"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	"gitlab.calendaria.team/services/utils/v1/config"
+	u_log "gitlab.calendaria.team/services/utils/v1/log"
 
 	_ "go.uber.org/automaxprocs"
 )
@@ -21,7 +22,7 @@ var (
 	// Name is the name of the compiled software.
 	Name string = "bff-cal-mobile"
 	// Version is the version of the compiled software.
-	Version string = "0.8.1"
+	Version string = "0.8.3"
 	// flagconf is the config flag.
 	flagconf string
 
@@ -49,7 +50,7 @@ func newApp(logger log.Logger, c *config.Config, hs *http.Server) *kratos.App {
 
 func main() {
 	flag.Parse()
-	logger := log.With(log.NewStdLogger(os.Stdout),
+	logger := log.With(u_log.NewStdLogger(),
 		"ts", log.DefaultTimestamp,
 		"caller", log.DefaultCaller,
 		"service.id", id,

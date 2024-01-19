@@ -54,7 +54,7 @@ message Event {
   string startDateTime = 6;
   string endDateTime = 7;
   bool isAllDay = 8;
-  optional int32 noticeBefore = 9;
+  int32 noticeBefore = 9;
   optional int64 chatId = 10;
   optional int64 locationId = 11;
   string type = 12;

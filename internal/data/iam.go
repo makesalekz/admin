@@ -50,13 +50,13 @@ func (r *IamRemote) GetPrivacyClient(ctx context.Context) (iam_v1.PrivacyClient,
 		Conn(ctx, nil)
 }
 
-func (r *IamRemote) DeleteOwnProfile(ctx context.Context) error {
+func (r *IamRemote) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) error {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	_, err = userClient.DeleteOwnProfile(ctx, &utils_v1.EmptyRequest{})
+	_, err = userClient.DeleteOwnProfile(ctx, req)
 	if err != nil {
 		return err
 	}
@@ -64,13 +64,13 @@ func (r *IamRemote) DeleteOwnProfile(ctx context.Context) error {
 	return nil
 }
 
-func (r *IamRemote) GetOwnProfile(ctx context.Context) (*iam_v1.UserFullReply, error) {
+func (r *IamRemote) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	user, err := userClient.GetOwnProfile(ctx, &utils_v1.EmptyRequest{})
+	user, err := userClient.GetOwnProfile(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -190,7 +190,7 @@ func (r *IamRemote) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest)
 	return authReply, nil
 }
 
-func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
+func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.PrivacyReply, error) {
 	privacyClient, err := r.GetPrivacyClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
@@ -218,7 +218,7 @@ func (r *IamRemote) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyReques
 	return privaciesReply, nil
 }
 
-func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
+func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.SettingsReply, error) {
 	settingsClient, err := r.GetSettingsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())

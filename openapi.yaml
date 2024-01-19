@@ -692,7 +692,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/contacts.v1.GetLabelsByUserIdRequest'
+                            $ref: '#/components/schemas/contacts.v1.UserIdRequest'
                 required: true
             responses:
                 "200":
@@ -717,7 +717,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/contacts.v1.UsersReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.UsersReply'
     /v1/contacts/users/{userId}/action:
         put:
             tags:
@@ -1331,6 +1331,10 @@ paths:
                   in: query
                   schema:
                     type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1448,6 +1452,15 @@ paths:
                 GetOwnProfile
                  This is self explanotory, returns own profile
             operationId: BffIam_GetOwnProfile
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1482,6 +1495,15 @@ paths:
                 DeleteOwnProfile
                  This is self explanotory, delete own profile
             operationId: BffIam_DeleteOwnProfile
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1494,6 +1516,15 @@ paths:
             tags:
                 - BffIam
             operationId: BffIam_GetPrivacy
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1523,6 +1554,15 @@ paths:
             tags:
                 - BffIam
             operationId: BffIam_GetSettings
+            parameters:
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1561,6 +1601,10 @@ paths:
                   required: true
                   schema:
                     type: string
+                - name: actorId
+                  in: query
+                  schema:
+                    type: string
             responses:
                 "200":
                     description: OK
@@ -1581,6 +1625,10 @@ paths:
                 - name: userId
                   in: path
                   required: true
+                  schema:
+                    type: string
+                - name: actorId
+                  in: query
                   schema:
                     type: string
             responses:
@@ -1605,6 +1653,10 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/events.v1.Event'
+                contacts:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.Contact'
         bff_cal_mobile.v1.ContactForIam:
             type: object
             properties:
@@ -1657,6 +1709,10 @@ components:
         bff_cal_mobile.v1.ListChatContactsReply:
             type: object
             properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
                 contacts:
                     type: array
                     items:
@@ -1841,6 +1897,17 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/iam.v1.TenantShort'
+        bff_cal_mobile.v1.UsersReply:
+            type: object
+            properties:
+                userIds:
+                    type: array
+                    items:
+                        type: string
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
         chats.v1.Attachment:
             type: object
             properties:
@@ -1917,6 +1984,8 @@ components:
         chats.v1.ChatListRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 chatId:
                     type: string
                 paginate:
@@ -2288,13 +2357,6 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/contacts.v1.ContactDto'
-        contacts.v1.GetLabelsByUserIdRequest:
-            type: object
-            properties:
-                actorId:
-                    type: string
-                userId:
-                    type: string
         contacts.v1.GetLabelsByUserIdResponse:
             type: object
             properties:
@@ -2357,18 +2419,13 @@ components:
                     type: string
                 label:
                     type: string
-        contacts.v1.UsersReply:
+        contacts.v1.UserIdRequest:
             type: object
             properties:
-                userIds:
-                    type: array
-                    items:
-                        type: string
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
-                    description: DEPRECATED. Marked for removal. Breaks convention. Will be moved to Bff
+                actorId:
+                    type: string
+                userId:
+                    type: string
         events.v1.Attachment:
             type: object
             properties:
@@ -2527,6 +2584,10 @@ components:
             properties:
                 status:
                     type: boolean
+                privateUsers:
+                    type: array
+                    items:
+                        type: string
         events.v1.InviteMembersRequest:
             type: object
             properties:
@@ -2769,6 +2830,9 @@ components:
         iam.v1.GetUsersRequest:
             type: object
             properties:
+                actorId:
+                    type: string
+                    description: TODO. Deprecated. Marked for deletion
                 ids:
                     type: array
                     items:
@@ -2785,7 +2849,10 @@ components:
                     type: string
                 withRelation:
                     type: boolean
+                    description: TODO. Deprecated. Marked for deletion
                 withPrivacies:
+                    type: boolean
+                withVerified:
                     type: boolean
                 sort:
                     $ref: '#/components/schemas/utils.v1.SortRequest'
@@ -2801,6 +2868,8 @@ components:
         iam.v1.PrivacyRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 settings:
                     type: object
                     additionalProperties:
@@ -2822,6 +2891,8 @@ components:
         iam.v1.SettingsRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 settings:
                     type: object
                     additionalProperties:
@@ -2829,6 +2900,8 @@ components:
         iam.v1.TenantRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 tenantId:
                     type: string
         iam.v1.TenantShort:
@@ -2848,6 +2921,8 @@ components:
         iam.v1.UpdateOwnProfileRequest:
             type: object
             properties:
+                actorId:
+                    type: string
                 phone:
                     type: string
                 email:
@@ -2889,6 +2964,10 @@ components:
                     type: string
                 bioUpdatedAt:
                     type: string
+                isPhoneVerified:
+                    type: boolean
+                isEmailVerified:
+                    type: boolean
         iam.v1.UserFullReply:
             type: object
             properties:
@@ -2918,8 +2997,14 @@ components:
                     type: string
                 lastLoginAt:
                     type: string
+                isPhoneVerified:
+                    type: boolean
+                isEmailVerified:
+                    type: boolean
                 relation:
-                    $ref: '#/components/schemas/iam.v1.Relation'
+                    allOf:
+                        - $ref: '#/components/schemas/iam.v1.Relation'
+                    description: Deprecated. Marked for deletion
                 privacies:
                     type: object
                     additionalProperties:

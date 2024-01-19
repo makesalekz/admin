@@ -120,7 +120,7 @@ func (r *ContactsRemote) UpdateContact(ctx context.Context, req *contacts_v1.Upd
 	return contactReply, nil
 }
 
-func (r *ContactsRemote) GetLabelsByUserId(ctx context.Context, req *contacts_v1.GetLabelsByUserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
+func (r *ContactsRemote) GetLabelsByUserId(ctx context.Context, req *contacts_v1.UserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
 	contactClient, err := r.GetContactsClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
@@ -188,4 +188,32 @@ func (r *ContactsRemote) GetRelations(ctx context.Context, req *contacts_v1.GetR
 	}
 
 	return relations, nil
+}
+
+func (r *ContactsRemote) GetContactsByUserId(ctx context.Context, req *contacts_v1.UserIdRequest) (*contacts_v1.GetContactsReply, error) {
+	client, err := r.GetContactsClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
+
+	contacts, err := client.GetContactsByUserId(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return contacts, nil
+}
+
+func (r *ContactsRemote) GetContactsByUserIds(ctx context.Context, req *contacts_v1.UserIdsRequest) (*contacts_v1.GetContactsReply, error) {
+	client, err := r.GetContactsClient(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to contacts: %s", err.Error())
+	}
+
+	contacts, err := client.GetContactsByUserIds(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return contacts, nil
 }

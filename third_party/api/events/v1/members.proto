@@ -72,6 +72,7 @@ message InviteMembersRequest {
 
 message InviteMembersReply {
   bool status = 1;
+  repeated int64 privateUsers = 2;
 }
 
 message UpdateMemberStatusRequest {
