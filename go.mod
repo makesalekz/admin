@@ -11,7 +11,7 @@ require (
 	gitlab.calendaria.team/services/chats v0.3.5
 	gitlab.calendaria.team/services/contacts v1.5.0
 	gitlab.calendaria.team/services/events v0.3.1
-	gitlab.calendaria.team/services/iam v1.4.0-dev
+	gitlab.calendaria.team/services/iam v1.4.0-dev2
 	gitlab.calendaria.team/services/media v1.1.0
 	gitlab.calendaria.team/services/notifications v1.1.0
 	gitlab.calendaria.team/services/utils v0.0.11

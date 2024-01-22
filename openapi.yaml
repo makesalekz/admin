@@ -1872,26 +1872,12 @@ components:
                     type: array
                     items:
                         type: string
-                phones:
-                    type: array
-                    items:
-                        type: string
-                emails:
-                    type: array
-                    items:
-                        type: string
-                search:
-                    type: string
                 withRelation:
                     type: boolean
                 withPrivacies:
                     type: boolean
                 withVerified:
                     type: boolean
-                sort:
-                    $ref: '#/components/schemas/utils.v1.SortRequest'
-                paginate:
-                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         bff_cal_mobile.v1.MessageReply:
             type: object
             properties:
@@ -3161,13 +3147,6 @@ components:
                 page:
                     type: integer
                     format: int32
-        utils.v1.SortRequest:
-            type: object
-            properties:
-                field:
-                    type: string
-                descending:
-                    type: boolean
 tags:
     - name: BffChats
     - name: BffContacts
