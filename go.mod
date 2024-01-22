@@ -11,10 +11,10 @@ require (
 	gitlab.calendaria.team/services/chats v0.3.5
 	gitlab.calendaria.team/services/contacts v1.3.1
 	gitlab.calendaria.team/services/events v0.3.1
-	gitlab.calendaria.team/services/iam v1.3.0
+	gitlab.calendaria.team/services/iam v1.4.0-dev
 	gitlab.calendaria.team/services/media v1.1.0
 	gitlab.calendaria.team/services/notifications v1.1.0
-	gitlab.calendaria.team/services/utils v0.0.10
+	gitlab.calendaria.team/services/utils v0.0.11
 	go.uber.org/automaxprocs v1.5.3
 	golang.org/x/exp v0.0.0-20240110193028-0dcbfd608b1e
 	google.golang.org/genproto/googleapis/api v0.0.0-20240108191215-35c7eff3a6b1

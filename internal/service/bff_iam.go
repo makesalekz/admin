@@ -51,16 +51,12 @@ func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRe
 	return user, nil
 }
 
-func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
-	user, err := s.uc.GetUser(ctx, req)
-	if err != nil {
-		return nil, err
+func (s *BffIamService) GetUserFull(ctx context.Context, req *v1.GetUserRequest) (*v1.UserFullReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
 	}
 
-	return user, nil
-}
-
-func (s *BffIamService) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*v1.UserFullReply, error) {
 	user, err := s.uc.GetUserFull(ctx, req)
 	if err != nil {
 		return nil, err
@@ -69,8 +65,13 @@ func (s *BffIamService) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequ
 	return user, nil
 }
 
-func (s *BffIamService) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {
-	users, err := s.uc.GetUsers(ctx, req)
+func (s *BffIamService) ListUsers(ctx context.Context, req *v1.ListUsersRequest) (*v1.ListUsersReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	users, err := s.uc.ListUsers(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -79,6 +80,11 @@ func (s *BffIamService) GetUsers(ctx context.Context, req *iam_v1.GetUsersReques
 }
 
 func (s *BffIamService) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnProfileRequest) (*iam_v1.UserFullReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	user, err := s.uc.UpdateOwnProfile(ctx, req)
 	if err != nil {
 		return nil, err
@@ -103,6 +109,11 @@ func (s *BffIamService) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhone
 	return authByTokenReply, nil
 }
 func (s *BffIamService) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest) (*iam_v1.TokenReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	token, err := s.uc.RefreshToken(ctx, req)
 	if err != nil {
 		return nil, err
@@ -125,6 +136,11 @@ func (s *BffIamService) GetPrivacy(ctx context.Context, req *utils_v1.ActorReque
 	return privacies, nil
 }
 func (s *BffIamService) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyRequest) (*iam_v1.PrivacyReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	privacies, err := s.uc.UpdatePrivacy(ctx, req)
 	if err != nil {
 		return nil, err
@@ -148,6 +164,11 @@ func (s *BffIamService) GetSettings(ctx context.Context, req *utils_v1.ActorRequ
 }
 
 func (s *BffIamService) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequest) (*iam_v1.SettingsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	settings, err := s.uc.UpdateSettings(ctx, req)
 	if err != nil {
 		return nil, err
