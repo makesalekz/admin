@@ -1,32 +1,37 @@
-stages:
-  - build
-  - deploy
-
 include:
-  - project: 'deploy/common-cicd'
-    file: '/common-project.yml'
+  - project: 'deploy/dev'
+    file: '/go-microservice.yml'
     ref: 'main'
+  
+build dev:
+  extends: .build-dev
 
-docker-build:
+deploy dev:
   tags:
-    - ${RUNNER_TAG}
-  stage: build
+    - dev-go
+  stage: deploy
+  rules:
+    - if: $CI_COMMIT_BRANCH == "dev"
   variables:
     SERVICE_NAME: ${CI_PROJECT_NAME}
-    NETWORK: ${ENVIRONMENT_CODE}
-    REGISTRY_IMAGE: ${CI_REGISTRY_IMAGE}:${ENVIRONMENT_CODE}
+    NETWORK: stage
   script:
-    # build and push to registry
-    - docker build --ssh default=~/.ssh/id_gitlab -t ${CI_REGISTRY_IMAGE}:${CI_COMMIT_SHA} .
-    - tag_sha_latest_and_push
     # set environment
     - docker exec vault vault write auth/approle/role/app-${CI_PROJECT_NAME} policies="app_${CI_PROJECT_NAME}"
     - export CONSUL_ADDRESS=http://consul:8500
     - export VAULT_ADDRESS=http://vault:8200
     - export VAULT_ROLE_ID=$(docker exec vault vault read -field=role_id auth/approle/role/app-${CI_PROJECT_NAME}/role-id)
     - export VAULT_SECRET_ID=$(docker exec vault vault write -field=secret_id -f auth/approle/role/app-${CI_PROJECT_NAME}/secret-id)
-    - docker compose --profile=${ENVIRONMENT_CODE} down
+    - docker compose --profile=stage down
    # service up
-    - docker compose --profile=${ENVIRONMENT_CODE} up -d
-  after_script:
-    - echo ${ENVIRONMENT_CODE} http://${CI_PROJECT_NAME}-${ENVIRONMENT_CODE}
+    - docker compose --profile=stage up -d
+    - echo ${CI_PROJECT_NAME} deployed successfully on dev
+  
+build:
+  extends: .build
+
+helm-lint:
+  extends: .helm-lint
+
+deploy:
+  extends: .deploy

@@ -55,7 +55,7 @@ type BffIamClient interface {
 	GetUserFull(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*UserFullReply, error)
 	// GetUser
 	// get single user
-	GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error)
+	GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error)
 	// search goes by all fileds
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
@@ -119,7 +119,7 @@ func (c *bffIamClient) GetUserFull(ctx context.Context, in *GetUserRequest, opts
 	return out, nil
 }
 
-func (c *bffIamClient) GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error) {
+func (c *bffIamClient) GetUser(ctx context.Context, in *GetUserRequest, opts ...grpc.CallOption) (*v11.UserReply, error) {
 	out := new(v11.UserReply)
 	err := c.cc.Invoke(ctx, BffIam_GetUser_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -219,7 +219,7 @@ type BffIamServer interface {
 	GetUserFull(context.Context, *GetUserRequest) (*UserFullReply, error)
 	// GetUser
 	// get single user
-	GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error)
+	GetUser(context.Context, *GetUserRequest) (*v11.UserReply, error)
 	// search goes by all fileds
 	// t.m if you declare labels,emails,ids this method will return all
 	// users that has these fields
@@ -256,7 +256,7 @@ func (UnimplementedBffIamServer) DeleteOwnProfile(context.Context, *v1.ActorRequ
 func (UnimplementedBffIamServer) GetUserFull(context.Context, *GetUserRequest) (*UserFullReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUserFull not implemented")
 }
-func (UnimplementedBffIamServer) GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error) {
+func (UnimplementedBffIamServer) GetUser(context.Context, *GetUserRequest) (*v11.UserReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetUser not implemented")
 }
 func (UnimplementedBffIamServer) ListUsers(context.Context, *ListUsersRequest) (*ListUsersReply, error) {
@@ -369,7 +369,7 @@ func _BffIam_GetUserFull_Handler(srv interface{}, ctx context.Context, dec func(
 }
 
 func _BffIam_GetUser_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v11.GetUserRequest)
+	in := new(GetUserRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -381,7 +381,7 @@ func _BffIam_GetUser_Handler(srv interface{}, ctx context.Context, dec func(inte
 		FullMethod: BffIam_GetUser_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffIamServer).GetUser(ctx, req.(*v11.GetUserRequest))
+		return srv.(BffIamServer).GetUser(ctx, req.(*GetUserRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

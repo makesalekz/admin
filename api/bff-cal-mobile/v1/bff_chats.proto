@@ -190,6 +190,7 @@ message ListChatEventsReply {
 }
 
 message ListChatContactsReply {
+  repeated iam.v1.UserShort users = 1;
   repeated contacts.v1.Contact contacts = 2;
   utils.v1.PaginateReply paginate = 3;
 }
@@ -198,6 +199,7 @@ message ChatReply {
   chats.v1.Chat chat = 1;
   repeated iam.v1.UserShort users = 2;
   repeated events.v1.Event events = 3;
+  repeated contacts.v1.Contact contacts = 4;
 }
 
 message ListMembersReply {

@@ -50,7 +50,7 @@ service BffIam {
   };
   // GetUser
   // get single user
-  rpc GetUser(iam.v1.GetUserRequest) returns (iam.v1.UserReply) {
+  rpc GetUser(GetUserRequest) returns (iam.v1.UserReply) {
     option (google.api.http) = {
       get: "/v1/users/{userId}"
     };
@@ -112,6 +112,11 @@ service BffIam {
   };
 }
 
+message GetUserRequest {
+  int64 actorId = 2;
+  int64 userId = 1;
+}
+
 message UserFullReply {
   iam.v1.User user = 1;
 
@@ -123,11 +128,6 @@ message UserFullReply {
   optional chats.v1.Membership commonChat = 4;
 
   repeated iam.v1.TenantShort tenants = 5;
-}
-
-message GetUserRequest {
-  int64 actorId = 2;
-  int64 userId = 1;
 }
 
 message ListUsersRequest {

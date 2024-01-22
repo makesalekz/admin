@@ -54,7 +54,7 @@ type BffIamHTTPServer interface {
 	GetSettings(context.Context, *v1.ActorRequest) (*v11.SettingsReply, error)
 	// GetUser GetUser
 	// get single user
-	GetUser(context.Context, *v11.GetUserRequest) (*v11.UserReply, error)
+	GetUser(context.Context, *GetUserRequest) (*v11.UserReply, error)
 	// GetUserFull GetUserFull
 	// Returns full information about user
 	// Request: userId of seeking user
@@ -172,7 +172,7 @@ func _BffIam_GetUserFull0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Conte
 
 func _BffIam_GetUser0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v11.GetUserRequest
+		var in GetUserRequest
 		if err := ctx.BindQuery(&in); err != nil {
 			return err
 		}
@@ -181,7 +181,7 @@ func _BffIam_GetUser0_HTTP_Handler(srv BffIamHTTPServer) func(ctx http.Context) 
 		}
 		http.SetOperation(ctx, OperationBffIamGetUser)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetUser(ctx, req.(*v11.GetUserRequest))
+			return srv.GetUser(ctx, req.(*GetUserRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -369,7 +369,7 @@ type BffIamHTTPClient interface {
 	GetOwnProfile(ctx context.Context, req *v1.ActorRequest, opts ...http.CallOption) (rsp *v11.UserFullReply, err error)
 	GetPrivacy(ctx context.Context, req *v1.ActorRequest, opts ...http.CallOption) (rsp *v11.PrivacyReply, err error)
 	GetSettings(ctx context.Context, req *v1.ActorRequest, opts ...http.CallOption) (rsp *v11.SettingsReply, err error)
-	GetUser(ctx context.Context, req *v11.GetUserRequest, opts ...http.CallOption) (rsp *v11.UserReply, err error)
+	GetUser(ctx context.Context, req *GetUserRequest, opts ...http.CallOption) (rsp *v11.UserReply, err error)
 	GetUserFull(ctx context.Context, req *GetUserRequest, opts ...http.CallOption) (rsp *UserFullReply, err error)
 	ListUsers(ctx context.Context, req *ListUsersRequest, opts ...http.CallOption) (rsp *ListUsersReply, err error)
 	RefreshToken(ctx context.Context, req *v11.TenantRequest, opts ...http.CallOption) (rsp *v11.TokenReply, err error)
@@ -464,7 +464,7 @@ func (c *BffIamHTTPClientImpl) GetSettings(ctx context.Context, in *v1.ActorRequ
 	return &out, err
 }
 
-func (c *BffIamHTTPClientImpl) GetUser(ctx context.Context, in *v11.GetUserRequest, opts ...http.CallOption) (*v11.UserReply, error) {
+func (c *BffIamHTTPClientImpl) GetUser(ctx context.Context, in *GetUserRequest, opts ...http.CallOption) (*v11.UserReply, error) {
 	var out v11.UserReply
 	pattern := "/v1/users/{userId}"
 	path := binding.EncodeURL(pattern, in, true)

@@ -34,12 +34,12 @@ type BffContactsHTTPServer interface {
 	CreateContact(context.Context, *v1.CreateContactRequest) (*ContactReply, error)
 	CreateContacts(context.Context, *v1.CreateContactsRequest) (*v11.EmptyReply, error)
 	DeleteContact(context.Context, *v1.DeleteContactRequest) (*v11.EmptyReply, error)
-	GetBlockedUsers(context.Context, *v1.UserRequest) (*v1.UsersReply, error)
+	GetBlockedUsers(context.Context, *v1.UserRequest) (*UsersReply, error)
 	// GetLabelsByUserId GetLabels
 	// Request: userId of whom we need to get all labels
 	// Returns: list of labels which user has in our contacts, including the empty
 	// ones
-	GetLabelsByUserId(context.Context, *v1.GetLabelsByUserIdRequest) (*v1.GetLabelsByUserIdResponse, error)
+	GetLabelsByUserId(context.Context, *v1.UserIdRequest) (*v1.GetLabelsByUserIdResponse, error)
 	// ListContacts ListContacts
 	// Request: pagination request and query
 	ListContacts(context.Context, *v1.ListContactsRequest) (*ListContactsReply, error)
@@ -174,7 +174,7 @@ func _BffContacts_ListContacts0_HTTP_Handler(srv BffContactsHTTPServer) func(ctx
 
 func _BffContacts_GetLabelsByUserId0_HTTP_Handler(srv BffContactsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.GetLabelsByUserIdRequest
+		var in v1.UserIdRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -183,7 +183,7 @@ func _BffContacts_GetLabelsByUserId0_HTTP_Handler(srv BffContactsHTTPServer) fun
 		}
 		http.SetOperation(ctx, OperationBffContactsGetLabelsByUserId)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.GetLabelsByUserId(ctx, req.(*v1.GetLabelsByUserIdRequest))
+			return srv.GetLabelsByUserId(ctx, req.(*v1.UserIdRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -208,7 +208,7 @@ func _BffContacts_GetBlockedUsers0_HTTP_Handler(srv BffContactsHTTPServer) func(
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.UsersReply)
+		reply := out.(*UsersReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -242,8 +242,8 @@ type BffContactsHTTPClient interface {
 	CreateContact(ctx context.Context, req *v1.CreateContactRequest, opts ...http.CallOption) (rsp *ContactReply, err error)
 	CreateContacts(ctx context.Context, req *v1.CreateContactsRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeleteContact(ctx context.Context, req *v1.DeleteContactRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
-	GetBlockedUsers(ctx context.Context, req *v1.UserRequest, opts ...http.CallOption) (rsp *v1.UsersReply, err error)
-	GetLabelsByUserId(ctx context.Context, req *v1.GetLabelsByUserIdRequest, opts ...http.CallOption) (rsp *v1.GetLabelsByUserIdResponse, err error)
+	GetBlockedUsers(ctx context.Context, req *v1.UserRequest, opts ...http.CallOption) (rsp *UsersReply, err error)
+	GetLabelsByUserId(ctx context.Context, req *v1.UserIdRequest, opts ...http.CallOption) (rsp *v1.GetLabelsByUserIdResponse, err error)
 	ListContacts(ctx context.Context, req *v1.ListContactsRequest, opts ...http.CallOption) (rsp *ListContactsReply, err error)
 	UpdateContact(ctx context.Context, req *v1.UpdateContactRequest, opts ...http.CallOption) (rsp *v1.ContactReply, err error)
 	UpdateRelation(ctx context.Context, req *v1.RelationUserRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
@@ -296,8 +296,8 @@ func (c *BffContactsHTTPClientImpl) DeleteContact(ctx context.Context, in *v1.De
 	return &out, err
 }
 
-func (c *BffContactsHTTPClientImpl) GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...http.CallOption) (*v1.UsersReply, error) {
-	var out v1.UsersReply
+func (c *BffContactsHTTPClientImpl) GetBlockedUsers(ctx context.Context, in *v1.UserRequest, opts ...http.CallOption) (*UsersReply, error) {
+	var out UsersReply
 	pattern := "/v1/contacts/users/blocked/list"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffContactsGetBlockedUsers))
@@ -309,7 +309,7 @@ func (c *BffContactsHTTPClientImpl) GetBlockedUsers(ctx context.Context, in *v1.
 	return &out, err
 }
 
-func (c *BffContactsHTTPClientImpl) GetLabelsByUserId(ctx context.Context, in *v1.GetLabelsByUserIdRequest, opts ...http.CallOption) (*v1.GetLabelsByUserIdResponse, error) {
+func (c *BffContactsHTTPClientImpl) GetLabelsByUserId(ctx context.Context, in *v1.UserIdRequest, opts ...http.CallOption) (*v1.GetLabelsByUserIdResponse, error) {
 	var out v1.GetLabelsByUserIdResponse
 	pattern := "/v1/contacts/user/labels"
 	path := binding.EncodeURL(pattern, in, false)

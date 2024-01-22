@@ -1,0 +1,21 @@
+server:
+  http:
+    addr: 0.0.0.0:8000
+    timeout: 30s
+  grpc:
+    addr: 0.0.0.0:9000
+    timeout: 30s
+nats: nats://10.2.4.6:4222
+discovery:
+  iam: discovery:///iam
+  iam_timeout: 30s
+  media: discovery:///media
+  media_timeout: 30s
+  contacts: discovery:///contacts
+  contacts_timeout: 30s
+  chats: discovery:///chats
+  chats_timeout: 30s
+  notifications: discovery:///notifications
+  notifications_timeout: 30s
+  events: discovery:///events
+  events_timeout: 30s

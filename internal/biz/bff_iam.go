@@ -33,7 +33,7 @@ func NewBffIamUseCase(
 }
 
 func (uc *BffIamUseCase) getUserContactLabel(ctx context.Context, actorId int64, userId int64) (*v1.ContactForIam, error) {
-	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.GetLabelsByUserIdRequest{ActorId: actorId, UserId: userId})
+	labels, err := uc.contacts.GetLabelsByUserId(ctx, &contacts_v1.UserIdRequest{ActorId: actorId, UserId: userId})
 	if err != nil {
 		if contacts_v1.IsNotFound(err) {
 			return nil, nil

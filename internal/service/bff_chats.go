@@ -190,14 +190,34 @@ func (s *BffChatsService) UpdateGroupChat(ctx context.Context, req *chats_v1.Upd
 }
 
 func (s *BffChatsService) ListChatContacts(ctx context.Context, req *chats_v1.ChatListRequest) (*v1.ListChatContactsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	return s.uc.ListChatContacts(ctx, req)
 }
 func (s *BffChatsService) ListChatEvents(ctx context.Context, req *chats_v1.ChatListRequest) (*v1.ListChatEventsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	return s.uc.ListChatEvents(ctx, req)
 }
 func (s *BffChatsService) ListChatLinks(ctx context.Context, req *chats_v1.ChatListRequest) (*v1.ListChatLinksReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	return s.uc.ListChatLinks(ctx, req)
 }
 func (s *BffChatsService) ListChatLocations(ctx context.Context, req *chats_v1.ChatListRequest) (*chats_v1.ListChatLocationsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
 	return s.uc.ListChatLocations(ctx, req)
 }

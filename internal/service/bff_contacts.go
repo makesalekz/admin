@@ -83,7 +83,7 @@ func (s *BffContactsService) DeleteContact(ctx context.Context, req *contacts_v1
 	return contact, nil
 }
 
-func (s *BffContactsService) GetLabelsByUserId(ctx context.Context, req *contacts_v1.GetLabelsByUserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
+func (s *BffContactsService) GetLabelsByUserId(ctx context.Context, req *contacts_v1.UserIdRequest) (*contacts_v1.GetLabelsByUserIdResponse, error) {
 	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
 	if req.ActorId == 0 {
 		return nil, v1.ErrorUnauthorized("invalid token")
@@ -106,7 +106,7 @@ func (s *BffContactsService) UpdateContact(ctx context.Context, req *contacts_v1
 	return contactReply, nil
 }
 
-func (s *BffContactsService) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*contacts_v1.UsersReply, error) {
+func (s *BffContactsService) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*v1.UsersReply, error) {
 	req.UserId = s.jwt.GetUserIdFromContext(ctx)
 	if req.UserId == 0 {
 		return nil, v1.ErrorUnauthorized("invalid token")
