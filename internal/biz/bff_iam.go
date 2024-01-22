@@ -135,7 +135,7 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *v1.GetUserRequest
 }
 
 func (uc *BffIamUseCase) ListUsers(ctx context.Context, req *v1.ListUsersRequest) (*v1.ListUsersReply, error) {
-	users, err := uc.iam.ListUsers(ctx, v1ToIam(req))
+	users, err := uc.iam.ListUsers(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -192,17 +192,4 @@ func (uc *BffIamUseCase) GetSettings(ctx context.Context, req *utils_v1.ActorReq
 
 func (uc *BffIamUseCase) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequest) (*iam_v1.SettingsReply, error) {
 	return uc.iam.UpdateSettings(ctx, req)
-}
-
-func v1ToIam(req *v1.ListUsersRequest) *iam_v1.ListUsersRequest {
-	return &iam_v1.ListUsersRequest{
-		Ids:           req.Ids,
-		Phones:        req.Phones,
-		Emails:        req.Emails,
-		Search:        req.Search,
-		WithPrivacies: req.WithPrivacies,
-		WithVerified:  req.WithVerified,
-		Sort:          req.Sort,
-		Paginate:      req.Paginate,
-	}
 }

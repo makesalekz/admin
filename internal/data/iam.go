@@ -120,13 +120,13 @@ func (r *IamRemote) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFi
 	return user, nil
 }
 
-func (r *IamRemote) ListUsers(ctx context.Context, req *iam_v1.ListUsersRequest) (*iam_v1.UsersReply, error) {
+func (r *IamRemote) ListUsers(ctx context.Context, req *v1.ListUsersRequest) (*iam_v1.UsersReply, error) {
 	userClient, err := r.GetUsersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
 	}
 
-	users, err := userClient.ListUsers(ctx, req)
+	users, err := userClient.ListUsers(ctx, v1ToIam(req))
 	if err != nil {
 		return nil, err
 	}
@@ -258,4 +258,17 @@ func (r *IamRemote) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequ
 	}
 
 	return settingsReply, nil
+}
+
+func v1ToIam(req *v1.ListUsersRequest) *iam_v1.ListUsersRequest {
+	return &iam_v1.ListUsersRequest{
+		Ids:           req.Ids,
+		Phones:        req.Phones,
+		Emails:        req.Emails,
+		Search:        req.Search,
+		WithPrivacies: req.WithPrivacies,
+		WithVerified:  req.WithVerified,
+		Sort:          req.Sort,
+		Paginate:      req.Paginate,
+	}
 }

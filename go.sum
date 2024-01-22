@@ -328,7 +328,7 @@ gitlab.calendaria.team/services/contacts v1.3.1 h1:Wz+mHLLnORVc7BsqguEgO+XqutsUV
 gitlab.calendaria.team/services/contacts v1.3.1/go.mod h1:b62souPG+VAdGCvfAmvsIaCEkJEnGHOhkQD50IOk2oQ=
 gitlab.calendaria.team/services/events v0.3.1 h1:XLzVTRUrpI3DiHcBOaDy/jFeB9dS37hw0uuZw/ul9Ks=
 gitlab.calendaria.team/services/events v0.3.1/go.mod h1:YBbB2MoC2qkNEdU3hjdL54Jr7lV/I9u8tUiNii4pRm0=
-gitlab.calendaria.team/services/iam v1.4.0-dev h1:QrCdd1zSc4aeKrKCBoTak5+WAlxrxZ13gwEjemJLRMI=
+gitlab.calendaria.team/services/iam v1.4.0-dev h1:d0DyyAdxcEO+ZhoWFHy9KPxxYvDv5ZXdHavMbqmxmBM=
 gitlab.calendaria.team/services/iam v1.4.0-dev/go.mod h1:9O9rtut6rJ/Cw54uZCEl8LiP0D80A8iBwbaVUbDu3IA=
 gitlab.calendaria.team/services/media v1.1.0 h1:AhZ9nA40BsPJlfOTfyHBeFu9rslG4AvQvYeHVWlwHpQ=
 gitlab.calendaria.team/services/media v1.1.0/go.mod h1:7wC/hlCxX+uabKazK+RZ37B2H8txdur/7V9E0E0ds2k=
