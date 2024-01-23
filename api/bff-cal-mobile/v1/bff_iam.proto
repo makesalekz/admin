@@ -8,6 +8,7 @@ import "api/iam/v1/auth.proto";
 import "api/iam/v1/privacy.proto";
 import "api/iam/v1/settings.proto";
 import "api/iam/v1/users.proto";
+import "api/contacts/v1/models.proto";
 import "api/chats/v1/models.proto";
 import "api/utils/v1/models.proto";
 
@@ -57,7 +58,7 @@ service BffIam {
   // search goes by all fileds
   // t.m if you declare labels,emails,ids this method will return all
   // users that has these fields
-  rpc GetUsers(iam.v1.GetUsersRequest) returns (iam.v1.GetUsersReply) {
+  rpc ListUsers(ListUsersRequest) returns (ListUsersReply) {
     option (google.api.http) = {
       post: "/v1/users/list"
       body: "*"
@@ -127,6 +128,19 @@ message UserFullReply {
   optional chats.v1.Membership commonChat = 4;
 
   repeated iam.v1.TenantShort tenants = 5;
+}
+
+message ListUsersRequest {
+  int64 actorId = 10;
+  repeated int64 ids = 1;
+  bool withRelation = 5;
+  bool withPrivacies = 6;  // internal info
+  bool withVerified = 9;   // internal info
+}
+
+message ListUsersReply {
+  repeated iam.v1.UserShort users = 1;
+  repeated contacts.v1.Relation relations = 2;
 }
 
 message ContactForIam {
