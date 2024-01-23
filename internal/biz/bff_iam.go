@@ -10,6 +10,7 @@ import (
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"golang.org/x/exp/maps"
 )
 
 // BffUseCase is a Greeter usecase.
@@ -143,8 +144,13 @@ func (uc *BffIamUseCase) ListUsers(ctx context.Context, req *v1.ListUsersRequest
 		Users: users.Users,
 	}
 
+	usersIds := make(map[int64]struct{}, len(users.Users))
+	for _, user := range users.Users {
+		usersIds[user.Id] = struct{}{}
+	}
+
 	if req.WithRelation {
-		relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{ActorId: req.ActorId, UserIds: req.Ids})
+		relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{ActorId: req.ActorId, UserIds: maps.Keys(usersIds)})
 		if err != nil {
 			return nil, err
 		}
