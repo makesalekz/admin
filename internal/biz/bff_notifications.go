@@ -9,6 +9,7 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
+	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	notifications_v1 "gitlab.calendaria.team/services/notifications/api/notifications/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
@@ -17,6 +18,7 @@ type BffNotificationsUseCase struct {
 	notifications *data.NotificationsRemote
 	contacts      *data.ContactsRemote
 	events        *data.EventsRemote
+	iam           *data.IamRemote
 }
 
 // NewGreeterUsecase new a Greeter usecase.
@@ -24,12 +26,28 @@ func NewBffNotificaionsUseCase(
 	notifications *data.NotificationsRemote,
 	contacts *data.ContactsRemote,
 	events *data.EventsRemote,
+	iam *data.IamRemote,
 ) (*BffNotificationsUseCase, error) {
 	return &BffNotificationsUseCase{
 		notifications: notifications,
 		contacts:      contacts,
 		events:        events,
+		iam:           iam,
 	}, nil
+}
+
+func (uc *BffNotificationsUseCase) gatherUserIds(
+	events []*events_v1.Event,
+) []int64 {
+	userIds := make(map[int64]struct{})
+
+	for _, event := range events {
+		if event != nil {
+			userIds[event.OwnerId] = struct{}{}
+		}
+	}
+
+	return maps.Keys(userIds)
 }
 
 func (uc *BffNotificationsUseCase) ListNotifications(
@@ -67,10 +85,17 @@ func (uc *BffNotificationsUseCase) ListNotifications(
 		return nil, err
 	}
 
+	userIds := uc.gatherUserIds(replyEvents.Events)
+	replyUsers, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
+	if err != nil {
+		return nil, err
+	}
+
 	return &v1.ListNotificationsReply{
 		Notifications: notifications.Notifications,
 		Events:        replyEvents.Events,
 		Contacts:      replyContacts.Contacts,
+		Users:         replyUsers.Users,
 		Paginate:      notifications.Paginate,
 	}, nil
 }
