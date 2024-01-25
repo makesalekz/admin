@@ -83,22 +83,18 @@ func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v
 	if err != nil {
 		return nil, err
 	}
-
 	replyContact := &v1.ContactReply{
 		Contact: contact.Contact,
 	}
 
-	var userReply *iam_v1.UserReply
-
 	if contact.Contact.UserId != nil && *contact.Contact.UserId != 0 {
-		userReply, err = uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
-	}
+		userReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
+		if err != nil {
+			return replyContact, nil
+		}
 
-	if err != nil {
-		return replyContact, nil
+		replyContact.User = userReply.User
 	}
-
-	replyContact.User = userReply.User
 
 	return replyContact, nil
 }

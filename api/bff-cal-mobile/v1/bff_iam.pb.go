@@ -170,8 +170,8 @@ type ListUsersRequest struct {
 	ActorId       int64   `protobuf:"varint,10,opt,name=actorId,proto3" json:"actorId,omitempty"`
 	Ids           []int64 `protobuf:"varint,1,rep,packed,name=ids,proto3" json:"ids,omitempty"`
 	WithRelation  bool    `protobuf:"varint,5,opt,name=withRelation,proto3" json:"withRelation,omitempty"`
-	WithPrivacies bool    `protobuf:"varint,6,opt,name=withPrivacies,proto3" json:"withPrivacies,omitempty"`
-	WithVerified  bool    `protobuf:"varint,9,opt,name=withVerified,proto3" json:"withVerified,omitempty"`
+	WithPrivacies bool    `protobuf:"varint,6,opt,name=withPrivacies,proto3" json:"withPrivacies,omitempty"` // internal info
+	WithVerified  bool    `protobuf:"varint,9,opt,name=withVerified,proto3" json:"withVerified,omitempty"`   // internal info
 }
 
 func (x *ListUsersRequest) Reset() {

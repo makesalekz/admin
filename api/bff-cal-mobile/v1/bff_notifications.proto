@@ -8,6 +8,7 @@ import "api/notifications/v1/notifications.proto";
 import "api/notifications/v1/sender.proto";
 import "api/contacts/v1/models.proto";
 import "api/events/v1/models.proto";
+import "api/iam/v1/models.proto";
 import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1;bff_cal_mobile_v1";
@@ -54,5 +55,6 @@ message ListNotificationsReply {
   repeated notifications.v1.Notification notifications = 1;
   repeated contacts.v1.Contact contacts = 2;
   repeated events.v1.Event events = 3;
+  repeated iam.v1.UserShort users = 5;
   utils.v1.PaginateReply paginate = 4;
 }
