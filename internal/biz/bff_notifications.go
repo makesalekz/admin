@@ -49,7 +49,7 @@ func (uc *BffNotificationsUseCase) gatherUserIds(
 	}
 
 	for _, contact := range contacts {
-		if contact == nil || contact.UserId == nil || *contact.UserId != 0 {
+		if contact == nil || contact.UserId == nil || *contact.UserId == 0 {
 			continue
 		}
 
