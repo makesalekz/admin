@@ -38,6 +38,7 @@ func NewBffNotificaionsUseCase(
 
 func (uc *BffNotificationsUseCase) gatherUserIds(
 	events []*events_v1.Event,
+	contacts []*contacts_v1.Contact,
 ) []int64 {
 	userIds := make(map[int64]struct{})
 
@@ -45,6 +46,14 @@ func (uc *BffNotificationsUseCase) gatherUserIds(
 		if event != nil {
 			userIds[event.OwnerId] = struct{}{}
 		}
+	}
+
+	for _, contact := range contacts {
+		if contact == nil && contact.UserId != nil && *contact.UserId != 0 {
+			continue
+		}
+
+		userIds[*contact.UserId] = struct{}{}
 	}
 
 	return maps.Keys(userIds)
@@ -85,7 +94,7 @@ func (uc *BffNotificationsUseCase) ListNotifications(
 		return nil, err
 	}
 
-	userIds := uc.gatherUserIds(replyEvents.Events)
+	userIds := uc.gatherUserIds(replyEvents.Events, replyContacts.Contacts)
 	replyUsers, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
 	if err != nil {
 		return nil, err
