@@ -87,18 +87,16 @@ func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v
 		Contact: contact.Contact,
 	}
 
-	if contact.Contact.UserId == nil || *contact.Contact.UserId == 0 {
-		return replyContact, nil
-	}
+	if contact.Contact.UserId != nil && *contact.Contact.UserId != 0 {
+		userReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
+		if err != nil {
+			return replyContact, nil
+		}
 
-	userReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: *contact.Contact.UserId})
-	if err != nil {
-		return replyContact, nil
+		replyContact.User = userReply.User
 	}
-	replyContact.User = userReply.User
 
 	return replyContact, nil
-
 }
 
 func (uc *BffContactsUseCase) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*v1.UsersReply, error) {
