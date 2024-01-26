@@ -596,7 +596,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.InviteMembersReply'
     /v1/chats/{chatId}/members/list:
         post:
             tags:
@@ -2132,6 +2132,16 @@ components:
                     type: string
                 actorId:
                     type: string
+        chats.v1.InviteMembersReply:
+            type: object
+            properties:
+                privateUsers:
+                    type: array
+                    items:
+                        type: string
+                blockedCount:
+                    type: integer
+                    format: int32
         chats.v1.InviteMembersRequest:
             type: object
             properties:

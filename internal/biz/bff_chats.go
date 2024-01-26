@@ -769,7 +769,7 @@ func (uc *BffChatsUseCase) ChangeMemberAutosave(ctx context.Context, req *chats_
 	return uc.chats.ChangeMemberAutosave(ctx, req)
 }
 
-func (uc *BffChatsUseCase) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*utils_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*chats_v1.InviteMembersReply, error) {
 	return uc.chats.InviteMembers(ctx, req)
 }
 

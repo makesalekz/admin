@@ -70,7 +70,7 @@ type BffChatsClient interface {
 	ListAttachments(ctx context.Context, in *v1.ListAttachmentsRequest, opts ...grpc.CallOption) (*ListAttachmentsReply, error)
 	ListDirectChatLinks(ctx context.Context, in *DirectChatListLinksRequest, opts ...grpc.CallOption) (*ListChatLinksReply, error)
 	ListDirectChatAttachments(ctx context.Context, in *DirectChatListAttachmentsRequest, opts ...grpc.CallOption) (*ListAttachmentsReply, error)
-	InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v1.InviteMembersReply, error)
 	ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*ListMembersReply, error)
 	JoinChat(ctx context.Context, in *v1.ChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	KickMember(ctx context.Context, in *v1.ChatMemberRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -234,8 +234,8 @@ func (c *bffChatsClient) ListDirectChatAttachments(ctx context.Context, in *Dire
 	return out, nil
 }
 
-func (c *bffChatsClient) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
-	out := new(v11.EmptyReply)
+func (c *bffChatsClient) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v1.InviteMembersReply, error) {
+	out := new(v1.InviteMembersReply)
 	err := c.cc.Invoke(ctx, BffChats_InviteMembers_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -345,7 +345,7 @@ type BffChatsServer interface {
 	ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*ListAttachmentsReply, error)
 	ListDirectChatLinks(context.Context, *DirectChatListLinksRequest) (*ListChatLinksReply, error)
 	ListDirectChatAttachments(context.Context, *DirectChatListAttachmentsRequest) (*ListAttachmentsReply, error)
-	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error)
+	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v1.InviteMembersReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error)
 	JoinChat(context.Context, *v1.ChatRequest) (*v11.EmptyReply, error)
 	KickMember(context.Context, *v1.ChatMemberRequest) (*v11.EmptyReply, error)
@@ -410,7 +410,7 @@ func (UnimplementedBffChatsServer) ListDirectChatLinks(context.Context, *DirectC
 func (UnimplementedBffChatsServer) ListDirectChatAttachments(context.Context, *DirectChatListAttachmentsRequest) (*ListAttachmentsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListDirectChatAttachments not implemented")
 }
-func (UnimplementedBffChatsServer) InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error) {
+func (UnimplementedBffChatsServer) InviteMembers(context.Context, *v1.InviteMembersRequest) (*v1.InviteMembersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method InviteMembers not implemented")
 }
 func (UnimplementedBffChatsServer) ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error) {

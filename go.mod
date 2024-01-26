@@ -8,7 +8,7 @@ require (
 	github.com/go-kratos/kratos/v2 v2.7.2
 	github.com/google/wire v0.5.0
 	github.com/prometheus/client_golang v1.18.0
-	gitlab.calendaria.team/services/chats v0.3.5
+	gitlab.calendaria.team/services/chats v0.3.8
 	gitlab.calendaria.team/services/contacts v1.5.0
 	gitlab.calendaria.team/services/events v0.3.1
 	gitlab.calendaria.team/services/iam v1.4.0-dev2

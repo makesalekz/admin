@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package chats.v1;
 
-import "google/api/annotations.proto";
 import "api/utils/v1/models.proto";
 import "api/chats/v1/models.proto";
 
@@ -11,43 +10,13 @@ option java_multiple_files = true;
 option java_package = "chats.v1";
 
 service Members {
-  rpc InviteMembers(InviteMembersRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/members"
-      body: "*"
-    };
-  };
-  rpc ListMembers(ListMembersRequest) returns (ListMembersReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/members/list"
-      body: "*"
-    };
-  };
-  rpc JoinChat(ChatRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/join"
-      body: "*"
-    };
-  };
-  rpc KickMember(ChatMemberRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/member/kick"
-      body: "*"
-    };
-  };
-  rpc ChangeMemberRole(ChangeMemberRoleRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      put: "/v1/chats/{chatId}/member/role"
-      body: "*"
-    };
-  };
+  rpc InviteMembers(InviteMembersRequest) returns (InviteMembersReply);
+  rpc ListMembers(ListMembersRequest) returns (ListMembersReply);
+  rpc JoinChat(ChatRequest) returns (utils.v1.EmptyReply);
+  rpc KickMember(ChatMemberRequest) returns (utils.v1.EmptyReply);
+  rpc ChangeMemberRole(ChangeMemberRoleRequest) returns (utils.v1.EmptyReply);
   rpc ChangeMemberAutosave(ChangeMemberAutosaveRequest)
-      returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      put: "/v1/chats/{chatId}/member/autosave"
-      body: "*"
-    };
-  };
+      returns (utils.v1.EmptyReply);
   rpc GetDirectChatMembership(DirectChatMembershipRequest)
       returns (MembershipReply);
 }
@@ -56,6 +25,11 @@ message InviteMembersRequest {
   int64 actorId = 1;
   int64 chatId = 2;
   repeated int64 members = 3;
+}
+
+message InviteMembersReply {
+  repeated int64 privateUsers = 1;
+  int32 blockedCount = 2;
 }
 
 message ListMembersRequest {

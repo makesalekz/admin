@@ -60,7 +60,7 @@ type BffChatsHTTPServer interface {
 	DoActionOnChat(context.Context, *v1.ChatActionRequest) (*v11.EmptyReply, error)
 	DoActionOnMessage(context.Context, *v1.MessageActionRequest) (*MessageReply, error)
 	GetChat(context.Context, *v1.ChatRequest) (*ChatReply, error)
-	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error)
+	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v1.InviteMembersReply, error)
 	JoinChat(context.Context, *v1.ChatRequest) (*v11.EmptyReply, error)
 	KickMember(context.Context, *v1.ChatMemberRequest) (*v11.EmptyReply, error)
 	ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*ListAttachmentsReply, error)
@@ -510,7 +510,7 @@ func _BffChats_InviteMembers0_HTTP_Handler(srv BffChatsHTTPServer) func(ctx http
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.EmptyReply)
+		reply := out.(*v1.InviteMembersReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -749,7 +749,7 @@ type BffChatsHTTPClient interface {
 	DoActionOnChat(ctx context.Context, req *v1.ChatActionRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DoActionOnMessage(ctx context.Context, req *v1.MessageActionRequest, opts ...http.CallOption) (rsp *MessageReply, err error)
 	GetChat(ctx context.Context, req *v1.ChatRequest, opts ...http.CallOption) (rsp *ChatReply, err error)
-	InviteMembers(ctx context.Context, req *v1.InviteMembersRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
+	InviteMembers(ctx context.Context, req *v1.InviteMembersRequest, opts ...http.CallOption) (rsp *v1.InviteMembersReply, err error)
 	JoinChat(ctx context.Context, req *v1.ChatRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	KickMember(ctx context.Context, req *v1.ChatMemberRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	ListAttachments(ctx context.Context, req *v1.ListAttachmentsRequest, opts ...http.CallOption) (rsp *ListAttachmentsReply, err error)
@@ -917,8 +917,8 @@ func (c *BffChatsHTTPClientImpl) GetChat(ctx context.Context, in *v1.ChatRequest
 	return &out, err
 }
 
-func (c *BffChatsHTTPClientImpl) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
-	var out v11.EmptyReply
+func (c *BffChatsHTTPClientImpl) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...http.CallOption) (*v1.InviteMembersReply, error) {
+	var out v1.InviteMembersReply
 	pattern := "/v1/chats/{chatId}/members"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffChatsInviteMembers))

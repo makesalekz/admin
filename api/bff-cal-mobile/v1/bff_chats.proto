@@ -120,7 +120,7 @@ service BffChats {
     };
   };
   rpc InviteMembers(chats.v1.InviteMembersRequest)
-      returns (utils.v1.EmptyReply) {
+      returns (chats.v1.InviteMembersReply) {
     option (google.api.http) = {
       post: "/v1/chats/{chatId}/members"
       body: "*"

@@ -260,7 +260,7 @@ func (r *ChatsRemote) ListAttachments(ctx context.Context, req *chats_v1.ListAtt
 	return replyMembers, nil
 }
 
-func (r *ChatsRemote) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*utils_v1.EmptyReply, error) {
+func (r *ChatsRemote) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*chats_v1.InviteMembersReply, error) {
 	membersClient, err := r.GetMembersClient(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to chats: %s", err.Error())
