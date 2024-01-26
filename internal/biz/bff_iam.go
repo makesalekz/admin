@@ -200,6 +200,10 @@ func (uc *BffIamUseCase) UpdateSettings(ctx context.Context, req *iam_v1.Setting
 	return uc.iam.UpdateSettings(ctx, req)
 }
 
+func (uc *BffIamUseCase) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
+	return uc.iam.GetUser(ctx, req)
+}
+
 func v1ToIam(req *v1.ListUsersRequest) *iam_v1.GetUsersRequest {
 	return &iam_v1.GetUsersRequest{
 		ActorId:       req.ActorId,

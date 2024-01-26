@@ -21,30 +21,32 @@ import (
 const _ = grpc.SupportPackageIsVersion7
 
 const (
-	BffChats_CreateDirectChat_FullMethodName     = "/bff_cal_mobile.v1.BffChats/CreateDirectChat"
-	BffChats_CreateGroupChat_FullMethodName      = "/bff_cal_mobile.v1.BffChats/CreateGroupChat"
-	BffChats_UpdateGroupChat_FullMethodName      = "/bff_cal_mobile.v1.BffChats/UpdateGroupChat"
-	BffChats_GetChat_FullMethodName              = "/bff_cal_mobile.v1.BffChats/GetChat"
-	BffChats_ClearChat_FullMethodName            = "/bff_cal_mobile.v1.BffChats/ClearChat"
-	BffChats_DeleteChat_FullMethodName           = "/bff_cal_mobile.v1.BffChats/DeleteChat"
-	BffChats_DoActionOnChat_FullMethodName       = "/bff_cal_mobile.v1.BffChats/DoActionOnChat"
-	BffChats_ListChats_FullMethodName            = "/bff_cal_mobile.v1.BffChats/ListChats"
-	BffChats_ListChatLocations_FullMethodName    = "/bff_cal_mobile.v1.BffChats/ListChatLocations"
-	BffChats_ListChatLinks_FullMethodName        = "/bff_cal_mobile.v1.BffChats/ListChatLinks"
-	BffChats_ListChatEvents_FullMethodName       = "/bff_cal_mobile.v1.BffChats/ListChatEvents"
-	BffChats_ListChatContacts_FullMethodName     = "/bff_cal_mobile.v1.BffChats/ListChatContacts"
-	BffChats_DeleteAttachment_FullMethodName     = "/bff_cal_mobile.v1.BffChats/DeleteAttachment"
-	BffChats_ListAttachments_FullMethodName      = "/bff_cal_mobile.v1.BffChats/ListAttachments"
-	BffChats_InviteMembers_FullMethodName        = "/bff_cal_mobile.v1.BffChats/InviteMembers"
-	BffChats_ListMembers_FullMethodName          = "/bff_cal_mobile.v1.BffChats/ListMembers"
-	BffChats_JoinChat_FullMethodName             = "/bff_cal_mobile.v1.BffChats/JoinChat"
-	BffChats_KickMember_FullMethodName           = "/bff_cal_mobile.v1.BffChats/KickMember"
-	BffChats_ChangeMemberRole_FullMethodName     = "/bff_cal_mobile.v1.BffChats/ChangeMemberRole"
-	BffChats_ChangeMemberAutosave_FullMethodName = "/bff_cal_mobile.v1.BffChats/ChangeMemberAutosave"
-	BffChats_SendMessage_FullMethodName          = "/bff_cal_mobile.v1.BffChats/SendMessage"
-	BffChats_ListMessages_FullMethodName         = "/bff_cal_mobile.v1.BffChats/ListMessages"
-	BffChats_DeleteMessage_FullMethodName        = "/bff_cal_mobile.v1.BffChats/DeleteMessage"
-	BffChats_DoActionOnMessage_FullMethodName    = "/bff_cal_mobile.v1.BffChats/DoActionOnMessage"
+	BffChats_CreateDirectChat_FullMethodName          = "/bff_cal_mobile.v1.BffChats/CreateDirectChat"
+	BffChats_CreateGroupChat_FullMethodName           = "/bff_cal_mobile.v1.BffChats/CreateGroupChat"
+	BffChats_UpdateGroupChat_FullMethodName           = "/bff_cal_mobile.v1.BffChats/UpdateGroupChat"
+	BffChats_GetChat_FullMethodName                   = "/bff_cal_mobile.v1.BffChats/GetChat"
+	BffChats_ClearChat_FullMethodName                 = "/bff_cal_mobile.v1.BffChats/ClearChat"
+	BffChats_DeleteChat_FullMethodName                = "/bff_cal_mobile.v1.BffChats/DeleteChat"
+	BffChats_DoActionOnChat_FullMethodName            = "/bff_cal_mobile.v1.BffChats/DoActionOnChat"
+	BffChats_ListChats_FullMethodName                 = "/bff_cal_mobile.v1.BffChats/ListChats"
+	BffChats_ListChatLocations_FullMethodName         = "/bff_cal_mobile.v1.BffChats/ListChatLocations"
+	BffChats_ListChatLinks_FullMethodName             = "/bff_cal_mobile.v1.BffChats/ListChatLinks"
+	BffChats_ListChatEvents_FullMethodName            = "/bff_cal_mobile.v1.BffChats/ListChatEvents"
+	BffChats_ListChatContacts_FullMethodName          = "/bff_cal_mobile.v1.BffChats/ListChatContacts"
+	BffChats_DeleteAttachment_FullMethodName          = "/bff_cal_mobile.v1.BffChats/DeleteAttachment"
+	BffChats_ListAttachments_FullMethodName           = "/bff_cal_mobile.v1.BffChats/ListAttachments"
+	BffChats_ListDirectChatLinks_FullMethodName       = "/bff_cal_mobile.v1.BffChats/ListDirectChatLinks"
+	BffChats_ListDirectChatAttachments_FullMethodName = "/bff_cal_mobile.v1.BffChats/ListDirectChatAttachments"
+	BffChats_InviteMembers_FullMethodName             = "/bff_cal_mobile.v1.BffChats/InviteMembers"
+	BffChats_ListMembers_FullMethodName               = "/bff_cal_mobile.v1.BffChats/ListMembers"
+	BffChats_JoinChat_FullMethodName                  = "/bff_cal_mobile.v1.BffChats/JoinChat"
+	BffChats_KickMember_FullMethodName                = "/bff_cal_mobile.v1.BffChats/KickMember"
+	BffChats_ChangeMemberRole_FullMethodName          = "/bff_cal_mobile.v1.BffChats/ChangeMemberRole"
+	BffChats_ChangeMemberAutosave_FullMethodName      = "/bff_cal_mobile.v1.BffChats/ChangeMemberAutosave"
+	BffChats_SendMessage_FullMethodName               = "/bff_cal_mobile.v1.BffChats/SendMessage"
+	BffChats_ListMessages_FullMethodName              = "/bff_cal_mobile.v1.BffChats/ListMessages"
+	BffChats_DeleteMessage_FullMethodName             = "/bff_cal_mobile.v1.BffChats/DeleteMessage"
+	BffChats_DoActionOnMessage_FullMethodName         = "/bff_cal_mobile.v1.BffChats/DoActionOnMessage"
 )
 
 // BffChatsClient is the client API for BffChats service.
@@ -66,6 +68,8 @@ type BffChatsClient interface {
 	ListChatContacts(ctx context.Context, in *v1.ChatListRequest, opts ...grpc.CallOption) (*ListChatContactsReply, error)
 	DeleteAttachment(ctx context.Context, in *v1.DeleteAttachmentRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	ListAttachments(ctx context.Context, in *v1.ListAttachmentsRequest, opts ...grpc.CallOption) (*ListAttachmentsReply, error)
+	ListDirectChatLinks(ctx context.Context, in *DirectChatListLinksRequest, opts ...grpc.CallOption) (*ListChatLinksReply, error)
+	ListDirectChatAttachments(ctx context.Context, in *DirectChatListAttachmentsRequest, opts ...grpc.CallOption) (*ListAttachmentsReply, error)
 	InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*ListMembersReply, error)
 	JoinChat(ctx context.Context, in *v1.ChatRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -212,6 +216,24 @@ func (c *bffChatsClient) ListAttachments(ctx context.Context, in *v1.ListAttachm
 	return out, nil
 }
 
+func (c *bffChatsClient) ListDirectChatLinks(ctx context.Context, in *DirectChatListLinksRequest, opts ...grpc.CallOption) (*ListChatLinksReply, error) {
+	out := new(ListChatLinksReply)
+	err := c.cc.Invoke(ctx, BffChats_ListDirectChatLinks_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *bffChatsClient) ListDirectChatAttachments(ctx context.Context, in *DirectChatListAttachmentsRequest, opts ...grpc.CallOption) (*ListAttachmentsReply, error) {
+	out := new(ListAttachmentsReply)
+	err := c.cc.Invoke(ctx, BffChats_ListDirectChatAttachments_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *bffChatsClient) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
 	out := new(v11.EmptyReply)
 	err := c.cc.Invoke(ctx, BffChats_InviteMembers_FullMethodName, in, out, opts...)
@@ -321,6 +343,8 @@ type BffChatsServer interface {
 	ListChatContacts(context.Context, *v1.ChatListRequest) (*ListChatContactsReply, error)
 	DeleteAttachment(context.Context, *v1.DeleteAttachmentRequest) (*v11.EmptyReply, error)
 	ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*ListAttachmentsReply, error)
+	ListDirectChatLinks(context.Context, *DirectChatListLinksRequest) (*ListChatLinksReply, error)
+	ListDirectChatAttachments(context.Context, *DirectChatListAttachmentsRequest) (*ListAttachmentsReply, error)
 	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error)
 	JoinChat(context.Context, *v1.ChatRequest) (*v11.EmptyReply, error)
@@ -379,6 +403,12 @@ func (UnimplementedBffChatsServer) DeleteAttachment(context.Context, *v1.DeleteA
 }
 func (UnimplementedBffChatsServer) ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*ListAttachmentsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListAttachments not implemented")
+}
+func (UnimplementedBffChatsServer) ListDirectChatLinks(context.Context, *DirectChatListLinksRequest) (*ListChatLinksReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDirectChatLinks not implemented")
+}
+func (UnimplementedBffChatsServer) ListDirectChatAttachments(context.Context, *DirectChatListAttachmentsRequest) (*ListAttachmentsReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method ListDirectChatAttachments not implemented")
 }
 func (UnimplementedBffChatsServer) InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method InviteMembers not implemented")
@@ -675,6 +705,42 @@ func _BffChats_ListAttachments_Handler(srv interface{}, ctx context.Context, dec
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BffChats_ListDirectChatLinks_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DirectChatListLinksRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BffChatsServer).ListDirectChatLinks(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BffChats_ListDirectChatLinks_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BffChatsServer).ListDirectChatLinks(ctx, req.(*DirectChatListLinksRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _BffChats_ListDirectChatAttachments_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(DirectChatListAttachmentsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BffChatsServer).ListDirectChatAttachments(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BffChats_ListDirectChatAttachments_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BffChatsServer).ListDirectChatAttachments(ctx, req.(*DirectChatListAttachmentsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BffChats_InviteMembers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v1.InviteMembersRequest)
 	if err := dec(in); err != nil {
@@ -917,6 +983,14 @@ var BffChats_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListAttachments",
 			Handler:    _BffChats_ListAttachments_Handler,
+		},
+		{
+			MethodName: "ListDirectChatLinks",
+			Handler:    _BffChats_ListDirectChatLinks_Handler,
+		},
+		{
+			MethodName: "ListDirectChatAttachments",
+			Handler:    _BffChats_ListDirectChatAttachments_Handler,
 		},
 		{
 			MethodName: "InviteMembers",

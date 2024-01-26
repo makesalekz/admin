@@ -105,6 +105,20 @@ service BffChats {
       body: "*"
     };
   };
+  rpc ListDirectChatLinks(DirectChatListLinksRequest)
+      returns (ListChatLinksReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/user/{userId}/links"
+      body: "*"
+    };
+  };
+  rpc ListDirectChatAttachments(DirectChatListAttachmentsRequest)
+      returns (ListAttachmentsReply) {
+    option (google.api.http) = {
+      post: "/v1/chats/user/{userId}/attachments"
+      body: "*"
+    };
+  };
   rpc InviteMembers(chats.v1.InviteMembersRequest)
       returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
@@ -167,6 +181,19 @@ service BffChats {
       body: "*"
     };
   };
+}
+
+message DirectChatListAttachmentsRequest {
+  int64 actorId = 3;
+  int64 userId = 1;
+  repeated string types = 4;
+  utils.v1.PaginateRequest paginate = 2;
+}
+
+message DirectChatListLinksRequest {
+  int64 actorId = 3;
+  int64 userId = 1;
+  utils.v1.PaginateRequest paginate = 2;
 }
 
 message ListChatsReply {

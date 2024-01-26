@@ -176,3 +176,12 @@ func (s *BffIamService) UpdateSettings(ctx context.Context, req *iam_v1.Settings
 
 	return settings, nil
 }
+
+func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
+	user, err := s.uc.GetUser(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return user, nil
+}
