@@ -190,6 +190,54 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/bff_cal_mobile.v1.MessageReply'
+    /v1/chats/user/{userId}/attachments:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListDirectChatAttachments
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.DirectChatListAttachmentsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListAttachmentsReply'
+    /v1/chats/user/{userId}/links:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListDirectChatLinks
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.DirectChatListLinksRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListChatLinksReply'
     /v1/chats/{chatId}:
         get:
             tags:
@@ -1601,10 +1649,6 @@ paths:
                   required: true
                   schema:
                     type: string
-                - name: actorId
-                  in: query
-                  schema:
-                    type: string
             responses:
                 "200":
                     description: OK
@@ -1669,6 +1713,28 @@ components:
                     $ref: '#/components/schemas/contacts.v1.Contact'
                 user:
                     $ref: '#/components/schemas/iam.v1.UserShort'
+        bff_cal_mobile.v1.DirectChatListAttachmentsRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                userId:
+                    type: string
+                types:
+                    type: array
+                    items:
+                        type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        bff_cal_mobile.v1.DirectChatListLinksRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                userId:
+                    type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         bff_cal_mobile.v1.EventReply:
             type: object
             properties:

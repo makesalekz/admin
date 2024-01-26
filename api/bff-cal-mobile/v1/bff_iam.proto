@@ -50,7 +50,7 @@ service BffIam {
   };
   // GetUser
   // get single user
-  rpc GetUser(GetUserRequest) returns (iam.v1.UserReply) {
+  rpc GetUser(iam.v1.GetUserRequest) returns (iam.v1.UserReply) {
     option (google.api.http) = {
       get: "/v1/users/{userId}"
     };
