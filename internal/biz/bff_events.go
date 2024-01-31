@@ -34,7 +34,7 @@ func NewBffEventsUseCase(
 
 func (uc *BffEventsUseCase) CreateEvent(ctx context.Context, req *events_v1.CreateEventRequest) (*v1.EventReply, error) {
 	ownerReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{
-		UserId: req.ActorId,
+		UserId: GetActorId(ctx),
 	})
 	if err != nil {
 		return nil, err

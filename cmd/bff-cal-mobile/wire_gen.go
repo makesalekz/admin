@@ -75,7 +75,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	eventsRemote, err := data.NewEventsRemote(dialerDialer, bootstrap)
+	eventsRemote, err := data.NewEventsRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -88,7 +88,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffEventsService := service.NewBffEventsService(jwtProcessor, bffEventsUseCase)
+	bffEventsService := service.NewBffEventsService(bffEventsUseCase, errorHelper)
 	bffChatsUseCase, err := biz.NewBffChatsUseCase(logger, chatsRemote, iamRemote, eventsRemote, contactsRemote)
 	if err != nil {
 		return nil, nil, err
