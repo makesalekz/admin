@@ -15,7 +15,6 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/server"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
 	"gitlab.calendaria.team/services/utils/v1/config"
-	"gitlab.calendaria.team/services/utils/v1/dialer"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
@@ -35,11 +34,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	dialerDialer, err := dialer.NewDialer(configConfig, jwtProcessor)
-	if err != nil {
-		return nil, nil, err
-	}
-	mediaRemote, err := data.NewMediaRemote(dialerDialer, bootstrap)
+	mediaRemote, err := data.NewMediaRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -47,7 +42,8 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffMediaService := service.NewBffMediaService(jwtProcessor, bffMediaUseCase)
+	errorHelper := service.NewErrorHelper(logger)
+	bffMediaService := service.NewBffMediaService(bffMediaUseCase, errorHelper)
 	iamRemote, err := data.NewIamRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
@@ -64,14 +60,13 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	errorHelper := service.NewErrorHelper(logger)
 	bffIamService := service.NewBffIamService(bffIamUseCase, errorHelper)
 	bffContactsUseCase, err := biz.NewBffContactsUseCase(iamRemote, contactsRemote)
 	if err != nil {
 		return nil, nil, err
 	}
 	bffContactsService := service.NewBffContactservice(bffContactsUseCase, errorHelper)
-	notificationsRemote, err := data.NewNotificationsRemote(dialerDialer, bootstrap)
+	notificationsRemote, err := data.NewNotificationsRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -83,7 +78,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffNotificationsService := service.NewBffNotificationsService(bffNotificationsUseCase, jwtProcessor)
+	bffNotificationsService := service.NewBffNotificationsService(bffNotificationsUseCase, errorHelper)
 	bffEventsUseCase, err := biz.NewBffEventsUseCase(logger, iamRemote, eventsRemote)
 	if err != nil {
 		return nil, nil, err
