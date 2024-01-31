@@ -10,6 +10,7 @@ import (
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"golang.org/x/exp/maps"
 )
 
 // BffUseCase is a Greeter usecase.
@@ -134,8 +135,29 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *v1.GetUserRequest
 	return replyUser, nil
 }
 
-func (uc *BffIamUseCase) GetUser(ctx context.Context, req *v1.GetUserRequest) (*iam_v1.UserReply, error) {
-	return uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.UserId})
+func (uc *BffIamUseCase) ListUsers(ctx context.Context, req *v1.ListUsersRequest) (*v1.ListUsersReply, error) {
+	users, err := uc.iam.GetUsers(ctx, v1ToIam(req))
+	if err != nil {
+		return nil, err
+	}
+	reply := &v1.ListUsersReply{
+		Users: users.Users,
+	}
+
+	usersIds := make(map[int64]struct{}, len(users.Users))
+	for _, user := range users.Users {
+		usersIds[user.Id] = struct{}{}
+	}
+
+	if req.WithRelation {
+		relations, err := uc.contacts.GetRelations(ctx, &contacts_v1.GetRelationsRequest{ActorId: req.ActorId, UserIds: maps.Keys(usersIds)})
+		if err != nil {
+			return nil, err
+		}
+		reply.Relations = relations.Relations
+	}
+
+	return reply, nil
 }
 
 func (uc *BffIamUseCase) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) error {
@@ -144,10 +166,6 @@ func (uc *BffIamUseCase) DeleteOwnProfile(ctx context.Context, req *utils_v1.Act
 
 func (uc *BffIamUseCase) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
 	return uc.iam.GetOwnProfile(ctx, req)
-}
-
-func (uc *BffIamUseCase) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {
-	return uc.iam.GetUsers(ctx, req)
 }
 
 func (uc *BffIamUseCase) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnProfileRequest) (*iam_v1.UserFullReply, error) {
@@ -180,4 +198,18 @@ func (uc *BffIamUseCase) GetSettings(ctx context.Context, req *utils_v1.ActorReq
 
 func (uc *BffIamUseCase) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequest) (*iam_v1.SettingsReply, error) {
 	return uc.iam.UpdateSettings(ctx, req)
+}
+
+func (uc *BffIamUseCase) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
+	return uc.iam.GetUser(ctx, req)
+}
+
+func v1ToIam(req *v1.ListUsersRequest) *iam_v1.GetUsersRequest {
+	return &iam_v1.GetUsersRequest{
+		ActorId:       req.ActorId,
+		Ids:           req.Ids,
+		WithRelation:  req.WithRelation,
+		WithPrivacies: req.WithPrivacies,
+		WithVerified:  req.WithVerified,
+	}
 }

@@ -2,7 +2,6 @@ syntax = "proto3";
 
 package chats.v1;
 
-import "google/api/annotations.proto";
 import "api/utils/v1/models.proto";
 import "api/chats/v1/models.proto";
 import "api/iam/v1/models.proto";
@@ -14,78 +13,20 @@ option java_multiple_files = true;
 option java_package = "chats.v1";
 
 service Chats {
-  rpc CreateDirectChat(CreateDirectChatRequest) returns (ChatReply) {
-    option (google.api.http) = {
-      post: "/v1/chats"
-      body: "*"
-    };
-  };
-  rpc CreateGroupChat(CreateGroupChatRequest) returns (ChatReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/group"
-      body: "*"
-    };
-  };
+  rpc CreateDirectChat(CreateDirectChatRequest) returns (ChatReply);
+  rpc CreateGroupChat(CreateGroupChatRequest) returns (ChatReply);
   rpc CreateEventChat(CreateEventChatRequest) returns (ChatReply);
-  rpc UpdateGroupChat(UpdateGroupChatRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      put: "/v1/chats/{chatId}"
-      body: "*"
-    };
-  };
-  rpc GetChat(ChatRequest) returns (ChatReply) {
-    option (google.api.http) = {
-      get: "/v1/chats/{chatId}"
-    };
-  };
-  rpc ClearChat(ClearChatRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/clear"
-      body: "*"
-    };
-  };
-  rpc DeleteChat(DeleteChatRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      delete: "/v1/chats/{chatId}"
-    };
-  };
-  rpc DoActionOnChat(ChatActionRequest) returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      put: "/v1/chats/{chatId}/action"
-      body: "*"
-    };
-  };
-  rpc ListChats(ListChatsRequest) returns (ListChatsReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/list"
-      body: "*"
-    };
-  };
+  rpc UpdateGroupChat(UpdateGroupChatRequest) returns (utils.v1.EmptyReply);
+  rpc GetChat(ChatRequest) returns (ChatReply);
+  rpc ClearChat(ClearChatRequest) returns (utils.v1.EmptyReply);
+  rpc DeleteChat(DeleteChatRequest) returns (utils.v1.EmptyReply);
+  rpc DoActionOnChat(ChatActionRequest) returns (utils.v1.EmptyReply);
+  rpc ListChats(ListChatsRequest) returns (ListChatsReply);
   // Lists where mentioned in the chat messages (not in the chat details itself)
-  rpc ListChatLocations(ChatListRequest) returns (ListChatLocationsReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/locations"
-      body: "*"
-    };
-  };
-  rpc ListChatLinks(ChatListRequest) returns (ListChatLinksReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/links"
-      body: "*"
-    };
-  };
-  rpc ListChatEvents(ChatListRequest) returns (ListChatEventsReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/events"
-      body: "*"
-    };
-  };
-  rpc ListChatContacts(ChatListRequest) returns (ListChatContactsReply) {
-    option (google.api.http) = {
-      post: "/v1/chats/{chatId}/contacts"
-      body: "*"
-    };
-  };
+  rpc ListChatLocations(ChatListRequest) returns (ListChatLocationsReply);
+  rpc ListChatLinks(ChatListRequest) returns (ListChatLinksReply);
+  rpc ListChatEvents(ChatListRequest) returns (ListChatEventsReply);
+  rpc ListChatContacts(ChatListRequest) returns (ListChatContactsReply);
 }
 
 message CreateDirectChatRequest {

@@ -41,6 +41,8 @@ const OperationBffChatsListChatEvents = "/bff_cal_mobile.v1.BffChats/ListChatEve
 const OperationBffChatsListChatLinks = "/bff_cal_mobile.v1.BffChats/ListChatLinks"
 const OperationBffChatsListChatLocations = "/bff_cal_mobile.v1.BffChats/ListChatLocations"
 const OperationBffChatsListChats = "/bff_cal_mobile.v1.BffChats/ListChats"
+const OperationBffChatsListDirectChatAttachments = "/bff_cal_mobile.v1.BffChats/ListDirectChatAttachments"
+const OperationBffChatsListDirectChatLinks = "/bff_cal_mobile.v1.BffChats/ListDirectChatLinks"
 const OperationBffChatsListMembers = "/bff_cal_mobile.v1.BffChats/ListMembers"
 const OperationBffChatsListMessages = "/bff_cal_mobile.v1.BffChats/ListMessages"
 const OperationBffChatsSendMessage = "/bff_cal_mobile.v1.BffChats/SendMessage"
@@ -58,7 +60,7 @@ type BffChatsHTTPServer interface {
 	DoActionOnChat(context.Context, *v1.ChatActionRequest) (*v11.EmptyReply, error)
 	DoActionOnMessage(context.Context, *v1.MessageActionRequest) (*MessageReply, error)
 	GetChat(context.Context, *v1.ChatRequest) (*ChatReply, error)
-	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v11.EmptyReply, error)
+	InviteMembers(context.Context, *v1.InviteMembersRequest) (*v1.InviteMembersReply, error)
 	JoinChat(context.Context, *v1.ChatRequest) (*v11.EmptyReply, error)
 	KickMember(context.Context, *v1.ChatMemberRequest) (*v11.EmptyReply, error)
 	ListAttachments(context.Context, *v1.ListAttachmentsRequest) (*ListAttachmentsReply, error)
@@ -68,6 +70,8 @@ type BffChatsHTTPServer interface {
 	// ListChatLocations Lists where mentioned in the chat messages (not in the chat details itself)
 	ListChatLocations(context.Context, *v1.ChatListRequest) (*v1.ListChatLocationsReply, error)
 	ListChats(context.Context, *v1.ListChatsRequest) (*ListChatsReply, error)
+	ListDirectChatAttachments(context.Context, *DirectChatListAttachmentsRequest) (*ListAttachmentsReply, error)
+	ListDirectChatLinks(context.Context, *DirectChatListLinksRequest) (*ListChatLinksReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error)
 	ListMessages(context.Context, *v1.ListMessagesRequest) (*ListMessagesReply, error)
 	SendMessage(context.Context, *v1.SendMessageRequest) (*MessageReply, error)
@@ -90,6 +94,8 @@ func RegisterBffChatsHTTPServer(s *http.Server, srv BffChatsHTTPServer) {
 	r.POST("/v1/chats/{chatId}/contacts", _BffChats_ListChatContacts0_HTTP_Handler(srv))
 	r.DELETE("/v1/chats/attachments/{attachmentId}", _BffChats_DeleteAttachment0_HTTP_Handler(srv))
 	r.POST("/v1/chats/{chatId}/attachments", _BffChats_ListAttachments0_HTTP_Handler(srv))
+	r.POST("/v1/chats/user/{userId}/links", _BffChats_ListDirectChatLinks0_HTTP_Handler(srv))
+	r.POST("/v1/chats/user/{userId}/attachments", _BffChats_ListDirectChatAttachments0_HTTP_Handler(srv))
 	r.POST("/v1/chats/{chatId}/members", _BffChats_InviteMembers0_HTTP_Handler(srv))
 	r.POST("/v1/chats/{chatId}/members/list", _BffChats_ListMembers0_HTTP_Handler(srv))
 	r.POST("/v1/chats/{chatId}/join", _BffChats_JoinChat0_HTTP_Handler(srv))
@@ -434,6 +440,56 @@ func _BffChats_ListAttachments0_HTTP_Handler(srv BffChatsHTTPServer) func(ctx ht
 	}
 }
 
+func _BffChats_ListDirectChatLinks0_HTTP_Handler(srv BffChatsHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DirectChatListLinksRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBffChatsListDirectChatLinks)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDirectChatLinks(ctx, req.(*DirectChatListLinksRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListChatLinksReply)
+		return ctx.Result(200, reply)
+	}
+}
+
+func _BffChats_ListDirectChatAttachments0_HTTP_Handler(srv BffChatsHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in DirectChatListAttachmentsRequest
+		if err := ctx.Bind(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBffChatsListDirectChatAttachments)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.ListDirectChatAttachments(ctx, req.(*DirectChatListAttachmentsRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*ListAttachmentsReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BffChats_InviteMembers0_HTTP_Handler(srv BffChatsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.InviteMembersRequest
@@ -454,7 +510,7 @@ func _BffChats_InviteMembers0_HTTP_Handler(srv BffChatsHTTPServer) func(ctx http
 		if err != nil {
 			return err
 		}
-		reply := out.(*v11.EmptyReply)
+		reply := out.(*v1.InviteMembersReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -693,7 +749,7 @@ type BffChatsHTTPClient interface {
 	DoActionOnChat(ctx context.Context, req *v1.ChatActionRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DoActionOnMessage(ctx context.Context, req *v1.MessageActionRequest, opts ...http.CallOption) (rsp *MessageReply, err error)
 	GetChat(ctx context.Context, req *v1.ChatRequest, opts ...http.CallOption) (rsp *ChatReply, err error)
-	InviteMembers(ctx context.Context, req *v1.InviteMembersRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
+	InviteMembers(ctx context.Context, req *v1.InviteMembersRequest, opts ...http.CallOption) (rsp *v1.InviteMembersReply, err error)
 	JoinChat(ctx context.Context, req *v1.ChatRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	KickMember(ctx context.Context, req *v1.ChatMemberRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	ListAttachments(ctx context.Context, req *v1.ListAttachmentsRequest, opts ...http.CallOption) (rsp *ListAttachmentsReply, err error)
@@ -702,6 +758,8 @@ type BffChatsHTTPClient interface {
 	ListChatLinks(ctx context.Context, req *v1.ChatListRequest, opts ...http.CallOption) (rsp *ListChatLinksReply, err error)
 	ListChatLocations(ctx context.Context, req *v1.ChatListRequest, opts ...http.CallOption) (rsp *v1.ListChatLocationsReply, err error)
 	ListChats(ctx context.Context, req *v1.ListChatsRequest, opts ...http.CallOption) (rsp *ListChatsReply, err error)
+	ListDirectChatAttachments(ctx context.Context, req *DirectChatListAttachmentsRequest, opts ...http.CallOption) (rsp *ListAttachmentsReply, err error)
+	ListDirectChatLinks(ctx context.Context, req *DirectChatListLinksRequest, opts ...http.CallOption) (rsp *ListChatLinksReply, err error)
 	ListMembers(ctx context.Context, req *v1.ListMembersRequest, opts ...http.CallOption) (rsp *ListMembersReply, err error)
 	ListMessages(ctx context.Context, req *v1.ListMessagesRequest, opts ...http.CallOption) (rsp *ListMessagesReply, err error)
 	SendMessage(ctx context.Context, req *v1.SendMessageRequest, opts ...http.CallOption) (rsp *MessageReply, err error)
@@ -859,8 +917,8 @@ func (c *BffChatsHTTPClientImpl) GetChat(ctx context.Context, in *v1.ChatRequest
 	return &out, err
 }
 
-func (c *BffChatsHTTPClientImpl) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
-	var out v11.EmptyReply
+func (c *BffChatsHTTPClientImpl) InviteMembers(ctx context.Context, in *v1.InviteMembersRequest, opts ...http.CallOption) (*v1.InviteMembersReply, error) {
+	var out v1.InviteMembersReply
 	pattern := "/v1/chats/{chatId}/members"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffChatsInviteMembers))
@@ -968,6 +1026,32 @@ func (c *BffChatsHTTPClientImpl) ListChats(ctx context.Context, in *v1.ListChats
 	pattern := "/v1/chats/list"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffChatsListChats))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, err
+}
+
+func (c *BffChatsHTTPClientImpl) ListDirectChatAttachments(ctx context.Context, in *DirectChatListAttachmentsRequest, opts ...http.CallOption) (*ListAttachmentsReply, error) {
+	var out ListAttachmentsReply
+	pattern := "/v1/chats/user/{userId}/attachments"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationBffChatsListDirectChatAttachments))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, err
+}
+
+func (c *BffChatsHTTPClientImpl) ListDirectChatLinks(ctx context.Context, in *DirectChatListLinksRequest, opts ...http.CallOption) (*ListChatLinksReply, error) {
+	var out ListChatLinksReply
+	pattern := "/v1/chats/user/{userId}/links"
+	path := binding.EncodeURL(pattern, in, false)
+	opts = append(opts, http.Operation(OperationBffChatsListDirectChatLinks))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {

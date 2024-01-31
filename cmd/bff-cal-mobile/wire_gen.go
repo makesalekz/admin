@@ -79,7 +79,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffNotificationsUseCase, err := biz.NewBffNotificaionsUseCase(notificationsRemote, contactsRemote, eventsRemote)
+	bffNotificationsUseCase, err := biz.NewBffNotificaionsUseCase(notificationsRemote, contactsRemote, eventsRemote, iamRemote)
 	if err != nil {
 		return nil, nil, err
 	}

@@ -190,6 +190,54 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/bff_cal_mobile.v1.MessageReply'
+    /v1/chats/user/{userId}/attachments:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListDirectChatAttachments
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.DirectChatListAttachmentsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListAttachmentsReply'
+    /v1/chats/user/{userId}/links:
+        post:
+            tags:
+                - BffChats
+            operationId: BffChats_ListDirectChatLinks
+            parameters:
+                - name: userId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.DirectChatListLinksRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListChatLinksReply'
     /v1/chats/{chatId}:
         get:
             tags:
@@ -548,7 +596,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+                                $ref: '#/components/schemas/chats.v1.InviteMembersReply'
     /v1/chats/{chatId}/members/list:
         post:
             tags:
@@ -1430,12 +1478,12 @@ paths:
                 search goes by all fileds
                  t.m if you declare labels,emails,ids this method will return all
                  users that has these fields
-            operationId: BffIam_GetUsers
+            operationId: BffIam_ListUsers
             requestBody:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/iam.v1.GetUsersRequest'
+                            $ref: '#/components/schemas/bff_cal_mobile.v1.ListUsersRequest'
                 required: true
             responses:
                 "200":
@@ -1443,7 +1491,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/iam.v1.GetUsersReply'
+                                $ref: '#/components/schemas/bff_cal_mobile.v1.ListUsersReply'
     /v1/users/me:
         get:
             tags:
@@ -1601,10 +1649,6 @@ paths:
                   required: true
                   schema:
                     type: string
-                - name: actorId
-                  in: query
-                  schema:
-                    type: string
             responses:
                 "200":
                     description: OK
@@ -1669,6 +1713,28 @@ components:
                     $ref: '#/components/schemas/contacts.v1.Contact'
                 user:
                     $ref: '#/components/schemas/iam.v1.UserShort'
+        bff_cal_mobile.v1.DirectChatListAttachmentsRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                userId:
+                    type: string
+                types:
+                    type: array
+                    items:
+                        type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        bff_cal_mobile.v1.DirectChatListLinksRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                userId:
+                    type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         bff_cal_mobile.v1.EventReply:
             type: object
             properties:
@@ -1850,8 +1916,38 @@ components:
                     type: array
                     items:
                         $ref: '#/components/schemas/events.v1.Event'
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_cal_mobile.v1.ListUsersReply:
+            type: object
+            properties:
+                users:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/iam.v1.UserShort'
+                relations:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/contacts.v1.Relation'
+        bff_cal_mobile.v1.ListUsersRequest:
+            type: object
+            properties:
+                actorId:
+                    type: string
+                ids:
+                    type: array
+                    items:
+                        type: string
+                withRelation:
+                    type: boolean
+                withPrivacies:
+                    type: boolean
+                withVerified:
+                    type: boolean
         bff_cal_mobile.v1.MessageReply:
             type: object
             properties:
@@ -2036,6 +2132,16 @@ components:
                     type: string
                 actorId:
                     type: string
+        chats.v1.InviteMembersReply:
+            type: object
+            properties:
+                privateUsers:
+                    type: array
+                    items:
+                        type: string
+                blockedCount:
+                    type: integer
+                    format: int32
         chats.v1.InviteMembersRequest:
             type: object
             properties:
@@ -2403,6 +2509,17 @@ components:
             description: |-
                 PaginationRequest: set both FromId and FromLabel
                  \t use returned ToId and ToLabel in next request to get next page
+        contacts.v1.Relation:
+            type: object
+            properties:
+                userId:
+                    type: string
+                isMuted:
+                    type: boolean
+                isBlocked:
+                    type: boolean
+                isExistInContacts:
+                    type: boolean
         contacts.v1.RelationUserRequest:
             type: object
             properties:
@@ -2820,44 +2937,6 @@ components:
             properties:
                 phone:
                     type: string
-        iam.v1.GetUsersReply:
-            type: object
-            properties:
-                users:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/iam.v1.UserShort'
-        iam.v1.GetUsersRequest:
-            type: object
-            properties:
-                actorId:
-                    type: string
-                    description: TODO. Deprecated. Marked for deletion
-                ids:
-                    type: array
-                    items:
-                        type: string
-                phones:
-                    type: array
-                    items:
-                        type: string
-                emails:
-                    type: array
-                    items:
-                        type: string
-                search:
-                    type: string
-                withRelation:
-                    type: boolean
-                    description: TODO. Deprecated. Marked for deletion
-                withPrivacies:
-                    type: boolean
-                withVerified:
-                    type: boolean
-                sort:
-                    $ref: '#/components/schemas/utils.v1.SortRequest'
-                paginate:
-                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         iam.v1.PrivacyReply:
             type: object
             properties:
@@ -3148,13 +3227,6 @@ components:
                 page:
                     type: integer
                     format: int32
-        utils.v1.SortRequest:
-            type: object
-            properties:
-                field:
-                    type: string
-                descending:
-                    type: boolean
 tags:
     - name: BffChats
     - name: BffContacts

@@ -115,7 +115,7 @@ func (s *BffChatsService) GetChat(ctx context.Context, req *chats_v1.ChatRequest
 
 	return s.uc.GetChat(ctx, req)
 }
-func (s *BffChatsService) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*utils_v1.EmptyReply, error) {
+func (s *BffChatsService) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*chats_v1.InviteMembersReply, error) {
 	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
 	if req.ActorId == 0 {
 		return nil, v1.ErrorUnauthorized("invalid token")
@@ -220,4 +220,22 @@ func (s *BffChatsService) ListChatLocations(ctx context.Context, req *chats_v1.C
 	}
 
 	return s.uc.ListChatLocations(ctx, req)
+}
+
+func (s *BffChatsService) ListDirectChatAttachments(ctx context.Context, req *v1.DirectChatListAttachmentsRequest) (*v1.ListAttachmentsReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	return s.uc.ListDirectChatAttachments(ctx, req)
+}
+
+func (s *BffChatsService) ListDirectChatLinks(ctx context.Context, req *v1.DirectChatListLinksRequest) (*v1.ListChatLinksReply, error) {
+	req.ActorId = s.jwt.GetUserIdFromContext(ctx)
+	if req.ActorId == 0 {
+		return nil, v1.ErrorUnauthorized("invalid token")
+	}
+
+	return s.uc.ListDirectChatLinks(ctx, req)
 }

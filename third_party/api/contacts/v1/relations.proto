@@ -3,7 +3,6 @@ syntax = "proto3";
 package contacts.v1;
 
 import "api/contacts/v1/models.proto";
-import "api/iam/v1/models.proto";
 import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/contacts/api/contacts/v1;contacts_v1";
@@ -15,8 +14,6 @@ service Relations {
   rpc UpdateRelation(RelationUserRequest) returns (utils.v1.EmptyReply);
   rpc GetRelations(GetRelationsRequest) returns (UserRelationsReply);
   rpc GetIncomingRelations(GetRelationsRequest) returns (UserRelationsReply);
-
-  // TODO don't use users from reply, use userIds instead
   rpc GetBlockingUsers(UserRequest) returns (UsersReply);
 }
 
@@ -32,9 +29,6 @@ message UserRequest {
 
 message UsersReply {
   repeated int64 userIds = 1;
-
-  // DEPRECATED. Marked for removal. Breaks convention. Will be moved to Bff
-  repeated iam.v1.UserShort users = 2;
 }
 
 message GetRelationsRequest {

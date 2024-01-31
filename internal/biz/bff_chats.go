@@ -657,6 +657,94 @@ func (uc *BffChatsUseCase) DoActionOnMessage(ctx context.Context, req *chats_v1.
 	return messagesReply, nil
 }
 
+func (uc *BffChatsUseCase) ListDirectChatAttachments(ctx context.Context, req *v1.DirectChatListAttachmentsRequest) (*v1.ListAttachmentsReply, error) {
+	directChat, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{ActorId: req.ActorId, UserId: req.UserId})
+	if err != nil {
+		return nil, err
+	}
+
+	if directChat.Membership == nil || directChat.Membership.ChatId == 0 {
+		return nil, v1.ErrorInternal("can't get direct chat")
+	}
+
+	attachments, err := uc.ListAttachments(ctx, &chats_v1.ListAttachmentsRequest{
+		ActorId:  req.ActorId,
+		ChatId:   directChat.Membership.ChatId,
+		Types:    req.Types,
+		Paginate: req.Paginate,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	chatReply := &v1.ListAttachmentsReply{
+		Attachments: attachments.Attachments,
+		Members:     attachments.Members,
+		Paginate:    attachments.Paginate,
+	}
+
+	userIds := uc.gatherUserIds(
+		req.ActorId,
+		nil,
+		attachments.Attachments,
+		attachments.Members,
+		nil,
+		nil,
+	)
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
+	if err != nil {
+		uc.log.Error("can't get users, %s", err.Error())
+
+		return chatReply, nil
+	}
+	chatReply.Users = users.Users
+
+	return chatReply, nil
+}
+
+func (uc *BffChatsUseCase) ListDirectChatLinks(ctx context.Context, req *v1.DirectChatListLinksRequest) (*v1.ListChatLinksReply, error) {
+	directChat, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{ActorId: req.ActorId, UserId: req.UserId})
+	if err != nil {
+		return nil, err
+	}
+
+	if directChat.Membership == nil || directChat.Membership.ChatId == 0 {
+		return nil, v1.ErrorInternal("can't get direct chat")
+	}
+
+	links, err := uc.ListChatLinks(ctx, &chats_v1.ChatListRequest{
+		ActorId:  req.ActorId,
+		ChatId:   directChat.Membership.ChatId,
+		Paginate: req.Paginate,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	chatReply := &v1.ListChatLinksReply{
+		Links:    links.Links,
+		Paginate: links.Paginate,
+	}
+
+	userIds := uc.gatherUserIds(
+		req.ActorId,
+		nil,
+		nil,
+		nil,
+		links.Links,
+		nil,
+	)
+	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: userIds})
+	if err != nil {
+		uc.log.Error("can't get users, %s", err.Error())
+
+		return chatReply, nil
+	}
+	chatReply.Users = users.Users
+
+	return chatReply, nil
+}
+
 func (uc *BffChatsUseCase) ListChatLocations(ctx context.Context, req *chats_v1.ChatListRequest) (*chats_v1.ListChatLocationsReply, error) {
 	return uc.chats.ListChatLocations(ctx, req)
 }
@@ -681,7 +769,7 @@ func (uc *BffChatsUseCase) ChangeMemberAutosave(ctx context.Context, req *chats_
 	return uc.chats.ChangeMemberAutosave(ctx, req)
 }
 
-func (uc *BffChatsUseCase) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*utils_v1.EmptyReply, error) {
+func (uc *BffChatsUseCase) InviteMembers(ctx context.Context, req *chats_v1.InviteMembersRequest) (*chats_v1.InviteMembersReply, error) {
 	return uc.chats.InviteMembers(ctx, req)
 }
 

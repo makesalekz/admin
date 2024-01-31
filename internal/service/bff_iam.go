@@ -43,15 +43,6 @@ func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRe
 	return user, nil
 }
 
-func (s *BffIamService) GetUser(ctx context.Context, req *v1.GetUserRequest) (*iam_v1.UserReply, error) {
-	user, err := s.uc.GetUser(ctx, req)
-	if err != nil {
-		return nil, s.eh.wrapError(err)
-	}
-
-	return user, nil
-}
-
 func (s *BffIamService) GetUserFull(ctx context.Context, req *v1.GetUserRequest) (*v1.UserFullReply, error) {
 	user, err := s.uc.GetUserFull(ctx, req)
 	if err != nil {
@@ -61,8 +52,8 @@ func (s *BffIamService) GetUserFull(ctx context.Context, req *v1.GetUserRequest)
 	return user, nil
 }
 
-func (s *BffIamService) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.GetUsersReply, error) {
-	users, err := s.uc.GetUsers(ctx, req)
+func (s *BffIamService) ListUsers(ctx context.Context, req *v1.ListUsersRequest) (*v1.ListUsersReply, error) {
+	users, err := s.uc.ListUsers(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
 	}
@@ -136,4 +127,13 @@ func (s *BffIamService) UpdateSettings(ctx context.Context, req *iam_v1.Settings
 	}
 
 	return settings, nil
+}
+
+func (s *BffIamService) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
+	user, err := s.uc.GetUser(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return user, nil
 }
