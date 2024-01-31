@@ -4,7 +4,6 @@ import (
 	"context"
 	"sync"
 
-	"github.com/go-kratos/kratos/v2/log"
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
 	chats_v1 "gitlab.calendaria.team/services/chats/api/chats/v1"
@@ -12,6 +11,8 @@ import (
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+
+	"github.com/go-kratos/kratos/v2/log"
 	"golang.org/x/exp/maps"
 	"golang.org/x/exp/slices"
 )
@@ -245,7 +246,7 @@ func (uc *BffChatsUseCase) CreateDirectChat(ctx context.Context, req *chats_v1.C
 	chatReply.Chat = directChat.Chat
 
 	if directChat.Chat.CompanionId != nil {
-		contact, err := uc.contacts.GetContactsByUserId(ctx, &contacts_v1.UserIdRequest{ActorId: req.ActorId, UserId: *directChat.Chat.CompanionId})
+		contact, err := uc.contacts.GetContactsByUserId(ctx, &contacts_v1.UserIdRequest{ActorId: GetActorId(ctx), UserId: *directChat.Chat.CompanionId})
 		if err != nil {
 			uc.log.Error("can't get contacts, %s", err.Error())
 
@@ -260,7 +261,7 @@ func (uc *BffChatsUseCase) CreateDirectChat(ctx context.Context, req *chats_v1.C
 func (uc *BffChatsUseCase) CreateGroupChat(ctx context.Context, req *chats_v1.CreateGroupChatRequest) (*v1.ChatReply, error) {
 	chatReply := &v1.ChatReply{}
 
-	owner, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: req.ActorId})
+	owner, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{UserId: GetActorId(ctx)})
 	if err != nil {
 		return nil, chats_v1.ErrorServiceFailed("iam (get user): %s", err.Error())
 	}
@@ -291,8 +292,9 @@ func (uc *BffChatsUseCase) GetChat(ctx context.Context, req *chats_v1.ChatReques
 	}
 	chatReply.Events = events.Events
 
+	actorId := GetActorId(ctx)
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		actorId,
 		events.Events,
 		nil,
 		nil,
@@ -308,7 +310,7 @@ func (uc *BffChatsUseCase) GetChat(ctx context.Context, req *chats_v1.ChatReques
 	}
 	chatReply.Users = users.Users
 
-	contacts, err := uc.contacts.GetContactsByUserIds(ctx, &contacts_v1.UserIdsRequest{ActorId: req.ActorId, UserIds: userIds})
+	contacts, err := uc.contacts.GetContactsByUserIds(ctx, &contacts_v1.UserIdsRequest{ActorId: actorId, UserIds: userIds})
 	if err != nil {
 		return nil, err
 	}
@@ -347,8 +349,9 @@ func (uc *BffChatsUseCase) ListChats(ctx context.Context, req *chats_v1.ListChat
 	}
 	chatReply.Events = events.Events
 
+	actorId := GetActorId(ctx)
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		actorId,
 		events.Events,
 		nil,
 		nil,
@@ -364,7 +367,7 @@ func (uc *BffChatsUseCase) ListChats(ctx context.Context, req *chats_v1.ListChat
 	}
 	chatReply.Users = users.Users
 
-	contacts, err := uc.contacts.GetContactsByUserIds(ctx, &contacts_v1.UserIdsRequest{ActorId: req.ActorId, UserIds: userIds})
+	contacts, err := uc.contacts.GetContactsByUserIds(ctx, &contacts_v1.UserIdsRequest{ActorId: actorId, UserIds: userIds})
 	if err != nil {
 		return nil, err
 	}
@@ -395,7 +398,7 @@ func (uc *BffChatsUseCase) ListChatLinks(ctx context.Context, req *chats_v1.Chat
 	}
 
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		GetActorId(ctx),
 		nil,
 		nil,
 		nil,
@@ -429,7 +432,7 @@ func (uc *BffChatsUseCase) ListChatEvents(ctx context.Context, req *chats_v1.Cha
 	chatReply.Events = events.Events
 
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		GetActorId(ctx),
 		events.Events,
 		nil,
 		nil,
@@ -463,7 +466,7 @@ func (uc *BffChatsUseCase) ListChatContacts(ctx context.Context, req *chats_v1.C
 	chatReply.Contacts = contacts.Contacts
 
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		GetActorId(ctx),
 		nil,
 		nil,
 		nil,
@@ -493,7 +496,7 @@ func (uc *BffChatsUseCase) ListAttachments(ctx context.Context, req *chats_v1.Li
 	}
 
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		GetActorId(ctx),
 		nil,
 		attachments.Attachments,
 		attachments.Members,
@@ -523,7 +526,7 @@ func (uc *BffChatsUseCase) ListMembers(ctx context.Context, req *chats_v1.ListMe
 	}
 
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		GetActorId(ctx),
 		nil,
 		nil,
 		members.Members,
@@ -565,7 +568,7 @@ func (uc *BffChatsUseCase) SendMessage(ctx context.Context, req *chats_v1.SendMe
 	}
 	messageReply.Message = message.Message
 
-	userIds := uc.gatherMessagesUserIds(req.ActorId, message.Message)
+	userIds := uc.gatherMessagesUserIds(GetActorId(ctx), message.Message)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 	if err != nil {
 		uc.log.Error("can't get users, %s", err.Error())
@@ -593,7 +596,7 @@ func (uc *BffChatsUseCase) ListMessages(ctx context.Context, req *chats_v1.ListM
 	go func() {
 		defer wg.Done()
 
-		userIds := uc.gatherMessagesUserIds(req.ActorId, messages.Messages...)
+		userIds := uc.gatherMessagesUserIds(GetActorId(ctx), messages.Messages...)
 		users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 		if err != nil {
 			uc.log.Error("can't get users, %s", err.Error())
@@ -645,7 +648,7 @@ func (uc *BffChatsUseCase) DoActionOnMessage(ctx context.Context, req *chats_v1.
 		Message: message.Message,
 	}
 
-	userIds := uc.gatherMessagesUserIds(req.ActorId, message.Message)
+	userIds := uc.gatherMessagesUserIds(GetActorId(ctx), message.Message)
 	users, err := uc.iam.GetUsers(ctx, &iam_v1.GetUsersRequest{Ids: maps.Keys(userIds)})
 	if err != nil {
 		uc.log.Error("can't get users, %s", err.Error())
@@ -658,7 +661,8 @@ func (uc *BffChatsUseCase) DoActionOnMessage(ctx context.Context, req *chats_v1.
 }
 
 func (uc *BffChatsUseCase) ListDirectChatAttachments(ctx context.Context, req *v1.DirectChatListAttachmentsRequest) (*v1.ListAttachmentsReply, error) {
-	directChat, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{ActorId: req.ActorId, UserId: req.UserId})
+	actorId := GetActorId(ctx)
+	directChat, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{ActorId: actorId, UserId: req.UserId})
 	if err != nil {
 		return nil, err
 	}
@@ -668,7 +672,7 @@ func (uc *BffChatsUseCase) ListDirectChatAttachments(ctx context.Context, req *v
 	}
 
 	attachments, err := uc.ListAttachments(ctx, &chats_v1.ListAttachmentsRequest{
-		ActorId:  req.ActorId,
+		ActorId:  actorId,
 		ChatId:   directChat.Membership.ChatId,
 		Types:    req.Types,
 		Paginate: req.Paginate,
@@ -684,7 +688,7 @@ func (uc *BffChatsUseCase) ListDirectChatAttachments(ctx context.Context, req *v
 	}
 
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		actorId,
 		nil,
 		attachments.Attachments,
 		attachments.Members,
@@ -703,7 +707,8 @@ func (uc *BffChatsUseCase) ListDirectChatAttachments(ctx context.Context, req *v
 }
 
 func (uc *BffChatsUseCase) ListDirectChatLinks(ctx context.Context, req *v1.DirectChatListLinksRequest) (*v1.ListChatLinksReply, error) {
-	directChat, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{ActorId: req.ActorId, UserId: req.UserId})
+	actorId := GetActorId(ctx)
+	directChat, err := uc.chats.GetDirectChatMembership(ctx, &chats_v1.DirectChatMembershipRequest{ActorId: actorId, UserId: req.UserId})
 	if err != nil {
 		return nil, err
 	}
@@ -713,7 +718,7 @@ func (uc *BffChatsUseCase) ListDirectChatLinks(ctx context.Context, req *v1.Dire
 	}
 
 	links, err := uc.ListChatLinks(ctx, &chats_v1.ChatListRequest{
-		ActorId:  req.ActorId,
+		ActorId:  actorId,
 		ChatId:   directChat.Membership.ChatId,
 		Paginate: req.Paginate,
 	})
@@ -727,7 +732,7 @@ func (uc *BffChatsUseCase) ListDirectChatLinks(ctx context.Context, req *v1.Dire
 	}
 
 	userIds := uc.gatherUserIds(
-		req.ActorId,
+		actorId,
 		nil,
 		nil,
 		nil,

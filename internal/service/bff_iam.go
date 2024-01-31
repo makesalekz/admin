@@ -7,22 +7,22 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
-	"gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
 type BffIamService struct {
 	v1.UnimplementedBffIamServer
 
-	jwt *jwt.JwtProcessor
-	uc  *biz.BffIamUseCase
-	eh  *ErrorHelper
+	uc *biz.BffIamUseCase
+	eh *ErrorHelper
 }
 
-func NewBffIamService(jwt *jwt.JwtProcessor, uc *biz.BffIamUseCase, eh *ErrorHelper) *BffIamService {
+func NewBffIamService(
+	uc *biz.BffIamUseCase,
+	eh *ErrorHelper,
+) *BffIamService {
 	return &BffIamService{
-		jwt: jwt,
-		uc:  uc,
-		eh:  eh,
+		uc: uc,
+		eh: eh,
 	}
 }
 
