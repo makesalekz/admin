@@ -8,6 +8,7 @@ import (
 	contacts_v1 "gitlab.calendaria.team/services/contacts/api/contacts/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"gitlab.calendaria.team/services/utils/v2/auth"
 )
 
 type BffContactsUseCase struct {
@@ -100,7 +101,7 @@ func (uc *BffContactsUseCase) CreateContact(ctx context.Context, req *contacts_v
 }
 
 func (uc *BffContactsUseCase) GetBlockedUsers(ctx context.Context, req *contacts_v1.UserRequest) (*v1.UsersReply, error) {
-	req.UserId = GetActorId(ctx)
+	req.UserId = auth.GetActorIdFromContext(ctx)
 
 	reply, err := uc.contacts.GetBlockedUsers(ctx, req)
 	if err != nil {

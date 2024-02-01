@@ -6,7 +6,6 @@ import (
 	"net/http"
 
 	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
@@ -17,7 +16,6 @@ import (
 	"github.com/gabriel-vasile/mimetype"
 	prom "github.com/go-kratos/kratos/contrib/metrics/prometheus/v2"
 	"github.com/go-kratos/kratos/v2/errors"
-	"github.com/go-kratos/kratos/v2/middleware"
 	"github.com/go-kratos/kratos/v2/middleware/metadata"
 	"github.com/go-kratos/kratos/v2/middleware/recovery"
 	"github.com/go-kratos/kratos/v2/middleware/selector"
@@ -78,11 +76,10 @@ func NewHTTPServer(
 			metadata.Server(),
 			selector.Server(
 				auth.Server(jwtp),
-				authorized(jwtp),
+				auth.BffMetaServer(jwtp),
 			).
 				Match(NewWhiteListMatcher()).
 				Build(),
-			auth.BffMetaServer(jwtp),
 			metrics.Server(
 				metrics.WithSeconds(prom.NewHistogram(_metricSeconds)),
 				metrics.WithRequests(prom.NewCounter(_metricRequests)),
@@ -144,17 +141,4 @@ func registerTechRoutes(s *khttp.Server) {
 	prometheus.MustRegister(_metricSeconds, _metricRequests, _activeRequests)
 
 	s.Handle("/metrics", promhttp.Handler())
-}
-
-func authorized(jwtp *jwt.JwtProcessor) middleware.Middleware {
-	return func(handler middleware.Handler) middleware.Handler {
-		return func(ctx context.Context, req interface{}) (reply interface{}, err error) {
-			actorId := jwtp.GetUserIdFromContext(ctx)
-			if actorId == 0 {
-				return nil, v1.ErrorUnauthorized("unauthorized")
-			}
-
-			return handler(biz.NewActorContext(ctx, actorId), req)
-		}
-	}
 }
