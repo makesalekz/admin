@@ -5,6 +5,14 @@ import (
 	"io"
 	"net/http"
 
+	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
+	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
+	"gitlab.calendaria.team/services/utils/v1/jwt"
+	metrics "gitlab.calendaria.team/services/utils/v1/middlewares/metrics"
+	auth "gitlab.calendaria.team/services/utils/v2/middlewares/auth"
+
 	"github.com/gabriel-vasile/mimetype"
 	prom "github.com/go-kratos/kratos/contrib/metrics/prometheus/v2"
 	"github.com/go-kratos/kratos/v2/errors"
@@ -14,13 +22,6 @@ import (
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
-	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
-	"gitlab.calendaria.team/services/utils/v1/jwt"
-	auth "gitlab.calendaria.team/services/utils/v1/middlewares/auth"
-	metrics "gitlab.calendaria.team/services/utils/v1/middlewares/metrics"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 )
 
@@ -50,7 +51,7 @@ func NewWhiteListMatcher() selector.MatchFunc {
 	whiteList := make(map[string]struct{})
 	whiteList["/bff_cal_mobile.v1.BffIam/AuthByPhone"] = struct{}{}
 	whiteList["/bff_cal_mobile.v1.BffIam/AuthByCode"] = struct{}{}
-	return func(ctx context.Context, operation string) bool {
+	return func(_ context.Context, operation string) bool {
 		if _, ok := whiteList[operation]; ok {
 			return false
 		}
@@ -75,6 +76,7 @@ func NewHTTPServer(
 			metadata.Server(),
 			selector.Server(
 				auth.Server(jwtp),
+				auth.BffMetaServer(jwtp),
 			).
 				Match(NewWhiteListMatcher()).
 				Build(),

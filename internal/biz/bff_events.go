@@ -8,6 +8,7 @@ import (
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"gitlab.calendaria.team/services/utils/v2/auth"
 
 	"github.com/go-kratos/kratos/v2/log"
 	"golang.org/x/exp/maps"
@@ -34,7 +35,7 @@ func NewBffEventsUseCase(
 
 func (uc *BffEventsUseCase) CreateEvent(ctx context.Context, req *events_v1.CreateEventRequest) (*v1.EventReply, error) {
 	ownerReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{
-		UserId: req.ActorId,
+		UserId: auth.GetActorIdFromContext(ctx),
 	})
 	if err != nil {
 		return nil, err

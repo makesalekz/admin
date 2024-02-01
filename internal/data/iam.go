@@ -7,53 +7,70 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
-	"gitlab.calendaria.team/services/utils/v1/dialer"
+	"gitlab.calendaria.team/services/utils/v1/config"
+	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
+	"gitlab.calendaria.team/services/utils/v2/dialer"
 )
 
 type IamRemote struct {
 	dialer *dialer.Dialer
-	conf   *conf.Bootstrap
 }
 
-func NewIamRemote(dialer *dialer.Dialer, conf *conf.Bootstrap) (*IamRemote, error) {
+func NewIamRemote(
+	conf *conf.Bootstrap,
+	c *config.Config,
+	jwt *jwtp.JwtProcessor,
+) (*IamRemote, error) {
+	dialer, err := dialer.NewServiceDialer(c, jwt, "iam", conf.Discovery.Iam)
+	if err != nil {
+		return nil, err
+	}
+
 	return &IamRemote{
 		dialer: dialer,
-		conf:   conf,
 	}, nil
 }
 
-func (r *IamRemote) GetUsersClient(ctx context.Context) (iam_v1.UsersClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewUsersClient).
-		SetEndpoint(r.conf.Discovery.Iam).
-		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *IamRemote) getUsersClient(ctx context.Context) (iam_v1.UsersClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+	}
+
+	return iam_v1.NewUsersClient(conn), nil
 }
 
-func (r *IamRemote) GetAuthClient(ctx context.Context) (iam_v1.AuthClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewAuthClient).
-		SetEndpoint(r.conf.Discovery.Iam).
-		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *IamRemote) getAuthClient(ctx context.Context) (iam_v1.AuthClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+	}
+
+	return iam_v1.NewAuthClient(conn), nil
 }
 
-func (r *IamRemote) GetSettingsClient(ctx context.Context) (iam_v1.SettingsClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewSettingsClient).
-		SetEndpoint(r.conf.Discovery.Iam).
-		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *IamRemote) getSettingsClient(ctx context.Context) (iam_v1.SettingsClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+	}
+
+	return iam_v1.NewSettingsClient(conn), nil
 }
 
-func (r *IamRemote) GetPrivacyClient(ctx context.Context) (iam_v1.PrivacyClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, iam_v1.NewPrivacyClient).
-		SetEndpoint(r.conf.Discovery.Iam).
-		SetTimeout(r.conf.Discovery.IamTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *IamRemote) getPrivacyClient(ctx context.Context) (iam_v1.PrivacyClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+	}
+
+	return iam_v1.NewPrivacyClient(conn), nil
 }
 
 func (r *IamRemote) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) error {
-	userClient, err := r.GetUsersClient(ctx)
+	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
-		return v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return err
 	}
 
 	_, err = userClient.DeleteOwnProfile(ctx, req)
@@ -65,9 +82,9 @@ func (r *IamRemote) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorReq
 }
 
 func (r *IamRemote) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
-	userClient, err := r.GetUsersClient(ctx)
+	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	user, err := userClient.GetOwnProfile(ctx, req)
@@ -79,9 +96,9 @@ func (r *IamRemote) GetOwnProfile(ctx context.Context, req *utils_v1.ActorReques
 }
 
 func (r *IamRemote) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserReply, error) {
-	userClient, err := r.GetUsersClient(ctx)
+	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	user, err := userClient.GetUser(ctx, req)
@@ -93,9 +110,9 @@ func (r *IamRemote) GetUser(ctx context.Context, req *iam_v1.GetUserRequest) (*i
 }
 
 func (r *IamRemote) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserFullReply, error) {
-	userClient, err := r.GetUsersClient(ctx)
+	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	user, err := userClient.GetUserFull(ctx, req)
@@ -107,9 +124,9 @@ func (r *IamRemote) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest)
 }
 
 func (r *IamRemote) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFilterRequest) (*iam_v1.UserReply, error) {
-	userClient, err := r.GetUsersClient(ctx)
+	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	user, err := userClient.GetUserByFilter(ctx, req)
@@ -121,9 +138,9 @@ func (r *IamRemote) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFi
 }
 
 func (r *IamRemote) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.UsersReply, error) {
-	userClient, err := r.GetUsersClient(ctx)
+	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	users, err := userClient.GetUsers(ctx, req)
@@ -135,9 +152,9 @@ func (r *IamRemote) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (
 }
 
 func (r *IamRemote) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnProfileRequest) (*iam_v1.UserFullReply, error) {
-	userClient, err := r.GetUsersClient(ctx)
+	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	user, err := userClient.UpdateOwnProfile(ctx, req)
@@ -149,9 +166,9 @@ func (r *IamRemote) UpdateOwnProfile(ctx context.Context, req *iam_v1.UpdateOwnP
 }
 
 func (r *IamRemote) AuthByCode(ctx context.Context, req *iam_v1.AuthByCodeRequest) (*iam_v1.TokenReply, error) {
-	authCient, err := r.GetAuthClient(ctx)
+	authCient, err := r.getAuthClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	token, err := authCient.AuthByCode(ctx, req)
@@ -163,9 +180,9 @@ func (r *IamRemote) AuthByCode(ctx context.Context, req *iam_v1.AuthByCodeReques
 }
 
 func (r *IamRemote) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhoneRequest) (*iam_v1.AuthByPhoneReply, error) {
-	authCient, err := r.GetAuthClient(ctx)
+	authCient, err := r.getAuthClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	authReply, err := authCient.AuthByPhone(ctx, req)
@@ -177,9 +194,9 @@ func (r *IamRemote) AuthByPhone(ctx context.Context, req *iam_v1.AuthByPhoneRequ
 }
 
 func (r *IamRemote) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest) (*iam_v1.TokenReply, error) {
-	authCient, err := r.GetAuthClient(ctx)
+	authCient, err := r.getAuthClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	authReply, err := authCient.RefreshToken(ctx, req)
@@ -191,9 +208,9 @@ func (r *IamRemote) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest)
 }
 
 func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.PrivacyReply, error) {
-	privacyClient, err := r.GetPrivacyClient(ctx)
+	privacyClient, err := r.getPrivacyClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	privacies, err := privacyClient.GetPrivacy(ctx, req)
@@ -205,9 +222,9 @@ func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.ActorRequest) 
 }
 
 func (r *IamRemote) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyRequest) (*iam_v1.PrivacyReply, error) {
-	privacyClient, err := r.GetPrivacyClient(ctx)
+	privacyClient, err := r.getPrivacyClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	privaciesReply, err := privacyClient.UpdatePrivacy(ctx, req)
@@ -219,9 +236,9 @@ func (r *IamRemote) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyReques
 }
 
 func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.SettingsReply, error) {
-	settingsClient, err := r.GetSettingsClient(ctx)
+	settingsClient, err := r.getSettingsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	settings, err := settingsClient.GetSettings(ctx, req)
@@ -233,9 +250,9 @@ func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.ActorRequest)
 }
 
 func (r *IamRemote) UpdateSettings(ctx context.Context, req *iam_v1.SettingsRequest) (*iam_v1.SettingsReply, error) {
-	settingsClient, err := r.GetSettingsClient(ctx)
+	settingsClient, err := r.getSettingsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to iam: %s", err.Error())
+		return nil, err
 	}
 
 	settingsReply, err := settingsClient.UpdateSettings(ctx, req)

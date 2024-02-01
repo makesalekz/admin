@@ -7,53 +7,70 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
 	events_v1 "gitlab.calendaria.team/services/events/api/events/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
-	"gitlab.calendaria.team/services/utils/v1/dialer"
+	"gitlab.calendaria.team/services/utils/v1/config"
+	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
+	"gitlab.calendaria.team/services/utils/v2/dialer"
 )
 
 type EventsRemote struct {
 	dialer *dialer.Dialer
-	conf   *conf.Bootstrap
 }
 
-func NewEventsRemote(dialer *dialer.Dialer, conf *conf.Bootstrap) (*EventsRemote, error) {
+func NewEventsRemote(
+	conf *conf.Bootstrap,
+	c *config.Config,
+	jwt *jwtp.JwtProcessor,
+) (*EventsRemote, error) {
+	dialer, err := dialer.NewServiceDialer(c, jwt, "events", conf.Discovery.Events)
+	if err != nil {
+		return nil, err
+	}
+
 	return &EventsRemote{
 		dialer: dialer,
-		conf:   conf,
 	}, nil
 }
 
-func (r *EventsRemote) GetAttachmentsClient(ctx context.Context) (events_v1.AttachmentsClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, events_v1.NewAttachmentsClient).
-		SetEndpoint(r.conf.Discovery.Events).
-		SetTimeout(r.conf.Discovery.EventsTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *EventsRemote) getAttachmentsClient(ctx context.Context) (events_v1.AttachmentsClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to events: %s", err.Error())
+	}
+
+	return events_v1.NewAttachmentsClient(conn), nil
 }
 
-func (r *EventsRemote) GetEventsClient(ctx context.Context) (events_v1.EventsClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, events_v1.NewEventsClient).
-		SetEndpoint(r.conf.Discovery.Events).
-		SetTimeout(r.conf.Discovery.EventsTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *EventsRemote) getEventsClient(ctx context.Context) (events_v1.EventsClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to events: %s", err.Error())
+	}
+
+	return events_v1.NewEventsClient(conn), nil
 }
 
-func (r *EventsRemote) GetLinksClient(ctx context.Context) (events_v1.LinksClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, events_v1.NewLinksClient).
-		SetEndpoint(r.conf.Discovery.Events).
-		SetTimeout(r.conf.Discovery.EventsTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *EventsRemote) getLinksClient(ctx context.Context) (events_v1.LinksClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to events: %s", err.Error())
+	}
+
+	return events_v1.NewLinksClient(conn), nil
 }
 
-func (r *EventsRemote) GetMembersClient(ctx context.Context) (events_v1.MembersClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, events_v1.NewMembersClient).
-		SetEndpoint(r.conf.Discovery.Events).
-		SetTimeout(r.conf.Discovery.EventsTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *EventsRemote) getMembersClient(ctx context.Context) (events_v1.MembersClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to events: %s", err.Error())
+	}
+
+	return events_v1.NewMembersClient(conn), nil
 }
 
 func (r *EventsRemote) CreateEvent(ctx context.Context, req *events_v1.CreateEventRequest) (*events_v1.EventReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.CreateEvent(ctx, req)
@@ -65,9 +82,9 @@ func (r *EventsRemote) CreateEvent(ctx context.Context, req *events_v1.CreateEve
 }
 
 func (r *EventsRemote) UpdateEvent(ctx context.Context, req *events_v1.UpdateEventRequest) (*events_v1.EventReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.UpdateEvent(ctx, req)
@@ -79,9 +96,9 @@ func (r *EventsRemote) UpdateEvent(ctx context.Context, req *events_v1.UpdateEve
 }
 
 func (r *EventsRemote) DeleteEvent(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.DeleteEvent(ctx, req)
@@ -93,9 +110,9 @@ func (r *EventsRemote) DeleteEvent(ctx context.Context, req *events_v1.EventRequ
 }
 
 func (r *EventsRemote) DeleteEventCover(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.DeleteEventCover(ctx, req)
@@ -107,9 +124,9 @@ func (r *EventsRemote) DeleteEventCover(ctx context.Context, req *events_v1.Even
 }
 
 func (r *EventsRemote) GetEvent(ctx context.Context, req *events_v1.EventRequest) (*events_v1.EventReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.GetEvent(ctx, req)
@@ -121,9 +138,9 @@ func (r *EventsRemote) GetEvent(ctx context.Context, req *events_v1.EventRequest
 }
 
 func (r *EventsRemote) ListEvents(ctx context.Context, req *events_v1.ListEventsRequest) (*events_v1.ListEventsReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.ListEvents(ctx, req)
@@ -135,9 +152,9 @@ func (r *EventsRemote) ListEvents(ctx context.Context, req *events_v1.ListEvents
 }
 
 func (r *EventsRemote) CommonEvents(ctx context.Context, req *events_v1.CommonEventsRequest) (*events_v1.ListEventsReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.CommonEvents(ctx, req)
@@ -149,9 +166,9 @@ func (r *EventsRemote) CommonEvents(ctx context.Context, req *events_v1.CommonEv
 }
 
 func (r *EventsRemote) GetEvents(ctx context.Context, req *events_v1.GetEventsRequest) (*events_v1.GetEventsReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.GetEvents(ctx, req)
@@ -163,9 +180,9 @@ func (r *EventsRemote) GetEvents(ctx context.Context, req *events_v1.GetEventsRe
 }
 
 func (r *EventsRemote) CreateAttachments(ctx context.Context, req *events_v1.CreateAttachmentsRequest) (*events_v1.AttachmentsReply, error) {
-	client, err := r.GetAttachmentsClient(ctx)
+	client, err := r.getAttachmentsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.CreateAttachments(ctx, req)
@@ -177,9 +194,9 @@ func (r *EventsRemote) CreateAttachments(ctx context.Context, req *events_v1.Cre
 }
 
 func (r *EventsRemote) DeleteAttachment(ctx context.Context, req *events_v1.DeleteAttachmentRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetAttachmentsClient(ctx)
+	client, err := r.getAttachmentsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.DeleteAttachment(ctx, req)
@@ -190,9 +207,9 @@ func (r *EventsRemote) DeleteAttachment(ctx context.Context, req *events_v1.Dele
 	return reply, nil
 }
 func (r *EventsRemote) ListAttachments(ctx context.Context, req *events_v1.ListAttachmentsRequest) (*events_v1.ListAttachmentsReply, error) {
-	client, err := r.GetAttachmentsClient(ctx)
+	client, err := r.getAttachmentsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.ListAttachments(ctx, req)
@@ -204,9 +221,9 @@ func (r *EventsRemote) ListAttachments(ctx context.Context, req *events_v1.ListA
 }
 
 func (r *EventsRemote) CreateLinks(ctx context.Context, req *events_v1.CreateLinksRequest) (*events_v1.CreateLinksReply, error) {
-	client, err := r.GetLinksClient(ctx)
+	client, err := r.getLinksClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.CreateLinks(ctx, req)
@@ -218,9 +235,9 @@ func (r *EventsRemote) CreateLinks(ctx context.Context, req *events_v1.CreateLin
 }
 
 func (r *EventsRemote) DeleteLinks(ctx context.Context, req *events_v1.DeleteLinksRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetLinksClient(ctx)
+	client, err := r.getLinksClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.DeleteLinks(ctx, req)
@@ -232,9 +249,9 @@ func (r *EventsRemote) DeleteLinks(ctx context.Context, req *events_v1.DeleteLin
 }
 
 func (r *EventsRemote) ListLinks(ctx context.Context, req *events_v1.ListLinksRequest) (*events_v1.ListLinksReply, error) {
-	client, err := r.GetLinksClient(ctx)
+	client, err := r.getLinksClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.ListLinks(ctx, req)
@@ -246,9 +263,9 @@ func (r *EventsRemote) ListLinks(ctx context.Context, req *events_v1.ListLinksRe
 }
 
 func (r *EventsRemote) DeleteEventLocation(ctx context.Context, req *events_v1.EventRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetEventsClient(ctx)
+	client, err := r.getEventsClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.DeleteEventLocation(ctx, req)
@@ -260,9 +277,9 @@ func (r *EventsRemote) DeleteEventLocation(ctx context.Context, req *events_v1.E
 }
 
 func (r *EventsRemote) InviteMembers(ctx context.Context, req *events_v1.InviteMembersRequest) (*events_v1.InviteMembersReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.InviteMembers(ctx, req)
@@ -274,9 +291,9 @@ func (r *EventsRemote) InviteMembers(ctx context.Context, req *events_v1.InviteM
 }
 
 func (r *EventsRemote) UpdateMemberStatus(ctx context.Context, req *events_v1.UpdateMemberStatusRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.UpdateMemberStatus(ctx, req)
@@ -288,9 +305,9 @@ func (r *EventsRemote) UpdateMemberStatus(ctx context.Context, req *events_v1.Up
 }
 
 func (r *EventsRemote) UpdateMemberRemind(ctx context.Context, req *events_v1.UpdateMemberRemindRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.UpdateMemberRemind(ctx, req)
@@ -302,9 +319,9 @@ func (r *EventsRemote) UpdateMemberRemind(ctx context.Context, req *events_v1.Up
 }
 
 func (r *EventsRemote) UpdateMemberRole(ctx context.Context, req *events_v1.UpdateMemberRoleRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.UpdateMemberRole(ctx, req)
@@ -316,9 +333,9 @@ func (r *EventsRemote) UpdateMemberRole(ctx context.Context, req *events_v1.Upda
 }
 
 func (r *EventsRemote) KickMember(ctx context.Context, req *events_v1.KickMemberRequest) (*utils_v1.EmptyReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.KickMember(ctx, req)
@@ -330,9 +347,9 @@ func (r *EventsRemote) KickMember(ctx context.Context, req *events_v1.KickMember
 }
 
 func (r *EventsRemote) GetMember(ctx context.Context, req *events_v1.GetMemberRequest) (*events_v1.GetMemberReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.GetMember(ctx, req)
@@ -344,9 +361,9 @@ func (r *EventsRemote) GetMember(ctx context.Context, req *events_v1.GetMemberRe
 }
 
 func (r *EventsRemote) ListMembers(ctx context.Context, req *events_v1.ListMembersRequest) (*events_v1.ListMembersReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.ListMembers(ctx, req)
@@ -358,9 +375,9 @@ func (r *EventsRemote) ListMembers(ctx context.Context, req *events_v1.ListMembe
 }
 
 func (r *EventsRemote) GetMemberHistory(ctx context.Context, req *events_v1.GetMemberHistoryRequest) (*events_v1.GetMemberHistoryReply, error) {
-	client, err := r.GetMembersClient(ctx)
+	client, err := r.getMembersClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to events: %v", err)
+		return nil, err
 	}
 
 	reply, err := client.GetMemberHistory(ctx, req)

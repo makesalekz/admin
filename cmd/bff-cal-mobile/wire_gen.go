@@ -15,7 +15,6 @@ import (
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/server"
 	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
 	"gitlab.calendaria.team/services/utils/v1/config"
-	"gitlab.calendaria.team/services/utils/v1/dialer"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
 )
 
@@ -35,11 +34,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	dialerDialer, err := dialer.NewDialer(configConfig, jwtProcessor)
-	if err != nil {
-		return nil, nil, err
-	}
-	mediaRemote, err := data.NewMediaRemote(dialerDialer, bootstrap)
+	mediaRemote, err := data.NewMediaRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -47,16 +42,17 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffMediaService := service.NewBffMediaService(jwtProcessor, bffMediaUseCase)
-	iamRemote, err := data.NewIamRemote(dialerDialer, bootstrap)
+	errorHelper := service.NewErrorHelper(logger)
+	bffMediaService := service.NewBffMediaService(bffMediaUseCase, errorHelper)
+	iamRemote, err := data.NewIamRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
-	contactsRemote, err := data.NewContactsRemote(dialerDialer, bootstrap)
+	contactsRemote, err := data.NewContactsRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
-	chatsRemote, err := data.NewChatsRemote(dialerDialer, bootstrap)
+	chatsRemote, err := data.NewChatsRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -64,17 +60,17 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffIamService := service.NewBffIamService(jwtProcessor, bffIamUseCase)
+	bffIamService := service.NewBffIamService(bffIamUseCase, errorHelper)
 	bffContactsUseCase, err := biz.NewBffContactsUseCase(iamRemote, contactsRemote)
 	if err != nil {
 		return nil, nil, err
 	}
-	bffContactsService := service.NewBffContactservice(jwtProcessor, bffContactsUseCase)
-	notificationsRemote, err := data.NewNotificationsRemote(dialerDialer, bootstrap)
+	bffContactsService := service.NewBffContactservice(bffContactsUseCase, errorHelper)
+	notificationsRemote, err := data.NewNotificationsRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
-	eventsRemote, err := data.NewEventsRemote(dialerDialer, bootstrap)
+	eventsRemote, err := data.NewEventsRemote(bootstrap, configConfig, jwtProcessor)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -82,17 +78,17 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	bffNotificationsService := service.NewBffNotificationsService(bffNotificationsUseCase, jwtProcessor)
+	bffNotificationsService := service.NewBffNotificationsService(bffNotificationsUseCase, errorHelper)
 	bffEventsUseCase, err := biz.NewBffEventsUseCase(logger, iamRemote, eventsRemote)
 	if err != nil {
 		return nil, nil, err
 	}
-	bffEventsService := service.NewBffEventsService(jwtProcessor, bffEventsUseCase)
+	bffEventsService := service.NewBffEventsService(bffEventsUseCase, errorHelper)
 	bffChatsUseCase, err := biz.NewBffChatsUseCase(logger, chatsRemote, iamRemote, eventsRemote, contactsRemote)
 	if err != nil {
 		return nil, nil, err
 	}
-	bffChatsService := service.NewBffChatsService(bffChatsUseCase, jwtProcessor)
+	bffChatsService := service.NewBffChatsService(bffChatsUseCase, errorHelper)
 	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService, bffContactsService, bffNotificationsService, bffEventsService, bffChatsService)
 	app := newApp(logger, configConfig, httpServer)
 	return app, func() {
