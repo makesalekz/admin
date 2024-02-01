@@ -138,7 +138,7 @@ func (uc *BffIamUseCase) GetUserFull(ctx context.Context, req *v1.GetUserRequest
 }
 
 func (uc *BffIamUseCase) ListUsers(ctx context.Context, req *v1.ListUsersRequest) (*v1.ListUsersReply, error) {
-	users, err := uc.iam.GetUsers(ctx, v1ToIam(ctx, req))
+	users, err := uc.iam.GetUsers(ctx, v1ToIam(auth.GetActorIdFromContext(ctx), req))
 	if err != nil {
 		return nil, err
 	}
@@ -206,9 +206,9 @@ func (uc *BffIamUseCase) GetUser(ctx context.Context, req *iam_v1.GetUserRequest
 	return uc.iam.GetUser(ctx, req)
 }
 
-func v1ToIam(ctx context.Context, req *v1.ListUsersRequest) *iam_v1.GetUsersRequest {
+func v1ToIam(actorId int64, req *v1.ListUsersRequest) *iam_v1.GetUsersRequest {
 	return &iam_v1.GetUsersRequest{
-		ActorId:       auth.GetActorIdFromContext(ctx),
+		ActorId:       actorId,
 		Ids:           req.Ids,
 		WithRelation:  req.WithRelation,
 		WithPrivacies: req.WithPrivacies,
