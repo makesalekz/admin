@@ -3,8 +3,8 @@ package data
 import (
 	"context"
 
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
+	"gitlab.calendaria.team/services/bff/admin/internal/conf"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 	"gitlab.calendaria.team/services/utils/v1/config"
@@ -67,7 +67,7 @@ func (r *IamRemote) getPrivacyClient(ctx context.Context) (iam_v1.PrivacyClient,
 	return iam_v1.NewPrivacyClient(conn), nil
 }
 
-func (r *IamRemote) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) error {
+func (r *IamRemote) DeleteOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) error {
 	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
 		return err
@@ -81,7 +81,7 @@ func (r *IamRemote) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorReq
 	return nil
 }
 
-func (r *IamRemote) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
+func (r *IamRemote) GetOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.UserFullReply, error) {
 	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
 		return nil, err
@@ -137,13 +137,13 @@ func (r *IamRemote) GetUserByFilter(ctx context.Context, req *iam_v1.GetUserByFi
 	return user, nil
 }
 
-func (r *IamRemote) GetUsers(ctx context.Context, req *iam_v1.GetUsersRequest) (*iam_v1.UsersReply, error) {
+func (r *IamRemote) ListUsers(ctx context.Context, req *iam_v1.ListUsersRequest) (*iam_v1.UsersReply, error) {
 	userClient, err := r.getUsersClient(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	users, err := userClient.GetUsers(ctx, req)
+	users, err := userClient.ListUsers(ctx, req)
 	if err != nil {
 		return nil, err
 	}
@@ -207,7 +207,7 @@ func (r *IamRemote) RefreshToken(ctx context.Context, req *iam_v1.TenantRequest)
 	return authReply, nil
 }
 
-func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.PrivacyReply, error) {
+func (r *IamRemote) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
 	privacyClient, err := r.getPrivacyClient(ctx)
 	if err != nil {
 		return nil, err
@@ -235,7 +235,7 @@ func (r *IamRemote) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyReques
 	return privaciesReply, nil
 }
 
-func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.SettingsReply, error) {
+func (r *IamRemote) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
 	settingsClient, err := r.getSettingsClient(ctx)
 	if err != nil {
 		return nil, err

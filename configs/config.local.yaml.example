@@ -2,20 +2,13 @@ server:
   http:
     addr: 0.0.0.0:8100
     timeout: 30s
-  grpc:
-    addr: 0.0.0.0:9100
-    timeout: 30s
 nats: nats://localhost:4222
 discovery:
   iam: localhost:9000
   iam_timeout: 30s
   media: localhost:9004
   media_timeout: 30s
-  contacts: localhost:9006
-  contacts_timeout: 30s
-  chats: localhost:9002
-  chats_timeout: 30s
-  notifications: localhost:9003
-  notifications_timeout: 30s
-  events: localhost:9005
-  events_timeout: 30s
+  tenants: localhost:9007
+  tenants_timeout: 30s
+  rbac: localhost:9009
+  rbac_timeout: 30s

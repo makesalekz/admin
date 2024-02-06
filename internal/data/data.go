@@ -14,8 +14,4 @@ var ProviderSet = wire.NewSet(
 	dialer.NewDialer,
 	NewMediaRemote,
 	NewIamRemote,
-	NewContactsRemote,
-	NewChatsRemote,
-	NewNotificationsRemote,
-	NewEventsRemote,
 )

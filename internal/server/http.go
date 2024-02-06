@@ -5,9 +5,9 @@ import (
 	"io"
 	"net/http"
 
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
+	"gitlab.calendaria.team/services/bff/admin/internal/conf"
+	"gitlab.calendaria.team/services/bff/admin/internal/service"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
 	metrics "gitlab.calendaria.team/services/utils/v1/middlewares/metrics"
@@ -65,10 +65,6 @@ func NewHTTPServer(
 	jwtp *jwt.JwtProcessor,
 	media *service.BffMediaService,
 	iam *service.BffIamService,
-	contacts *service.BffContactsService,
-	notifications *service.BffNotificationsService,
-	events *service.BffEventsService,
-	chats *service.BffChatsService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
@@ -127,10 +123,6 @@ func NewHTTPServer(
 
 	v1.RegisterBffMediaHTTPServer(srv, media)
 	v1.RegisterBffIamHTTPServer(srv, iam)
-	v1.RegisterBffContactsHTTPServer(srv, contacts)
-	v1.RegisterBffNotificationsHTTPServer(srv, notifications)
-	v1.RegisterBffEventsHTTPServer(srv, events)
-	v1.RegisterBffChatsHTTPServer(srv, chats)
 
 	registerTechRoutes(srv)
 

@@ -3,7 +3,7 @@ package biz
 import (
 	"context"
 
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/data"
+	"gitlab.calendaria.team/services/bff/admin/internal/data"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 )
 

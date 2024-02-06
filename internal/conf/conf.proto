@@ -17,13 +17,7 @@ message Server {
     string addr = 2;
     google.protobuf.Duration timeout = 3;
   }
-  message GRPC {
-    string network = 1;
-    string addr = 2;
-    google.protobuf.Duration timeout = 3;
-  }
   HTTP http = 1;
-  GRPC grpc = 2;
 }
 
 message Discovery {
@@ -31,12 +25,8 @@ message Discovery {
   google.protobuf.Duration iam_timeout = 2;
   string media = 3;
   google.protobuf.Duration media_timeout = 4;
-  string contacts = 5;
-  google.protobuf.Duration contacts_timeout = 6;
-  string chats = 7;
-  google.protobuf.Duration chats_timeout = 8;
-  string notifications = 9;
-  google.protobuf.Duration notifications_timeout = 10;
-  string events = 11;
-  google.protobuf.Duration events_timeout = 12;
+  string tenants = 5;
+  google.protobuf.Duration tenants_timeout = 6;
+  string rbac = 7;
+  google.protobuf.Duration rbac_timeout = 8;
 }

@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
+	"gitlab.calendaria.team/services/bff/admin/internal/biz"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 )
 

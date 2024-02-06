@@ -3,8 +3,8 @@ package service
 import (
 	"context"
 
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/biz"
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
+	"gitlab.calendaria.team/services/bff/admin/internal/biz"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
@@ -26,7 +26,7 @@ func NewBffIamService(
 	}
 }
 
-func (s *BffIamService) DeleteOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*utils_v1.EmptyReply, error) {
+func (s *BffIamService) DeleteOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) (*utils_v1.EmptyReply, error) {
 	err := s.uc.DeleteOwnProfile(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
@@ -34,7 +34,7 @@ func (s *BffIamService) DeleteOwnProfile(ctx context.Context, req *utils_v1.Acto
 
 	return &utils_v1.EmptyReply{}, nil
 }
-func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.UserFullReply, error) {
+func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.UserFullReply, error) {
 	user, err := s.uc.GetOwnProfile(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
@@ -43,7 +43,7 @@ func (s *BffIamService) GetOwnProfile(ctx context.Context, req *utils_v1.ActorRe
 	return user, nil
 }
 
-func (s *BffIamService) GetUserFull(ctx context.Context, req *v1.GetUserRequest) (*v1.UserFullReply, error) {
+func (s *BffIamService) GetUserFull(ctx context.Context, req *iam_v1.GetUserRequest) (*iam_v1.UserFullReply, error) {
 	user, err := s.uc.GetUserFull(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
@@ -52,7 +52,7 @@ func (s *BffIamService) GetUserFull(ctx context.Context, req *v1.GetUserRequest)
 	return user, nil
 }
 
-func (s *BffIamService) ListUsers(ctx context.Context, req *v1.ListUsersRequest) (*v1.ListUsersReply, error) {
+func (s *BffIamService) ListUsers(ctx context.Context, req *iam_v1.ListUsersRequest) (*iam_v1.UsersReply, error) {
 	users, err := s.uc.ListUsers(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
@@ -94,7 +94,7 @@ func (s *BffIamService) RefreshToken(ctx context.Context, req *iam_v1.TenantRequ
 	return token, nil
 }
 
-func (s *BffIamService) GetPrivacy(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.PrivacyReply, error) {
+func (s *BffIamService) GetPrivacy(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.PrivacyReply, error) {
 	privacies, err := s.uc.GetPrivacy(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
@@ -111,7 +111,7 @@ func (s *BffIamService) UpdatePrivacy(ctx context.Context, req *iam_v1.PrivacyRe
 	return privacies, nil
 }
 
-func (s *BffIamService) GetSettings(ctx context.Context, req *utils_v1.ActorRequest) (*iam_v1.SettingsReply, error) {
+func (s *BffIamService) GetSettings(ctx context.Context, req *utils_v1.EmptyRequest) (*iam_v1.SettingsReply, error) {
 	settings, err := s.uc.GetSettings(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)

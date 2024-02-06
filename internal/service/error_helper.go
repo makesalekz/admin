@@ -5,7 +5,7 @@ import (
 
 	"github.com/go-kratos/kratos/v2/errors"
 	"github.com/go-kratos/kratos/v2/log"
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
 )
 
 type ErrorHelper struct {
