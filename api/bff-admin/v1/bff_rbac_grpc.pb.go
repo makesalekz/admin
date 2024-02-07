@@ -41,7 +41,7 @@ const (
 	BffRbac_GetTeamTree_FullMethodName              = "/bff_admin.v1.BffRbac/GetTeamTree"
 	BffRbac_ListTeams_FullMethodName                = "/bff_admin.v1.BffRbac/ListTeams"
 	BffRbac_AssignRole_FullMethodName               = "/bff_admin.v1.BffRbac/AssignRole"
-	BffRbac_DeleteAssign_FullMethodName             = "/bff_admin.v1.BffRbac/DeleteAssign"
+	BffRbac_UnassignRole_FullMethodName             = "/bff_admin.v1.BffRbac/UnassignRole"
 	BffRbac_ListAssigns_FullMethodName              = "/bff_admin.v1.BffRbac/ListAssigns"
 	BffRbac_CheckPermissions_FullMethodName         = "/bff_admin.v1.BffRbac/CheckPermissions"
 )
@@ -74,7 +74,7 @@ type BffRbacClient interface {
 	ListTeams(ctx context.Context, in *v1.ListTeamsRequest, opts ...grpc.CallOption) (*v1.ListTeamsReply, error)
 	// Assigns
 	AssignRole(ctx context.Context, in *v1.AssignRoleRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
-	DeleteAssign(ctx context.Context, in *v1.AssignRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	UnassignRole(ctx context.Context, in *v1.AssignRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	ListAssigns(ctx context.Context, in *v1.ListAssignsRequest, opts ...grpc.CallOption) (*v1.ListAssignsReply, error)
 	// Check permissions
 	CheckPermissions(ctx context.Context, in *v1.CheckPermissionsRequest, opts ...grpc.CallOption) (*v1.CheckPermissionsReply, error)
@@ -268,9 +268,9 @@ func (c *bffRbacClient) AssignRole(ctx context.Context, in *v1.AssignRoleRequest
 	return out, nil
 }
 
-func (c *bffRbacClient) DeleteAssign(ctx context.Context, in *v1.AssignRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
+func (c *bffRbacClient) UnassignRole(ctx context.Context, in *v1.AssignRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
 	out := new(v11.EmptyReply)
-	err := c.cc.Invoke(ctx, BffRbac_DeleteAssign_FullMethodName, in, out, opts...)
+	err := c.cc.Invoke(ctx, BffRbac_UnassignRole_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -323,7 +323,7 @@ type BffRbacServer interface {
 	ListTeams(context.Context, *v1.ListTeamsRequest) (*v1.ListTeamsReply, error)
 	// Assigns
 	AssignRole(context.Context, *v1.AssignRoleRequest) (*v11.EmptyReply, error)
-	DeleteAssign(context.Context, *v1.AssignRequest) (*v11.EmptyReply, error)
+	UnassignRole(context.Context, *v1.AssignRequest) (*v11.EmptyReply, error)
 	ListAssigns(context.Context, *v1.ListAssignsRequest) (*v1.ListAssignsReply, error)
 	// Check permissions
 	CheckPermissions(context.Context, *v1.CheckPermissionsRequest) (*v1.CheckPermissionsReply, error)
@@ -394,8 +394,8 @@ func (UnimplementedBffRbacServer) ListTeams(context.Context, *v1.ListTeamsReques
 func (UnimplementedBffRbacServer) AssignRole(context.Context, *v1.AssignRoleRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method AssignRole not implemented")
 }
-func (UnimplementedBffRbacServer) DeleteAssign(context.Context, *v1.AssignRequest) (*v11.EmptyReply, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method DeleteAssign not implemented")
+func (UnimplementedBffRbacServer) UnassignRole(context.Context, *v1.AssignRequest) (*v11.EmptyReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method UnassignRole not implemented")
 }
 func (UnimplementedBffRbacServer) ListAssigns(context.Context, *v1.ListAssignsRequest) (*v1.ListAssignsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListAssigns not implemented")
@@ -776,20 +776,20 @@ func _BffRbac_AssignRole_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
-func _BffRbac_DeleteAssign_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+func _BffRbac_UnassignRole_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v1.AssignRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
 	if interceptor == nil {
-		return srv.(BffRbacServer).DeleteAssign(ctx, in)
+		return srv.(BffRbacServer).UnassignRole(ctx, in)
 	}
 	info := &grpc.UnaryServerInfo{
 		Server:     srv,
-		FullMethod: BffRbac_DeleteAssign_FullMethodName,
+		FullMethod: BffRbac_UnassignRole_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffRbacServer).DeleteAssign(ctx, req.(*v1.AssignRequest))
+		return srv.(BffRbacServer).UnassignRole(ctx, req.(*v1.AssignRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -918,8 +918,8 @@ var BffRbac_ServiceDesc = grpc.ServiceDesc{
 			Handler:    _BffRbac_AssignRole_Handler,
 		},
 		{
-			MethodName: "DeleteAssign",
-			Handler:    _BffRbac_DeleteAssign_Handler,
+			MethodName: "UnassignRole",
+			Handler:    _BffRbac_UnassignRole_Handler,
 		},
 		{
 			MethodName: "ListAssigns",

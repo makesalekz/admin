@@ -27,7 +27,6 @@ const OperationBffRbacCheckPermissions = "/bff_admin.v1.BffRbac/CheckPermissions
 const OperationBffRbacCreatePermission = "/bff_admin.v1.BffRbac/CreatePermission"
 const OperationBffRbacCreateRole = "/bff_admin.v1.BffRbac/CreateRole"
 const OperationBffRbacCreateTeam = "/bff_admin.v1.BffRbac/CreateTeam"
-const OperationBffRbacDeleteAssign = "/bff_admin.v1.BffRbac/DeleteAssign"
 const OperationBffRbacDeletePermission = "/bff_admin.v1.BffRbac/DeletePermission"
 const OperationBffRbacDeleteRole = "/bff_admin.v1.BffRbac/DeleteRole"
 const OperationBffRbacDeleteTeam = "/bff_admin.v1.BffRbac/DeleteTeam"
@@ -41,6 +40,7 @@ const OperationBffRbacListRolePermissions = "/bff_admin.v1.BffRbac/ListRolePermi
 const OperationBffRbacListRoles = "/bff_admin.v1.BffRbac/ListRoles"
 const OperationBffRbacListTeams = "/bff_admin.v1.BffRbac/ListTeams"
 const OperationBffRbacRemovePermissionFromRole = "/bff_admin.v1.BffRbac/RemovePermissionFromRole"
+const OperationBffRbacUnassignRole = "/bff_admin.v1.BffRbac/UnassignRole"
 const OperationBffRbacUpdatePermission = "/bff_admin.v1.BffRbac/UpdatePermission"
 const OperationBffRbacUpdateRole = "/bff_admin.v1.BffRbac/UpdateRole"
 const OperationBffRbacUpdateTeam = "/bff_admin.v1.BffRbac/UpdateTeam"
@@ -57,7 +57,6 @@ type BffRbacHTTPServer interface {
 	CreateRole(context.Context, *v1.CreateRoleRequest) (*v1.RoleReply, error)
 	// CreateTeam Teams
 	CreateTeam(context.Context, *v1.CreateTeamRequest) (*v1.TeamReply, error)
-	DeleteAssign(context.Context, *v1.AssignRequest) (*v11.EmptyReply, error)
 	DeletePermission(context.Context, *v1.PermissionRequest) (*v11.EmptyReply, error)
 	DeleteRole(context.Context, *v1.RoleRequest) (*v11.EmptyReply, error)
 	DeleteTeam(context.Context, *v1.TeamRequest) (*v11.EmptyReply, error)
@@ -71,6 +70,7 @@ type BffRbacHTTPServer interface {
 	ListRoles(context.Context, *v1.ListRolesRequest) (*v1.ListRolesReply, error)
 	ListTeams(context.Context, *v1.ListTeamsRequest) (*v1.ListTeamsReply, error)
 	RemovePermissionFromRole(context.Context, *v1.RemovePermissionFromRoleRequest) (*v11.EmptyReply, error)
+	UnassignRole(context.Context, *v1.AssignRequest) (*v11.EmptyReply, error)
 	UpdatePermission(context.Context, *v1.UpdatePermissionRequest) (*v1.PermissionReply, error)
 	UpdateRole(context.Context, *v1.UpdateRoleRequest) (*v1.RoleReply, error)
 	UpdateTeam(context.Context, *v1.UpdateTeamRequest) (*v1.TeamReply, error)
@@ -98,7 +98,7 @@ func RegisterBffRbacHTTPServer(s *http.Server, srv BffRbacHTTPServer) {
 	r.GET("/v1/rbac/teams/{teamId}/tree", _BffRbac_GetTeamTree0_HTTP_Handler(srv))
 	r.POST("/v1/rbac/teams/list", _BffRbac_ListTeams0_HTTP_Handler(srv))
 	r.POST("/v1/rbac/assigns", _BffRbac_AssignRole0_HTTP_Handler(srv))
-	r.DELETE("/v1/rbac/assigns/{assignId}", _BffRbac_DeleteAssign0_HTTP_Handler(srv))
+	r.DELETE("/v1/rbac/assigns/{assignId}", _BffRbac_UnassignRole0_HTTP_Handler(srv))
 	r.POST("/v1/rbac/assigns/list", _BffRbac_ListAssigns0_HTTP_Handler(srv))
 	r.POST("/v1/rbac/check", _BffRbac_CheckPermissions0_HTTP_Handler(srv))
 }
@@ -558,7 +558,7 @@ func _BffRbac_AssignRole0_HTTP_Handler(srv BffRbacHTTPServer) func(ctx http.Cont
 	}
 }
 
-func _BffRbac_DeleteAssign0_HTTP_Handler(srv BffRbacHTTPServer) func(ctx http.Context) error {
+func _BffRbac_UnassignRole0_HTTP_Handler(srv BffRbacHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.AssignRequest
 		if err := ctx.BindQuery(&in); err != nil {
@@ -567,9 +567,9 @@ func _BffRbac_DeleteAssign0_HTTP_Handler(srv BffRbacHTTPServer) func(ctx http.Co
 		if err := ctx.BindVars(&in); err != nil {
 			return err
 		}
-		http.SetOperation(ctx, OperationBffRbacDeleteAssign)
+		http.SetOperation(ctx, OperationBffRbacUnassignRole)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.DeleteAssign(ctx, req.(*v1.AssignRequest))
+			return srv.UnassignRole(ctx, req.(*v1.AssignRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -631,7 +631,6 @@ type BffRbacHTTPClient interface {
 	CreatePermission(ctx context.Context, req *v1.CreatePermissionRequest, opts ...http.CallOption) (rsp *v1.PermissionReply, err error)
 	CreateRole(ctx context.Context, req *v1.CreateRoleRequest, opts ...http.CallOption) (rsp *v1.RoleReply, err error)
 	CreateTeam(ctx context.Context, req *v1.CreateTeamRequest, opts ...http.CallOption) (rsp *v1.TeamReply, err error)
-	DeleteAssign(ctx context.Context, req *v1.AssignRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeletePermission(ctx context.Context, req *v1.PermissionRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeleteRole(ctx context.Context, req *v1.RoleRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeleteTeam(ctx context.Context, req *v1.TeamRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
@@ -645,6 +644,7 @@ type BffRbacHTTPClient interface {
 	ListRoles(ctx context.Context, req *v1.ListRolesRequest, opts ...http.CallOption) (rsp *v1.ListRolesReply, err error)
 	ListTeams(ctx context.Context, req *v1.ListTeamsRequest, opts ...http.CallOption) (rsp *v1.ListTeamsReply, err error)
 	RemovePermissionFromRole(ctx context.Context, req *v1.RemovePermissionFromRoleRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
+	UnassignRole(ctx context.Context, req *v1.AssignRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	UpdatePermission(ctx context.Context, req *v1.UpdatePermissionRequest, opts ...http.CallOption) (rsp *v1.PermissionReply, err error)
 	UpdateRole(ctx context.Context, req *v1.UpdateRoleRequest, opts ...http.CallOption) (rsp *v1.RoleReply, err error)
 	UpdateTeam(ctx context.Context, req *v1.UpdateTeamRequest, opts ...http.CallOption) (rsp *v1.TeamReply, err error)
@@ -730,19 +730,6 @@ func (c *BffRbacHTTPClientImpl) CreateTeam(ctx context.Context, in *v1.CreateTea
 	opts = append(opts, http.Operation(OperationBffRbacCreateTeam))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, err
-}
-
-func (c *BffRbacHTTPClientImpl) DeleteAssign(ctx context.Context, in *v1.AssignRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
-	var out v11.EmptyReply
-	pattern := "/v1/rbac/assigns/{assignId}"
-	path := binding.EncodeURL(pattern, in, true)
-	opts = append(opts, http.Operation(OperationBffRbacDeleteAssign))
-	opts = append(opts, http.PathTemplate(pattern))
-	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -910,6 +897,19 @@ func (c *BffRbacHTTPClientImpl) RemovePermissionFromRole(ctx context.Context, in
 	pattern := "/v1/rbac/roles/{roleId}/permissions/{permissionId}"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffRbacRemovePermissionFromRole))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, err
+}
+
+func (c *BffRbacHTTPClientImpl) UnassignRole(ctx context.Context, in *v1.AssignRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
+	var out v11.EmptyReply
+	pattern := "/v1/rbac/assigns/{assignId}"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationBffRbacUnassignRole))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "DELETE", path, nil, &out, opts...)
 	if err != nil {

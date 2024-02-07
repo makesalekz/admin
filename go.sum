@@ -328,10 +328,8 @@ gitlab.calendaria.team/services/iam v1.6.0 h1:WfKd5AmzPBTccFFjfx1HSPjvy/uQtX2KwT
 gitlab.calendaria.team/services/iam v1.6.0/go.mod h1:hpZ16G8IyaiHxjKmPZJOa7Dj3j5v73mj2X0GzBsOX3I=
 gitlab.calendaria.team/services/media v1.2.0 h1:hTv2sW3Rq2OqEClxdHO3DuW1dyJrjmjni3zkNoMtREk=
 gitlab.calendaria.team/services/media v1.2.0/go.mod h1:F/ViWUTVkTZw/9wXGXuLL9Eh+FL+fOEqggdx4M4uOQA=
-gitlab.calendaria.team/services/rbac v0.3.0 h1:OGCoe2QTRLfa1BjrNGJmBbhN616MZRa//LzdZlST7S0=
-gitlab.calendaria.team/services/rbac v0.3.0/go.mod h1:n0VQL2sGR3WNEZ16qxkBdsMO3rdbpisQBEm74PVuYF4=
-gitlab.calendaria.team/services/rbac v0.3.1 h1:fqpoTu03YBjz50iNUVlmM2bET88ZPCcpCP2hRwZO+S4=
-gitlab.calendaria.team/services/rbac v0.3.1/go.mod h1:n0VQL2sGR3WNEZ16qxkBdsMO3rdbpisQBEm74PVuYF4=
+gitlab.calendaria.team/services/rbac v0.3.2 h1:GWT7jPOc1GQzQm2587GTAErofzks14HBzN21b0nyTuM=
+gitlab.calendaria.team/services/rbac v0.3.2/go.mod h1:n0VQL2sGR3WNEZ16qxkBdsMO3rdbpisQBEm74PVuYF4=
 gitlab.calendaria.team/services/utils v0.2.8 h1:DFT6eLnxpJxqAP9wDfdW52Vk2ZjSJkYIKhrOclBwSPE=
 gitlab.calendaria.team/services/utils v0.2.8/go.mod h1:yyD1OGLXu7WN/DYL+ksZmcoKaaQfyLStG2pBucZDzUQ=
 go.opentelemetry.io/otel v1.0.0-RC1/go.mod h1:x9tRa9HK4hSSq7jf2TKbqFbtt58/TGk0f9XiEYISI1I=

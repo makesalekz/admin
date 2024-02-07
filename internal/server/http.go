@@ -65,6 +65,7 @@ func NewHTTPServer(
 	jwtp *jwt.JwtProcessor,
 	media *service.BffMediaService,
 	iam *service.BffIamService,
+	rbac *service.BffRbacService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
@@ -123,6 +124,7 @@ func NewHTTPServer(
 
 	v1.RegisterBffMediaHTTPServer(srv, media)
 	v1.RegisterBffIamHTTPServer(srv, iam)
+	v1.RegisterBffRbacHTTPServer(srv, rbac)
 
 	registerTechRoutes(srv)
 

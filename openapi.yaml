@@ -119,7 +119,7 @@ paths:
         delete:
             tags:
                 - BffRbac
-            operationId: BffRbac_DeleteAssign
+            operationId: BffRbac_UnassignRole
             parameters:
                 - name: assignId
                   in: path

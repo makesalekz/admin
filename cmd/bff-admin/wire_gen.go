@@ -58,7 +58,16 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 		return nil, nil, err
 	}
 	bffIamService := service.NewBffIamService(bffIamUseCase, errorHelper)
-	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService)
+	rbacRemote, err := data.NewRbacRemote(bootstrap, iDialerManager)
+	if err != nil {
+		return nil, nil, err
+	}
+	bffRbacUseCase, err := biz.NewBffRbacUseCase(rbacRemote)
+	if err != nil {
+		return nil, nil, err
+	}
+	bffRbacService := service.NewBffRbacService(bffRbacUseCase, errorHelper)
+	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService, bffRbacService)
 	app := newApp(logger, configConfig, httpServer)
 	return app, func() {
 	}, nil

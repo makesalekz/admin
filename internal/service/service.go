@@ -9,4 +9,5 @@ var ProviderSet = wire.NewSet(
 	NewErrorHelper,
 	NewBffMediaService,
 	NewBffIamService,
+	NewBffRbacService,
 )

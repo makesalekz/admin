@@ -139,7 +139,7 @@ service BffRbac {
       body: "*"
     };
   }
-  rpc DeleteAssign(rbac.v1.AssignRequest) returns (utils.v1.EmptyReply) {
+  rpc UnassignRole(rbac.v1.AssignRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/rbac/assigns/{assignId}"
     };
