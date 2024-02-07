@@ -7,21 +7,18 @@ import (
 	"gitlab.calendaria.team/services/bff/admin/internal/conf"
 	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
-	"gitlab.calendaria.team/services/utils/v1/config"
-	jwtp "gitlab.calendaria.team/services/utils/v1/jwt"
 	"gitlab.calendaria.team/services/utils/v2/dialer"
 )
 
 type IamRemote struct {
-	dialer *dialer.Dialer
+	dialer dialer.IDialer
 }
 
 func NewIamRemote(
 	conf *conf.Bootstrap,
-	c *config.Config,
-	jwt *jwtp.JwtProcessor,
+	dm dialer.IDialerManager,
 ) (*IamRemote, error) {
-	dialer, err := dialer.NewServiceDialer(c, jwt, "iam", conf.Discovery.Iam)
+	dialer, err := dm.NewServiceDialer("iam", conf.Discovery.Iam)
 	if err != nil {
 		return nil, err
 	}

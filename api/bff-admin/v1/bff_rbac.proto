@@ -1,0 +1,162 @@
+syntax = "proto3";
+
+package bff_admin.v1;
+
+import "google/api/annotations.proto";
+import "api/rbac/v1/assigns.proto";
+import "api/rbac/v1/check-permissions.proto";
+import "api/rbac/v1/permissions.proto";
+import "api/rbac/v1/roles.proto";
+import "api/rbac/v1/teams.proto";
+import "api/utils/v1/models.proto";
+
+option go_package = "gitlab.calendaria.team/services/bff-admin/api/bff-admin/v1;bff_admin_v1";
+option java_multiple_files = true;
+option java_package = "bff_admin.v1";
+
+service BffRbac {
+  // Permissions
+  rpc CreatePermission(rbac.v1.CreatePermissionRequest)
+      returns (rbac.v1.PermissionReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/permissions"
+      body: "*"
+    };
+  };
+  rpc UpdatePermission(rbac.v1.UpdatePermissionRequest)
+      returns (rbac.v1.PermissionReply) {
+    option (google.api.http) = {
+      put: "/v1/rbac/permissions/{permissionId}"
+      body: "*"
+    };
+  };
+  rpc DeletePermission(rbac.v1.PermissionRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/rbac/permissions/{permissionId}"
+    };
+  };
+  rpc GetPermission(rbac.v1.PermissionRequest)
+      returns (rbac.v1.PermissionReply) {
+    option (google.api.http) = {
+      get: "/v1/rbac/permissions/{permissionId}"
+    };
+  };
+  rpc ListPermissions(rbac.v1.ListPermissionsRequest)
+      returns (rbac.v1.ListPermissionsReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/permissions/list"
+      body: "*"
+    };
+  };
+  // Roles
+  rpc CreateRole(rbac.v1.CreateRoleRequest) returns (rbac.v1.RoleReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/roles"
+      body: "*"
+    };
+  };
+  rpc UpdateRole(rbac.v1.UpdateRoleRequest) returns (rbac.v1.RoleReply) {
+    option (google.api.http) = {
+      put: "/v1/rbac/roles/{roleId}"
+      body: "*"
+    };
+  };
+  rpc DeleteRole(rbac.v1.RoleRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/rbac/roles/{roleId}"
+    };
+  };
+  rpc GetRole(rbac.v1.RoleRequest) returns (rbac.v1.RoleReply) {
+    option (google.api.http) = {
+      get: "/v1/rbac/roles/{roleId}"
+    };
+  };
+  rpc ListRoles(rbac.v1.ListRolesRequest) returns (rbac.v1.ListRolesReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/roles/list"
+      body: "*"
+    };
+  };
+  rpc AddPermissionToRole(rbac.v1.AddPermissionToRoleRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/roles/{roleId}/permissions"
+      body: "*"
+    };
+  };
+  rpc RemovePermissionFromRole(rbac.v1.RemovePermissionFromRoleRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/rbac/roles/{roleId}/permissions/{permissionId}"
+    };
+  };
+  rpc ListRolePermissions(rbac.v1.RoleRequest)
+      returns (rbac.v1.RolePermissionsReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/roles/{roleId}/permissions/list"
+      body: "*"
+    };
+  };
+  // Teams
+  rpc CreateTeam(rbac.v1.CreateTeamRequest) returns (rbac.v1.TeamReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/teams"
+      body: "*"
+    };
+  };
+  rpc UpdateTeam(rbac.v1.UpdateTeamRequest) returns (rbac.v1.TeamReply) {
+    option (google.api.http) = {
+      put: "/v1/rbac/teams/{teamId}"
+      body: "*"
+    };
+  };
+  rpc DeleteTeam(rbac.v1.TeamRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/rbac/teams/{teamId}"
+    };
+  };
+  rpc GetTeam(rbac.v1.TeamRequest) returns (rbac.v1.TeamReply) {
+    option (google.api.http) = {
+      get: "/v1/rbac/teams/{teamId}"
+    };
+  };
+  rpc GetTeamTree(rbac.v1.TeamRequest) returns (rbac.v1.TeamReply) {
+    option (google.api.http) = {
+      get: "/v1/rbac/teams/{teamId}/tree"
+    };
+  };
+  rpc ListTeams(rbac.v1.ListTeamsRequest) returns (rbac.v1.ListTeamsReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/teams/list"
+      body: "*"
+    };
+  };
+  // Assigns
+  rpc AssignRole(rbac.v1.AssignRoleRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/assigns"
+      body: "*"
+    };
+  }
+  rpc DeleteAssign(rbac.v1.AssignRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/rbac/assigns/{assignId}"
+    };
+  }
+  rpc ListAssigns(rbac.v1.ListAssignsRequest)
+      returns (rbac.v1.ListAssignsReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/assigns/list"
+      body: "*"
+    };
+  }
+  // Check permissions
+  rpc CheckPermissions(rbac.v1.CheckPermissionsRequest)
+      returns (rbac.v1.CheckPermissionsReply) {
+    option (google.api.http) = {
+      post: "/v1/rbac/check"
+      body: "*"
+    };
+  }
+}

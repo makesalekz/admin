@@ -78,6 +78,466 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/media.v1.MediaReply'
+    /v1/rbac/assigns:
+        post:
+            tags:
+                - BffRbac
+            description: Assigns
+            operationId: BffRbac_AssignRole
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.AssignRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/rbac/assigns/list:
+        post:
+            tags:
+                - BffRbac
+            operationId: BffRbac_ListAssigns
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.ListAssignsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.ListAssignsReply'
+    /v1/rbac/assigns/{assignId}:
+        delete:
+            tags:
+                - BffRbac
+            operationId: BffRbac_DeleteAssign
+            parameters:
+                - name: assignId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/rbac/check:
+        post:
+            tags:
+                - BffRbac
+            description: Check permissions
+            operationId: BffRbac_CheckPermissions
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.CheckPermissionsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.CheckPermissionsReply'
+    /v1/rbac/permissions:
+        post:
+            tags:
+                - BffRbac
+            description: Permissions
+            operationId: BffRbac_CreatePermission
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.CreatePermissionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.PermissionReply'
+    /v1/rbac/permissions/list:
+        post:
+            tags:
+                - BffRbac
+            operationId: BffRbac_ListPermissions
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.ListPermissionsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.ListPermissionsReply'
+    /v1/rbac/permissions/{permissionId}:
+        get:
+            tags:
+                - BffRbac
+            operationId: BffRbac_GetPermission
+            parameters:
+                - name: permissionId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.PermissionReply'
+        put:
+            tags:
+                - BffRbac
+            operationId: BffRbac_UpdatePermission
+            parameters:
+                - name: permissionId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.UpdatePermissionRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.PermissionReply'
+        delete:
+            tags:
+                - BffRbac
+            operationId: BffRbac_DeletePermission
+            parameters:
+                - name: permissionId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/rbac/roles:
+        post:
+            tags:
+                - BffRbac
+            description: Roles
+            operationId: BffRbac_CreateRole
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.CreateRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.RoleReply'
+    /v1/rbac/roles/list:
+        post:
+            tags:
+                - BffRbac
+            operationId: BffRbac_ListRoles
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.ListRolesRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.ListRolesReply'
+    /v1/rbac/roles/{roleId}:
+        get:
+            tags:
+                - BffRbac
+            operationId: BffRbac_GetRole
+            parameters:
+                - name: roleId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.RoleReply'
+        put:
+            tags:
+                - BffRbac
+            operationId: BffRbac_UpdateRole
+            parameters:
+                - name: roleId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.UpdateRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.RoleReply'
+        delete:
+            tags:
+                - BffRbac
+            operationId: BffRbac_DeleteRole
+            parameters:
+                - name: roleId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/rbac/roles/{roleId}/permissions:
+        post:
+            tags:
+                - BffRbac
+            operationId: BffRbac_AddPermissionToRole
+            parameters:
+                - name: roleId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.AddPermissionToRoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/rbac/roles/{roleId}/permissions/list:
+        post:
+            tags:
+                - BffRbac
+            operationId: BffRbac_ListRolePermissions
+            parameters:
+                - name: roleId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.RoleRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.RolePermissionsReply'
+    /v1/rbac/roles/{roleId}/permissions/{permissionId}:
+        delete:
+            tags:
+                - BffRbac
+            operationId: BffRbac_RemovePermissionFromRole
+            parameters:
+                - name: roleId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: permissionId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/rbac/teams:
+        post:
+            tags:
+                - BffRbac
+            description: Teams
+            operationId: BffRbac_CreateTeam
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.CreateTeamRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.TeamReply'
+    /v1/rbac/teams/list:
+        post:
+            tags:
+                - BffRbac
+            operationId: BffRbac_ListTeams
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.ListTeamsRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.ListTeamsReply'
+    /v1/rbac/teams/{teamId}:
+        get:
+            tags:
+                - BffRbac
+            operationId: BffRbac_GetTeam
+            parameters:
+                - name: teamId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.TeamReply'
+        put:
+            tags:
+                - BffRbac
+            operationId: BffRbac_UpdateTeam
+            parameters:
+                - name: teamId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+            requestBody:
+                content:
+                    application/json:
+                        schema:
+                            $ref: '#/components/schemas/rbac.v1.UpdateTeamRequest'
+                required: true
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.TeamReply'
+        delete:
+            tags:
+                - BffRbac
+            operationId: BffRbac_DeleteTeam
+            parameters:
+                - name: teamId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/utils.v1.EmptyReply'
+    /v1/rbac/teams/{teamId}/tree:
+        get:
+            tags:
+                - BffRbac
+            operationId: BffRbac_GetTeamTree
+            parameters:
+                - name: teamId
+                  in: path
+                  required: true
+                  schema:
+                    type: string
+                - name: tenantId
+                  in: query
+                  schema:
+                    type: string
+            responses:
+                "200":
+                    description: OK
+                    content:
+                        application/json:
+                            schema:
+                                $ref: '#/components/schemas/rbac.v1.TeamReply'
     /v1/users/list:
         post:
             tags:
@@ -459,9 +919,339 @@ components:
                     type: string
                 filePath:
                     type: string
+        rbac.v1.AddPermissionToRoleRequest:
+            type: object
+            properties:
+                roleId:
+                    type: string
+                permissionId:
+                    type: string
+                deny:
+                    type: boolean
+                fields:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.AssignRoleRequest:
+            type: object
+            properties:
+                identityId:
+                    type: string
+                roleId:
+                    type: string
+                teamId:
+                    type: string
+        rbac.v1.AssignedRole:
+            type: object
+            properties:
+                role:
+                    $ref: '#/components/schemas/rbac.v1.Role'
+                identityId:
+                    type: string
+                team:
+                    $ref: '#/components/schemas/rbac.v1.Team'
+        rbac.v1.CheckPermissionsReply:
+            type: object
+            properties:
+                permissions:
+                    type: object
+                    additionalProperties:
+                        $ref: '#/components/schemas/rbac.v1.ListOfFields'
+        rbac.v1.CheckPermissionsRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+                teamId:
+                    type: string
+                permissions:
+                    type: array
+                    items:
+                        type: string
+                identities:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.CreatePermissionRequest:
+            type: object
+            properties:
+                id:
+                    type: string
+                groupId:
+                    type: string
+                appId:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                fields:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.CreateRoleRequest:
+            type: object
+            properties:
+                name:
+                    type: string
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+                allow:
+                    type: array
+                    items:
+                        type: string
+                deny:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.CreateTeamRequest:
+            type: object
+            properties:
+                name:
+                    type: string
+                description:
+                    type: string
+                parentId:
+                    type: string
+        rbac.v1.Group:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                appId:
+                    type: string
+                permissions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/rbac.v1.Permission'
+        rbac.v1.ListAssignsReply:
+            type: object
+            properties:
+                roles:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/rbac.v1.AssignedRole'
+        rbac.v1.ListAssignsRequest:
+            type: object
+            properties:
+                identityId:
+                    type: string
+                teamId:
+                    type: string
+        rbac.v1.ListOfFields:
+            type: object
+            properties:
+                fields:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.ListPermissionsReply:
+            type: object
+            properties:
+                groups:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/rbac.v1.Group'
+        rbac.v1.ListPermissionsRequest:
+            type: object
+            properties:
+                appsIds:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.ListRolesReply:
+            type: object
+            properties:
+                roles:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/rbac.v1.Role'
+        rbac.v1.ListRolesRequest:
+            type: object
+            properties:
+                search:
+                    type: string
+        rbac.v1.ListTeamsReply:
+            type: object
+            properties:
+                teams:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/rbac.v1.Team'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        rbac.v1.ListTeamsRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+                parentId:
+                    type: string
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
+        rbac.v1.Permission:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                appId:
+                    type: string
+                groupId:
+                    type: string
+                fields:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.PermissionReply:
+            type: object
+            properties:
+                permission:
+                    $ref: '#/components/schemas/rbac.v1.Permission'
+        rbac.v1.Role:
+            type: object
+            properties:
+                id:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                isSystem:
+                    type: boolean
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+                deletedAt:
+                    type: string
+        rbac.v1.RolePermission:
+            type: object
+            properties:
+                id:
+                    type: string
+                deny:
+                    type: boolean
+                fields:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.RolePermissionsReply:
+            type: object
+            properties:
+                permissions:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/rbac.v1.RolePermission'
+        rbac.v1.RoleReply:
+            type: object
+            properties:
+                role:
+                    $ref: '#/components/schemas/rbac.v1.Role'
+        rbac.v1.RoleRequest:
+            type: object
+            properties:
+                roleId:
+                    type: string
+        rbac.v1.Team:
+            type: object
+            properties:
+                id:
+                    type: string
+                ownerId:
+                    type: string
+                parentId:
+                    type: string
+                parentsIds:
+                    type: array
+                    items:
+                        type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                createdAt:
+                    type: string
+                updatedAt:
+                    type: string
+                subs:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/rbac.v1.Team'
+        rbac.v1.TeamReply:
+            type: object
+            properties:
+                team:
+                    $ref: '#/components/schemas/rbac.v1.Team'
+                memberId:
+                    type: string
+        rbac.v1.UpdatePermissionRequest:
+            type: object
+            properties:
+                permissionId:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                fields:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.UpdateRoleRequest:
+            type: object
+            properties:
+                roleId:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
+                allow:
+                    type: array
+                    items:
+                        type: string
+                deny:
+                    type: array
+                    items:
+                        type: string
+        rbac.v1.UpdateTeamRequest:
+            type: object
+            properties:
+                tenantId:
+                    type: string
+                teamId:
+                    type: string
+                name:
+                    type: string
+                description:
+                    type: string
         utils.v1.EmptyReply:
             type: object
             properties: {}
+        utils.v1.PaginateReply:
+            type: object
+            properties:
+                total:
+                    type: integer
+                    format: int32
+                fromId:
+                    type: string
+                toId:
+                    type: string
+                fromDate:
+                    type: string
+                toDate:
+                    type: string
+                fromLabel:
+                    type: string
         utils.v1.PaginateRequest:
             type: object
             properties:
@@ -497,3 +1287,4 @@ components:
 tags:
     - name: BffIam
     - name: BffMedia
+    - name: BffRbac

@@ -16,6 +16,7 @@ import (
 	"gitlab.calendaria.team/services/bff/admin/internal/service"
 	"gitlab.calendaria.team/services/utils/v1/config"
 	"gitlab.calendaria.team/services/utils/v1/jwt"
+	"gitlab.calendaria.team/services/utils/v2/dialer"
 )
 
 import (
@@ -34,7 +35,11 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	mediaRemote, err := data.NewMediaRemote(bootstrap, configConfig, jwtProcessor)
+	iDialerManager, err := dialer.NewServiceDialerManager(configConfig, jwtProcessor)
+	if err != nil {
+		return nil, nil, err
+	}
+	mediaRemote, err := data.NewMediaRemote(bootstrap, iDialerManager)
 	if err != nil {
 		return nil, nil, err
 	}
@@ -44,7 +49,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	}
 	errorHelper := service.NewErrorHelper(logger)
 	bffMediaService := service.NewBffMediaService(bffMediaUseCase, errorHelper)
-	iamRemote, err := data.NewIamRemote(bootstrap, configConfig, jwtProcessor)
+	iamRemote, err := data.NewIamRemote(bootstrap, iDialerManager)
 	if err != nil {
 		return nil, nil, err
 	}
