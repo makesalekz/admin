@@ -15,4 +15,5 @@ var ProviderSet = wire.NewSet(
 	NewMediaRemote,
 	NewIamRemote,
 	NewRbacRemote,
+	NewTenantsRemote,
 )

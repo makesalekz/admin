@@ -16,18 +16,22 @@ type MediaRemote struct {
 func NewMediaRemote(
 	conf *conf.Bootstrap,
 	dm dialer.IDialerManager,
-) (*MediaRemote, error) {
+) (*MediaRemote, func(), error) {
 	dialer, err := dm.NewServiceDialer("media", conf.Discovery.Media)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
+	}
+
+	cleanup := func() {
+		dialer.Close()
 	}
 
 	return &MediaRemote{
 		dialer: dialer,
-	}, nil
+	}, cleanup, nil
 }
 
-func (r *MediaRemote) GetClient(ctx context.Context) (media_v1.MediaServiceClient, error) {
+func (r *MediaRemote) getMediaClient(ctx context.Context) (media_v1.MediaServiceClient, error) {
 	conn, err := r.dialer.Connect(ctx)
 	if err != nil {
 		return nil, v1.ErrorGrpcConnection("can't connect to media: %s", err.Error())
@@ -37,7 +41,7 @@ func (r *MediaRemote) GetClient(ctx context.Context) (media_v1.MediaServiceClien
 }
 
 func (r *MediaRemote) UploadMedia(ctx context.Context, req *media_v1.UploadMediaRequest) (*media_v1.MediaReply, error) {
-	mediaClient, err := r.GetClient(ctx)
+	mediaClient, err := r.getMediaClient(ctx)
 	if err != nil {
 		return nil, err
 	}

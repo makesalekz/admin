@@ -10,4 +10,5 @@ var ProviderSet = wire.NewSet(
 	NewBffMediaService,
 	NewBffIamService,
 	NewBffRbacService,
+	NewBffTenantsService,
 )

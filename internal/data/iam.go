@@ -17,15 +17,19 @@ type IamRemote struct {
 func NewIamRemote(
 	conf *conf.Bootstrap,
 	dm dialer.IDialerManager,
-) (*IamRemote, error) {
+) (*IamRemote, func(), error) {
 	dialer, err := dm.NewServiceDialer("iam", conf.Discovery.Iam)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
+	}
+
+	cleanup := func() {
+		dialer.Close()
 	}
 
 	return &IamRemote{
 		dialer: dialer,
-	}, nil
+	}, cleanup, nil
 }
 
 func (r *IamRemote) getUsersClient(ctx context.Context) (iam_v1.UsersClient, error) {

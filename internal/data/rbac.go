@@ -17,15 +17,19 @@ type RbacRemote struct {
 func NewRbacRemote(
 	conf *conf.Bootstrap,
 	dm dialer.IDialerManager,
-) (*RbacRemote, error) {
+) (*RbacRemote, func(), error) {
 	dialer, err := dm.NewServiceDialer("rbac", conf.Discovery.Rbac)
 	if err != nil {
-		return nil, err
+		return nil, nil, err
+	}
+
+	cleanup := func() {
+		dialer.Close()
 	}
 
 	return &RbacRemote{
 		dialer: dialer,
-	}, nil
+	}, cleanup, nil
 }
 
 func (r *RbacRemote) getPermissionsClient(ctx context.Context) (rbac_v1.PermissionsClient, error) {

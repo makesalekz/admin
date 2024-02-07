@@ -39,36 +39,49 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 	if err != nil {
 		return nil, nil, err
 	}
-	mediaRemote, err := data.NewMediaRemote(bootstrap, iDialerManager)
+	mediaRemote, cleanup, err := data.NewMediaRemote(bootstrap, iDialerManager)
 	if err != nil {
 		return nil, nil, err
 	}
 	bffMediaUseCase, err := biz.NewBffMediaUseCase(mediaRemote)
 	if err != nil {
+		cleanup()
 		return nil, nil, err
 	}
 	errorHelper := service.NewErrorHelper(logger)
 	bffMediaService := service.NewBffMediaService(bffMediaUseCase, errorHelper)
-	iamRemote, err := data.NewIamRemote(bootstrap, iDialerManager)
+	iamRemote, cleanup2, err := data.NewIamRemote(bootstrap, iDialerManager)
 	if err != nil {
+		cleanup()
 		return nil, nil, err
 	}
 	bffIamUseCase, err := biz.NewBffIamUseCase(iamRemote)
 	if err != nil {
+		cleanup2()
+		cleanup()
 		return nil, nil, err
 	}
 	bffIamService := service.NewBffIamService(bffIamUseCase, errorHelper)
-	rbacRemote, err := data.NewRbacRemote(bootstrap, iDialerManager)
+	rbacRemote, cleanup3, err := data.NewRbacRemote(bootstrap, iDialerManager)
 	if err != nil {
+		cleanup2()
+		cleanup()
 		return nil, nil, err
 	}
 	bffRbacUseCase, err := biz.NewBffRbacUseCase(rbacRemote)
 	if err != nil {
+		cleanup3()
+		cleanup2()
+		cleanup()
 		return nil, nil, err
 	}
 	bffRbacService := service.NewBffRbacService(bffRbacUseCase, errorHelper)
-	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService, bffRbacService)
+	bffTenantsService := service.NewBffTenantsService()
+	httpServer := server.NewHTTPServer(bootstrap, jwtProcessor, bffMediaService, bffIamService, bffRbacService, bffTenantsService)
 	app := newApp(logger, configConfig, httpServer)
 	return app, func() {
+		cleanup3()
+		cleanup2()
+		cleanup()
 	}, nil
 }

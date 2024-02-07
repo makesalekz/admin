@@ -49,8 +49,10 @@ var _activeRequests = prometheus.NewGaugeVec(prometheus.GaugeOpts{
 
 func NewWhiteListMatcher() selector.MatchFunc {
 	whiteList := make(map[string]struct{})
-	whiteList["/bff_cal_mobile.v1.BffIam/AuthByPhone"] = struct{}{}
-	whiteList["/bff_cal_mobile.v1.BffIam/AuthByCode"] = struct{}{}
+	whiteList["/bff_admin.v1.BffIam/AuthByPhone"] = struct{}{}
+	whiteList["/bff_admin.v1.BffIam/AuthByCode"] = struct{}{}
+	whiteList["/bff_admin.v1.BffTenants/ShownInvite"] = struct{}{}
+	whiteList["/bff_admin.v1.BffTenants/DeclineInvite"] = struct{}{}
 	return func(_ context.Context, operation string) bool {
 		if _, ok := whiteList[operation]; ok {
 			return false
@@ -66,6 +68,7 @@ func NewHTTPServer(
 	media *service.BffMediaService,
 	iam *service.BffIamService,
 	rbac *service.BffRbacService,
+	tenants *service.BffTenantsService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
@@ -125,6 +128,7 @@ func NewHTTPServer(
 	v1.RegisterBffMediaHTTPServer(srv, media)
 	v1.RegisterBffIamHTTPServer(srv, iam)
 	v1.RegisterBffRbacHTTPServer(srv, rbac)
+	v1.RegisterBffTenantsHTTPServer(srv, tenants)
 
 	registerTechRoutes(srv)
 
