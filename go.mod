@@ -1,24 +1,21 @@
-module gitlab.calendaria.team/services/bff-cal-mobile
+module gitlab.calendaria.team/services/bff/admin
 
 go 1.21.3
 
 require (
 	github.com/gabriel-vasile/mimetype v1.4.3
-	github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20240105030612-34d9666e0e1b
+	github.com/go-kratos/kratos/contrib/metrics/prometheus/v2 v2.0.0-20240119085030-a556a2b53120
 	github.com/go-kratos/kratos/v2 v2.7.2
 	github.com/google/wire v0.5.0
 	github.com/prometheus/client_golang v1.18.0
-	gitlab.calendaria.team/services/chats v0.3.5
-	gitlab.calendaria.team/services/contacts v1.5.0
-	gitlab.calendaria.team/services/events v0.3.1
-	gitlab.calendaria.team/services/iam v1.3.0
-	gitlab.calendaria.team/services/media v1.1.0
-	gitlab.calendaria.team/services/notifications v1.1.0
-	gitlab.calendaria.team/services/utils v0.0.11
+	gitlab.calendaria.team/services/iam v1.6.0
+	gitlab.calendaria.team/services/media v1.2.0
+	gitlab.calendaria.team/services/rbac v0.3.2
+	gitlab.calendaria.team/services/tenants v0.3.0
+	gitlab.calendaria.team/services/utils v0.2.8
 	go.uber.org/automaxprocs v1.5.3
-	golang.org/x/exp v0.0.0-20240112132812-db7319d0e0e3
 	google.golang.org/genproto/googleapis/api v0.0.0-20240108191215-35c7eff3a6b1
-	google.golang.org/grpc v1.60.1
+	google.golang.org/grpc v1.61.0
 	google.golang.org/protobuf v1.32.0
 )
 
@@ -67,15 +64,17 @@ require (
 	github.com/prometheus/common v0.45.0 // indirect
 	github.com/prometheus/procfs v0.12.0 // indirect
 	github.com/ryanuber/go-glob v1.0.0 // indirect
+	github.com/stretchr/testify v1.8.4 // indirect
 	go.opentelemetry.io/otel v1.16.0 // indirect
 	go.opentelemetry.io/otel/metric v1.16.0 // indirect
 	go.opentelemetry.io/otel/trace v1.16.0 // indirect
 	go.uber.org/multierr v1.11.0 // indirect
 	go.uber.org/zap v1.26.0 // indirect
-	golang.org/x/crypto v0.16.0 // indirect
-	golang.org/x/net v0.19.0 // indirect
-	golang.org/x/sync v0.5.0 // indirect
-	golang.org/x/sys v0.15.0 // indirect
+	golang.org/x/crypto v0.18.0 // indirect
+	golang.org/x/exp v0.0.0-20240112132812-db7319d0e0e3 // indirect
+	golang.org/x/net v0.20.0 // indirect
+	golang.org/x/sync v0.6.0 // indirect
+	golang.org/x/sys v0.16.0 // indirect
 	golang.org/x/text v0.14.0 // indirect
 	golang.org/x/time v0.3.0 // indirect
 	google.golang.org/genproto v0.0.0-20240102182953-50ed04b92917 // indirect

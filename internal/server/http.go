@@ -5,6 +5,14 @@ import (
 	"io"
 	"net/http"
 
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
+	"gitlab.calendaria.team/services/bff/admin/internal/conf"
+	"gitlab.calendaria.team/services/bff/admin/internal/service"
+	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
+	"gitlab.calendaria.team/services/utils/v1/jwt"
+	metrics "gitlab.calendaria.team/services/utils/v1/middlewares/metrics"
+	auth "gitlab.calendaria.team/services/utils/v2/middlewares/auth"
+
 	"github.com/gabriel-vasile/mimetype"
 	prom "github.com/go-kratos/kratos/contrib/metrics/prometheus/v2"
 	"github.com/go-kratos/kratos/v2/errors"
@@ -14,13 +22,6 @@ import (
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/service"
-	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
-	"gitlab.calendaria.team/services/utils/v1/jwt"
-	auth "gitlab.calendaria.team/services/utils/v1/middlewares/auth"
-	metrics "gitlab.calendaria.team/services/utils/v1/middlewares/metrics"
 	"google.golang.org/genproto/googleapis/api/httpbody"
 )
 
@@ -48,9 +49,11 @@ var _activeRequests = prometheus.NewGaugeVec(prometheus.GaugeOpts{
 
 func NewWhiteListMatcher() selector.MatchFunc {
 	whiteList := make(map[string]struct{})
-	whiteList["/bff_cal_mobile.v1.BffIam/AuthByPhone"] = struct{}{}
-	whiteList["/bff_cal_mobile.v1.BffIam/AuthByCode"] = struct{}{}
-	return func(ctx context.Context, operation string) bool {
+	whiteList["/bff_admin.v1.BffIam/AuthByPhone"] = struct{}{}
+	whiteList["/bff_admin.v1.BffIam/AuthByCode"] = struct{}{}
+	whiteList["/bff_admin.v1.BffTenants/ShownInvite"] = struct{}{}
+	whiteList["/bff_admin.v1.BffTenants/DeclineInvite"] = struct{}{}
+	return func(_ context.Context, operation string) bool {
 		if _, ok := whiteList[operation]; ok {
 			return false
 		}
@@ -64,10 +67,8 @@ func NewHTTPServer(
 	jwtp *jwt.JwtProcessor,
 	media *service.BffMediaService,
 	iam *service.BffIamService,
-	contacts *service.BffContactsService,
-	notifications *service.BffNotificationsService,
-	events *service.BffEventsService,
-	chats *service.BffChatsService,
+	rbac *service.BffRbacService,
+	tenants *service.BffTenantsService,
 ) *khttp.Server {
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
@@ -75,6 +76,7 @@ func NewHTTPServer(
 			metadata.Server(),
 			selector.Server(
 				auth.Server(jwtp),
+				auth.BffMetaServer(jwtp),
 			).
 				Match(NewWhiteListMatcher()).
 				Build(),
@@ -125,10 +127,8 @@ func NewHTTPServer(
 
 	v1.RegisterBffMediaHTTPServer(srv, media)
 	v1.RegisterBffIamHTTPServer(srv, iam)
-	v1.RegisterBffContactsHTTPServer(srv, contacts)
-	v1.RegisterBffNotificationsHTTPServer(srv, notifications)
-	v1.RegisterBffEventsHTTPServer(srv, events)
-	v1.RegisterBffChatsHTTPServer(srv, chats)
+	v1.RegisterBffRbacHTTPServer(srv, rbac)
+	v1.RegisterBffTenantsHTTPServer(srv, tenants)
 
 	registerTechRoutes(srv)
 

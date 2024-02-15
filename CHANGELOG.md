@@ -7,6 +7,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.9.0] - 26-01-2024
+
+### Added [0.9.0]
+
+- Added BffIam_GetUser
+- Added DirectChatList [Links,Attachments]
+
 ## [0.8.3] - 16-01-2024
 
 ### Added [0.8.3]

@@ -1,0 +1,163 @@
+syntax = "proto3";
+
+package bff_admin.v1;
+
+import "google/api/annotations.proto";
+import "api/tenants/v1/groups.proto";
+import "api/tenants/v1/invites.proto";
+import "api/tenants/v1/members.proto";
+import "api/tenants/v1/tenants.proto";
+import "api/tenants/v1/models.proto";
+import "api/utils/v1/models.proto";
+
+option go_package = "gitlab.calendaria.team/services/bff-admin/api/bff-admin/v1;bff_admin_v1";
+option java_multiple_files = true;
+option java_package = "bff_admin.v1";
+
+service BffTenants {
+  // Tenants
+  rpc CreateTenant(tenants.v1.CreateTenantRequest)
+      returns (tenants.v1.TenantReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants"
+      body: "*"
+    };
+  };
+  rpc UpdateCurrentTenant(tenants.v1.UpdateTenantRequest)
+      returns (tenants.v1.TenantReply) {
+    option (google.api.http) = {
+      put: "/v1/tenants/current"
+      body: "*"
+    };
+  };
+  rpc DeleteCurrentTenant(utils.v1.EmptyRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/tenants/current"
+    };
+  };
+  rpc GetCurrentTenant(utils.v1.EmptyRequest) returns (tenants.v1.TenantReply) {
+    option (google.api.http) = {
+      get: "/v1/tenants/current"
+    };
+  };
+  rpc ListTenants(tenants.v1.ListTenantsRequest)
+      returns (tenants.v1.ListTenantsReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/list"
+      body: "*"
+    };
+  };
+  // Members
+  rpc CreateMembers(tenants.v1.CreateMembersRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/members"
+      body: "*"
+    };
+  };
+  rpc DeleteMember(tenants.v1.MemberRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/tenants/members/{memberId}"
+    };
+  };
+  rpc GetMember(tenants.v1.MemberRequest) returns (tenants.v1.MemberReply) {
+    option (google.api.http) = {
+      get: "/v1/tenants/members/{memberId}"
+    };
+  };
+  rpc ListMembers(tenants.v1.ListMembersRequest)
+      returns (tenants.v1.ListMembersReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/members/list"
+      body: "*"
+    };
+  };
+  // Invites
+  rpc CreateInvites(tenants.v1.CreateInvitesRequest)
+      returns (tenants.v1.ListInvitesReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/invites"
+      body: "*"
+    };
+  };
+  rpc CancelInvite(tenants.v1.InviteRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      put: "/v1/tenants/invites/{inviteId}"
+      body: "*"
+    };
+  };
+  rpc DeleteInvite(tenants.v1.InviteRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/tenants/invites/{inviteId}"
+    };
+  };
+  rpc ListInvites(tenants.v1.ListInvitesRequest)
+      returns (tenants.v1.ListInvitesReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/invites/list"
+      body: "*"
+    };
+  };
+  rpc AcceptInvite(tenants.v1.InviteCodeRequest)
+      returns (tenants.v1.TenantReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/invites/accept"
+      body: "*"
+    };
+  };
+  rpc ShownInvite(tenants.v1.InviteCodeRequest)
+      returns (tenants.v1.TenantReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/invites/shown"
+      body: "*"
+    };
+  };
+  rpc DeclineInvite(tenants.v1.InviteCodeRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/invites/decline"
+      body: "*"
+    };
+  };
+  // Gorups
+  rpc CreateGroup(tenants.v1.CreateGroupRequest)
+      returns (tenants.v1.GroupReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/groups"
+      body: "*"
+    };
+  };
+  rpc UpdateGroup(tenants.v1.UpdateGroupRequest)
+      returns (tenants.v1.GroupReply) {
+    option (google.api.http) = {
+      put: "/v1/tenants/groups/{groupId}"
+      body: "*"
+    };
+  };
+  rpc DeleteGroup(tenants.v1.GroupRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/tenants/groups/{groupId}"
+    };
+  };
+  rpc ListGroups(tenants.v1.ListGroupsRequest)
+      returns (tenants.v1.ListGroupsReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/groups/list"
+      body: "*"
+    };
+  };
+  rpc AddMembersToGroup(tenants.v1.GroupMembersRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/groups/{groupId}/members"
+      body: "*"
+    };
+  };
+  rpc RemoveMembersFromGroup(tenants.v1.GroupMembersRequest)
+      returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      post: "/v1/tenants/groups/{groupId}/members/remove"
+      body: "*"
+    };
+  };
+}

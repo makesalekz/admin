@@ -1,0 +1,90 @@
+syntax = "proto3";
+
+package bff_admin.v1;
+
+import "google/api/annotations.proto";
+import "api/iam/v1/auth.proto";
+import "api/iam/v1/privacy.proto";
+import "api/iam/v1/settings.proto";
+import "api/iam/v1/users.proto";
+import "api/utils/v1/models.proto";
+
+option go_package = "gitlab.calendaria.team/services/bff-admin/api/bff-admin/v1;bff_admin_v1";
+option java_multiple_files = true;
+option java_package = "bff_admin.v1";
+
+service BffIam {
+  rpc GetOwnProfile(utils.v1.EmptyRequest) returns (iam.v1.UserFullReply) {
+    option (google.api.http) = {
+      get: "/v1/users/me"
+    };
+  };
+  rpc UpdateOwnProfile(iam.v1.UpdateOwnProfileRequest)
+      returns (iam.v1.UserFullReply) {
+    option (google.api.http) = {
+      post: "/v1/users/me"
+      body: "*"
+    };
+  };
+  rpc DeleteOwnProfile(utils.v1.EmptyRequest) returns (utils.v1.EmptyReply) {
+    option (google.api.http) = {
+      delete: "/v1/users/me"
+    };
+  };
+  rpc GetUserFull(iam.v1.GetUserRequest) returns (iam.v1.UserFullReply) {
+    option (google.api.http) = {
+      get: "/v1/users/{userId}/full"
+    };
+  };
+  rpc GetUser(iam.v1.GetUserRequest) returns (iam.v1.UserReply) {
+    option (google.api.http) = {
+      get: "/v1/users/{userId}"
+    };
+  };
+  rpc ListUsers(iam.v1.ListUsersRequest) returns (iam.v1.UsersReply) {
+    option (google.api.http) = {
+      post: "/v1/users/list"
+      body: "*"
+    };
+  };
+  rpc GetSettings(utils.v1.EmptyRequest) returns (iam.v1.SettingsReply) {
+    option (google.api.http) = {
+      get: "/v1/users/me/settings"
+    };
+  };
+  rpc UpdateSettings(iam.v1.SettingsRequest) returns (iam.v1.SettingsReply) {
+    option (google.api.http) = {
+      put: "/v1/users/me/settings"
+      body: "*"
+    };
+  };
+  rpc GetPrivacy(utils.v1.EmptyRequest) returns (iam.v1.PrivacyReply) {
+    option (google.api.http) = {
+      get: "/v1/users/me/privacy"
+    };
+  };
+  rpc UpdatePrivacy(iam.v1.PrivacyRequest) returns (iam.v1.PrivacyReply) {
+    option (google.api.http) = {
+      put: "/v1/users/me/privacy"
+      body: "*"
+    };
+  };
+  rpc AuthByPhone(iam.v1.AuthByPhoneRequest) returns (iam.v1.AuthByPhoneReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/phone"
+      body: "*"
+    };
+  };
+  rpc AuthByCode(iam.v1.AuthByCodeRequest) returns (iam.v1.TokenReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/code"
+      body: "*"
+    };
+  };
+  rpc RefreshToken(iam.v1.TenantRequest) returns (iam.v1.TokenReply) {
+    option (google.api.http) = {
+      post: "/v1/auth/token"
+      body: "*"
+    };
+  };
+}

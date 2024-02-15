@@ -6,8 +6,6 @@ import "github.com/google/wire"
 var ProviderSet = wire.NewSet(
 	NewBffMediaUseCase,
 	NewBffIamUseCase,
-	NewBffContactsUseCase,
-	NewBffNotificaionsUseCase,
-	NewBffEventsUseCase,
-	NewBffChatsUseCase,
+	NewBffRbacUseCase,
+	NewBffTenantsUseCase,
 )

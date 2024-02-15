@@ -3,35 +3,47 @@ package data
 import (
 	"context"
 
-	v1 "gitlab.calendaria.team/services/bff-cal-mobile/api/bff-cal-mobile/v1"
-	"gitlab.calendaria.team/services/bff-cal-mobile/internal/conf"
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
+	"gitlab.calendaria.team/services/bff/admin/internal/conf"
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
-	"gitlab.calendaria.team/services/utils/v1/dialer"
+	"gitlab.calendaria.team/services/utils/v2/dialer"
 )
 
 type MediaRemote struct {
-	dialer *dialer.Dialer
-	conf   *conf.Bootstrap
+	dialer dialer.IDialer
 }
 
-func NewMediaRemote(dialer *dialer.Dialer, conf *conf.Bootstrap) (*MediaRemote, error) {
+func NewMediaRemote(
+	conf *conf.Bootstrap,
+	dm dialer.IDialerManager,
+) (*MediaRemote, func(), error) {
+	dialer, err := dm.NewServiceDialer("media", conf.Discovery.Media)
+	if err != nil {
+		return nil, nil, err
+	}
+
+	cleanup := func() {
+		dialer.Close()
+	}
+
 	return &MediaRemote{
 		dialer: dialer,
-		conf:   conf,
-	}, nil
+	}, cleanup, nil
 }
 
-func (r *MediaRemote) GetClient(ctx context.Context) (media_v1.MediaServiceClient, error) {
-	return dialer.NewDialerBuilder(r.dialer, media_v1.NewMediaServiceClient).
-		SetEndpoint(r.conf.Discovery.Media).
-		SetTimeout(r.conf.Discovery.MediaTimeout.AsDuration()).
-		Conn(ctx, nil)
+func (r *MediaRemote) getMediaClient(ctx context.Context) (media_v1.MediaServiceClient, error) {
+	conn, err := r.dialer.Connect(ctx)
+	if err != nil {
+		return nil, v1.ErrorGrpcConnection("can't connect to media: %s", err.Error())
+	}
+
+	return media_v1.NewMediaServiceClient(conn), nil
 }
 
 func (r *MediaRemote) UploadMedia(ctx context.Context, req *media_v1.UploadMediaRequest) (*media_v1.MediaReply, error) {
-	mediaClient, err := r.GetClient(ctx)
+	mediaClient, err := r.getMediaClient(ctx)
 	if err != nil {
-		return nil, v1.ErrorGrpcConnection("can't connect to media: %v", err)
+		return nil, err
 	}
 
 	replyMedia, err := mediaClient.UploadMedia(ctx, req)

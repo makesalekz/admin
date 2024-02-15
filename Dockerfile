@@ -24,4 +24,4 @@ WORKDIR /app
 EXPOSE 8000
 VOLUME /data/conf
 
-CMD ["./bff-cal-mobile", "-conf", "/data/conf/config.yaml"]
+CMD ["./bff-admin", "-conf", "/data/conf/config.yaml"]
