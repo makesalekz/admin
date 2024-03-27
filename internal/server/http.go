@@ -25,6 +25,8 @@ import (
 	"google.golang.org/genproto/googleapis/api/httpbody"
 )
 
+const APP_ID = "admin"
+
 var _metricSeconds = prometheus.NewHistogramVec(prometheus.HistogramOpts{
 	Namespace: "server",
 	Subsystem: "requests",
@@ -76,7 +78,7 @@ func NewHTTPServer(
 			metadata.Server(),
 			selector.Server(
 				auth.Server(jwtp),
-				auth.BffMetaServer(jwtp),
+				auth.BffMetaServer(jwtp, APP_ID),
 			).
 				Match(NewWhiteListMatcher()).
 				Build(),

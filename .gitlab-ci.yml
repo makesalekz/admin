@@ -1,8 +1,11 @@
 include:
   - project: 'deploy/dev'
-    file: '/go-microservice.yml'
+    file: '/go-app.yml'
     ref: 'main'
-  
+    
+lint dev:
+  extends: .lint-dev
+
 build dev:
   extends: .build-dev
 
@@ -22,9 +25,9 @@ deploy dev:
     - export VAULT_ADDRESS=http://vault:8200
     - export VAULT_ROLE_ID=$(docker exec vault vault read -field=role_id auth/approle/role/app-${SERVICE_NAME}/role-id)
     - export VAULT_SECRET_ID=$(docker exec vault vault write -field=secret_id -f auth/approle/role/app-${SERVICE_NAME}/secret-id)
-    - docker compose --profile=stage down
+    - docker compose down
    # service up
-    - docker compose --profile=stage up -d
+    - docker compose up -d service
     - echo ${SERVICE_NAME} deployed successfully on dev
   
 build:
