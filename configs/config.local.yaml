@@ -1,0 +1,14 @@
+server:
+  http:
+    addr: 0.0.0.0:8101
+    timeout: 30s
+nats: nats://localhost:4222
+discovery:
+  iam: localhost:9000
+  iam_timeout: 30s
+  media: localhost:9004
+  media_timeout: 30s
+  tenants: localhost:9007
+  tenants_timeout: 30s
+  rbac: localhost:9009
+  rbac_timeout: 30s
