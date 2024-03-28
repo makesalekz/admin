@@ -12,6 +12,7 @@ import (
 	"gitlab.calendaria.team/services/utils/v1/jwt"
 	metrics "gitlab.calendaria.team/services/utils/v1/middlewares/metrics"
 	auth "gitlab.calendaria.team/services/utils/v2/middlewares/auth"
+	u_tracing "gitlab.calendaria.team/services/utils/v2/tracing"
 
 	"github.com/gabriel-vasile/mimetype"
 	prom "github.com/go-kratos/kratos/contrib/metrics/prometheus/v2"
@@ -19,6 +20,7 @@ import (
 	"github.com/go-kratos/kratos/v2/middleware/metadata"
 	"github.com/go-kratos/kratos/v2/middleware/recovery"
 	"github.com/go-kratos/kratos/v2/middleware/selector"
+	"github.com/go-kratos/kratos/v2/middleware/tracing"
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
@@ -71,11 +73,18 @@ func NewHTTPServer(
 	iam *service.BffIamService,
 	rbac *service.BffRbacService,
 	tenants *service.BffTenantsService,
+	tracer *u_tracing.Tracer,
 ) *khttp.Server {
+	err := tracer.Initialize()
+	if err != nil {
+		panic(err)
+	}
+
 	var opts = []khttp.ServerOption{
 		khttp.Middleware(
 			recovery.Recovery(),
 			metadata.Server(),
+			tracing.Server(),
 			selector.Server(
 				auth.Server(jwtp),
 				auth.BffMetaServer(jwtp, APP_ID),
