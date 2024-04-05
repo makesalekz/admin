@@ -1,8 +1,8 @@
 include:
-  - project: 'deploy/dev'
-    file: '/go-app.yml'
-    ref: 'main'
-    
+  - project: "deploy/dev"
+    file: "/go-app.yml"
+    ref: "main"
+
 lint dev:
   extends: .lint-dev
 
@@ -26,12 +26,25 @@ deploy dev:
     - export VAULT_ROLE_ID=$(docker exec vault vault read -field=role_id auth/approle/role/app-${SERVICE_NAME}/role-id)
     - export VAULT_SECRET_ID=$(docker exec vault vault write -field=secret_id -f auth/approle/role/app-${SERVICE_NAME}/secret-id)
     - docker compose down
-   # service up
+    # service up
     - docker compose up -d service
     - echo ${SERVICE_NAME} deployed successfully on dev
-  
+
 build:
-  extends: .build
+  tags:
+    - $CI_ENVIRONMENT_NAME-go
+  rules:
+    - if: $CI_COMMIT_BRANCH == "stage"
+  stage: build
+  variables:
+    AWS_ACCOUNT_ID: 704850336428
+    ECR_REGION: eu-north-1
+    ECR_DOMAIN: ${AWS_ACCOUNT_ID}.dkr.ecr.${ECR_REGION}.amazonaws.com
+    TAG: ${ECR_DOMAIN}/$CI_PROJECT_PATH:${IMAGE_TAG}
+  script:
+    - aws ecr get-login-password --region ${ECR_REGION} | docker login --username AWS --password-stdin ${ECR_DOMAIN}
+    - docker build --build-arg ENV=$CI_ENVIRONMENT_NAME --build-arg TOKEN=$CI_JOB_TOKEN --ssh rsa=$HOME/.ssh/id_rsa -t ${TAG} .
+    - docker push "${TAG}"
 
 helm-lint:
   extends: .helm-lint
