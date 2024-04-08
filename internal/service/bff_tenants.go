@@ -16,8 +16,14 @@ type BffTenantsService struct {
 	eh *ErrorHelper
 }
 
-func NewBffTenantsService() *BffTenantsService {
-	return &BffTenantsService{}
+func NewBffTenantsService(
+	uc *biz.BffTenantsUseCase,
+	eh *ErrorHelper,
+) *BffTenantsService {
+	return &BffTenantsService{
+		uc: uc,
+		eh: eh,
+	}
 }
 
 func (s *BffTenantsService) CreateTenant(ctx context.Context, req *tenants_v1.CreateTenantRequest) (*tenants_v1.TenantReply, error) {

@@ -8,12 +8,10 @@ import (
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
-// BffUseCase is a Greeter usecase.
 type BffTenantsUseCase struct {
 	tenants *data.TenantsRemote
 }
 
-// NewGreeterUsecase new a Greeter usecase.
 func NewBffTenantsUseCase(
 	tenants *data.TenantsRemote,
 ) (*BffTenantsUseCase, error) {

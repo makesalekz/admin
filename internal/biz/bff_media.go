@@ -7,12 +7,10 @@ import (
 	media_v1 "gitlab.calendaria.team/services/media/api/media/v1"
 )
 
-// BffUseCase is a Greeter usecase.
 type BffMediaUseCase struct {
 	media *data.MediaRemote
 }
 
-// NewGreeterUsecase new a Greeter usecase.
 func NewBffMediaUseCase(
 	media *data.MediaRemote,
 ) (*BffMediaUseCase, error) {
