@@ -218,6 +218,15 @@ func (s *BffTenantsService) DeleteGroup(ctx context.Context, req *tenants_v1.Gro
 	return reply, nil
 }
 
+func (s *BffTenantsService) GetGroupFull(ctx context.Context, req *tenants_v1.GroupRequest) (*v1.GroupFullReply, error) {
+	reply, err := s.uc.GetGroupFull(ctx, req)
+	if err != nil {
+		return nil, s.eh.wrapError(err)
+	}
+
+	return reply, nil
+}
+
 func (s *BffTenantsService) ListGroups(ctx context.Context, req *tenants_v1.ListGroupsRequest) (*tenants_v1.ListGroupsReply, error) {
 	reply, err := s.uc.ListGroups(ctx, req)
 	if err != nil {

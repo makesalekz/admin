@@ -33,6 +33,7 @@ const OperationBffTenantsDeleteGroup = "/bff_admin.v1.BffTenants/DeleteGroup"
 const OperationBffTenantsDeleteInvite = "/bff_admin.v1.BffTenants/DeleteInvite"
 const OperationBffTenantsDeleteMember = "/bff_admin.v1.BffTenants/DeleteMember"
 const OperationBffTenantsGetCurrentTenant = "/bff_admin.v1.BffTenants/GetCurrentTenant"
+const OperationBffTenantsGetGroupFull = "/bff_admin.v1.BffTenants/GetGroupFull"
 const OperationBffTenantsGetMember = "/bff_admin.v1.BffTenants/GetMember"
 const OperationBffTenantsListGroups = "/bff_admin.v1.BffTenants/ListGroups"
 const OperationBffTenantsListInvites = "/bff_admin.v1.BffTenants/ListInvites"
@@ -60,6 +61,7 @@ type BffTenantsHTTPServer interface {
 	// DeleteMember Members
 	DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error)
 	GetCurrentTenant(context.Context, *v11.EmptyRequest) (*v1.TenantReply, error)
+	GetGroupFull(context.Context, *v1.GroupRequest) (*GroupFullReply, error)
 	GetMember(context.Context, *v1.MemberRequest) (*v1.MemberReply, error)
 	ListGroups(context.Context, *v1.ListGroupsRequest) (*v1.ListGroupsReply, error)
 	ListInvites(context.Context, *v1.ListInvitesRequest) (*v1.ListInvitesReply, error)
@@ -91,6 +93,7 @@ func RegisterBffTenantsHTTPServer(s *http.Server, srv BffTenantsHTTPServer) {
 	r.POST("/v1/tenants/groups", _BffTenants_CreateGroup0_HTTP_Handler(srv))
 	r.PUT("/v1/tenants/groups/{groupId}", _BffTenants_UpdateGroup0_HTTP_Handler(srv))
 	r.DELETE("/v1/tenants/groups/{groupId}", _BffTenants_DeleteGroup0_HTTP_Handler(srv))
+	r.GET("/v1/tenants/groups/{groupId}", _BffTenants_GetGroupFull0_HTTP_Handler(srv))
 	r.POST("/v1/tenants/groups/list", _BffTenants_ListGroups0_HTTP_Handler(srv))
 	r.POST("/v1/tenants/groups/{groupId}/members", _BffTenants_AddMembersToGroup0_HTTP_Handler(srv))
 	r.POST("/v1/tenants/groups/{groupId}/members/remove", _BffTenants_RemoveMembersFromGroup0_HTTP_Handler(srv))
@@ -492,6 +495,28 @@ func _BffTenants_DeleteGroup0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx ht
 	}
 }
 
+func _BffTenants_GetGroupFull0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx http.Context) error {
+	return func(ctx http.Context) error {
+		var in v1.GroupRequest
+		if err := ctx.BindQuery(&in); err != nil {
+			return err
+		}
+		if err := ctx.BindVars(&in); err != nil {
+			return err
+		}
+		http.SetOperation(ctx, OperationBffTenantsGetGroupFull)
+		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
+			return srv.GetGroupFull(ctx, req.(*v1.GroupRequest))
+		})
+		out, err := h(ctx, &in)
+		if err != nil {
+			return err
+		}
+		reply := out.(*GroupFullReply)
+		return ctx.Result(200, reply)
+	}
+}
+
 func _BffTenants_ListGroups0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
 		var in v1.ListGroupsRequest
@@ -577,6 +602,7 @@ type BffTenantsHTTPClient interface {
 	DeleteInvite(ctx context.Context, req *v1.InviteRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeleteMember(ctx context.Context, req *v1.MemberRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	GetCurrentTenant(ctx context.Context, req *v11.EmptyRequest, opts ...http.CallOption) (rsp *v1.TenantReply, err error)
+	GetGroupFull(ctx context.Context, req *v1.GroupRequest, opts ...http.CallOption) (rsp *GroupFullReply, err error)
 	GetMember(ctx context.Context, req *v1.MemberRequest, opts ...http.CallOption) (rsp *v1.MemberReply, err error)
 	ListGroups(ctx context.Context, req *v1.ListGroupsRequest, opts ...http.CallOption) (rsp *v1.ListGroupsReply, err error)
 	ListInvites(ctx context.Context, req *v1.ListInvitesRequest, opts ...http.CallOption) (rsp *v1.ListInvitesReply, err error)
@@ -744,6 +770,19 @@ func (c *BffTenantsHTTPClientImpl) GetCurrentTenant(ctx context.Context, in *v11
 	pattern := "/v1/tenants/current"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffTenantsGetCurrentTenant))
+	opts = append(opts, http.PathTemplate(pattern))
+	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return &out, nil
+}
+
+func (c *BffTenantsHTTPClientImpl) GetGroupFull(ctx context.Context, in *v1.GroupRequest, opts ...http.CallOption) (*GroupFullReply, error) {
+	var out GroupFullReply
+	pattern := "/v1/tenants/groups/{groupId}"
+	path := binding.EncodeURL(pattern, in, true)
+	opts = append(opts, http.Operation(OperationBffTenantsGetGroupFull))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "GET", path, nil, &out, opts...)
 	if err != nil {

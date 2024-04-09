@@ -8,6 +8,7 @@ import "api/tenants/v1/invites.proto";
 import "api/tenants/v1/members.proto";
 import "api/tenants/v1/tenants.proto";
 import "api/tenants/v1/models.proto";
+import "api/rbac/v1/assigns.proto";
 import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-admin/api/bff-admin/v1;bff_admin_v1";
@@ -131,6 +132,11 @@ service BffTenants {
       delete: "/v1/tenants/groups/{groupId}"
     };
   };
+  rpc GetGroupFull(tenants.v1.GroupRequest) returns (GroupFullReply) {
+    option (google.api.http) = {
+      get: "/v1/tenants/groups/{groupId}"
+    };
+  };
   rpc ListGroups(tenants.v1.ListGroupsRequest)
       returns (tenants.v1.ListGroupsReply) {
     option (google.api.http) = {
@@ -155,5 +161,11 @@ service BffTenants {
 }
 
 message UpdateTenantRequest {
-  string name = 2;
+  string name = 1;
+}
+
+message GroupFullReply {
+  tenants.v1.Group group = 1;
+  repeated tenants.v1.TenantMember members = 2;
+  repeated rbac.v1.AssignedRole roles = 3;
 }
