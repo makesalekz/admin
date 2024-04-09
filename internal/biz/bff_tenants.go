@@ -129,29 +129,64 @@ func (uc *BffTenantsUseCase) DeclineInvite(ctx context.Context, req *tenants_v1.
 }
 
 func (uc *BffTenantsUseCase) CreateGroup(ctx context.Context, req *tenants_v1.CreateGroupRequest) (*tenants_v1.GroupReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.create")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.CreateGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) UpdateGroup(ctx context.Context, req *tenants_v1.UpdateGroupRequest) (*tenants_v1.GroupReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.update")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.UpdateGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) DeleteGroup(ctx context.Context, req *tenants_v1.GroupRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.delete")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.DeleteGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) GetGroup(ctx context.Context, req *tenants_v1.GroupRequest) (*tenants_v1.GroupReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.read")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.GetGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) ListGroups(ctx context.Context, req *tenants_v1.ListGroupsRequest) (*tenants_v1.ListGroupsReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.read")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.ListGroups(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) AddMembersToGroup(ctx context.Context, req *tenants_v1.GroupMembersRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.manage")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.AddMembersToGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) RemoveMembersFromGroup(ctx context.Context, req *tenants_v1.GroupMembersRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.manage")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.RemoveMembersFromGroup(ctx, req)
 }
