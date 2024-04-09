@@ -66,10 +66,10 @@ type BffTenantsHTTPServer interface {
 	ListGroups(context.Context, *v1.ListGroupsRequest) (*v1.ListGroupsReply, error)
 	ListInvites(context.Context, *v1.ListInvitesRequest) (*v1.ListInvitesReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error)
-	ListTenants(context.Context, *v1.ListTenantsRequest) (*v1.ListTenantsReply, error)
+	ListTenants(context.Context, *v11.EmptyRequest) (*v1.ListTenantsReply, error)
 	RemoveMembersFromGroup(context.Context, *v1.GroupMembersRequest) (*v11.EmptyReply, error)
 	ShownInvite(context.Context, *v1.InviteCodeRequest) (*v1.TenantReply, error)
-	UpdateCurrentTenant(context.Context, *v1.UpdateTenantRequest) (*v1.TenantReply, error)
+	UpdateCurrentTenant(context.Context, *UpdateTenantRequest) (*v1.TenantReply, error)
 	UpdateGroup(context.Context, *v1.UpdateGroupRequest) (*v1.GroupReply, error)
 }
 
@@ -123,7 +123,7 @@ func _BffTenants_CreateTenant0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx h
 
 func _BffTenants_UpdateCurrentTenant0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.UpdateTenantRequest
+		var in UpdateTenantRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -132,7 +132,7 @@ func _BffTenants_UpdateCurrentTenant0_HTTP_Handler(srv BffTenantsHTTPServer) fun
 		}
 		http.SetOperation(ctx, OperationBffTenantsUpdateCurrentTenant)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.UpdateCurrentTenant(ctx, req.(*v1.UpdateTenantRequest))
+			return srv.UpdateCurrentTenant(ctx, req.(*UpdateTenantRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -183,7 +183,7 @@ func _BffTenants_GetCurrentTenant0_HTTP_Handler(srv BffTenantsHTTPServer) func(c
 
 func _BffTenants_ListTenants0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx http.Context) error {
 	return func(ctx http.Context) error {
-		var in v1.ListTenantsRequest
+		var in v11.EmptyRequest
 		if err := ctx.Bind(&in); err != nil {
 			return err
 		}
@@ -192,7 +192,7 @@ func _BffTenants_ListTenants0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx ht
 		}
 		http.SetOperation(ctx, OperationBffTenantsListTenants)
 		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.ListTenants(ctx, req.(*v1.ListTenantsRequest))
+			return srv.ListTenants(ctx, req.(*v11.EmptyRequest))
 		})
 		out, err := h(ctx, &in)
 		if err != nil {
@@ -607,10 +607,10 @@ type BffTenantsHTTPClient interface {
 	ListGroups(ctx context.Context, req *v1.ListGroupsRequest, opts ...http.CallOption) (rsp *v1.ListGroupsReply, err error)
 	ListInvites(ctx context.Context, req *v1.ListInvitesRequest, opts ...http.CallOption) (rsp *v1.ListInvitesReply, err error)
 	ListMembers(ctx context.Context, req *v1.ListMembersRequest, opts ...http.CallOption) (rsp *v1.ListMembersReply, err error)
-	ListTenants(ctx context.Context, req *v1.ListTenantsRequest, opts ...http.CallOption) (rsp *v1.ListTenantsReply, err error)
+	ListTenants(ctx context.Context, req *v11.EmptyRequest, opts ...http.CallOption) (rsp *v1.ListTenantsReply, err error)
 	RemoveMembersFromGroup(ctx context.Context, req *v1.GroupMembersRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	ShownInvite(ctx context.Context, req *v1.InviteCodeRequest, opts ...http.CallOption) (rsp *v1.TenantReply, err error)
-	UpdateCurrentTenant(ctx context.Context, req *v1.UpdateTenantRequest, opts ...http.CallOption) (rsp *v1.TenantReply, err error)
+	UpdateCurrentTenant(ctx context.Context, req *UpdateTenantRequest, opts ...http.CallOption) (rsp *v1.TenantReply, err error)
 	UpdateGroup(ctx context.Context, req *v1.UpdateGroupRequest, opts ...http.CallOption) (rsp *v1.GroupReply, err error)
 }
 
@@ -843,7 +843,7 @@ func (c *BffTenantsHTTPClientImpl) ListMembers(ctx context.Context, in *v1.ListM
 	return &out, nil
 }
 
-func (c *BffTenantsHTTPClientImpl) ListTenants(ctx context.Context, in *v1.ListTenantsRequest, opts ...http.CallOption) (*v1.ListTenantsReply, error) {
+func (c *BffTenantsHTTPClientImpl) ListTenants(ctx context.Context, in *v11.EmptyRequest, opts ...http.CallOption) (*v1.ListTenantsReply, error) {
 	var out v1.ListTenantsReply
 	pattern := "/v1/tenants/list"
 	path := binding.EncodeURL(pattern, in, false)
@@ -882,7 +882,7 @@ func (c *BffTenantsHTTPClientImpl) ShownInvite(ctx context.Context, in *v1.Invit
 	return &out, nil
 }
 
-func (c *BffTenantsHTTPClientImpl) UpdateCurrentTenant(ctx context.Context, in *v1.UpdateTenantRequest, opts ...http.CallOption) (*v1.TenantReply, error) {
+func (c *BffTenantsHTTPClientImpl) UpdateCurrentTenant(ctx context.Context, in *UpdateTenantRequest, opts ...http.CallOption) (*v1.TenantReply, error) {
 	var out v1.TenantReply
 	pattern := "/v1/tenants/current"
 	path := binding.EncodeURL(pattern, in, false)

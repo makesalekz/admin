@@ -51,10 +51,10 @@ const (
 type BffTenantsClient interface {
 	// Tenants
 	CreateTenant(ctx context.Context, in *v1.CreateTenantRequest, opts ...grpc.CallOption) (*v1.TenantReply, error)
-	UpdateCurrentTenant(ctx context.Context, in *v1.UpdateTenantRequest, opts ...grpc.CallOption) (*v1.TenantReply, error)
+	UpdateCurrentTenant(ctx context.Context, in *UpdateTenantRequest, opts ...grpc.CallOption) (*v1.TenantReply, error)
 	DeleteCurrentTenant(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	GetCurrentTenant(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.TenantReply, error)
-	ListTenants(ctx context.Context, in *v1.ListTenantsRequest, opts ...grpc.CallOption) (*v1.ListTenantsReply, error)
+	ListTenants(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.ListTenantsReply, error)
 	// Members
 	CreateMembers(ctx context.Context, in *v1.CreateMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	DeleteMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -94,7 +94,7 @@ func (c *bffTenantsClient) CreateTenant(ctx context.Context, in *v1.CreateTenant
 	return out, nil
 }
 
-func (c *bffTenantsClient) UpdateCurrentTenant(ctx context.Context, in *v1.UpdateTenantRequest, opts ...grpc.CallOption) (*v1.TenantReply, error) {
+func (c *bffTenantsClient) UpdateCurrentTenant(ctx context.Context, in *UpdateTenantRequest, opts ...grpc.CallOption) (*v1.TenantReply, error) {
 	out := new(v1.TenantReply)
 	err := c.cc.Invoke(ctx, BffTenants_UpdateCurrentTenant_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -121,7 +121,7 @@ func (c *bffTenantsClient) GetCurrentTenant(ctx context.Context, in *v11.EmptyRe
 	return out, nil
 }
 
-func (c *bffTenantsClient) ListTenants(ctx context.Context, in *v1.ListTenantsRequest, opts ...grpc.CallOption) (*v1.ListTenantsReply, error) {
+func (c *bffTenantsClient) ListTenants(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.ListTenantsReply, error) {
 	out := new(v1.ListTenantsReply)
 	err := c.cc.Invoke(ctx, BffTenants_ListTenants_FullMethodName, in, out, opts...)
 	if err != nil {
@@ -289,10 +289,10 @@ func (c *bffTenantsClient) RemoveMembersFromGroup(ctx context.Context, in *v1.Gr
 type BffTenantsServer interface {
 	// Tenants
 	CreateTenant(context.Context, *v1.CreateTenantRequest) (*v1.TenantReply, error)
-	UpdateCurrentTenant(context.Context, *v1.UpdateTenantRequest) (*v1.TenantReply, error)
+	UpdateCurrentTenant(context.Context, *UpdateTenantRequest) (*v1.TenantReply, error)
 	DeleteCurrentTenant(context.Context, *v11.EmptyRequest) (*v11.EmptyReply, error)
 	GetCurrentTenant(context.Context, *v11.EmptyRequest) (*v1.TenantReply, error)
-	ListTenants(context.Context, *v1.ListTenantsRequest) (*v1.ListTenantsReply, error)
+	ListTenants(context.Context, *v11.EmptyRequest) (*v1.ListTenantsReply, error)
 	// Members
 	CreateMembers(context.Context, *v1.CreateMembersRequest) (*v11.EmptyReply, error)
 	DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error)
@@ -323,7 +323,7 @@ type UnimplementedBffTenantsServer struct {
 func (UnimplementedBffTenantsServer) CreateTenant(context.Context, *v1.CreateTenantRequest) (*v1.TenantReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CreateTenant not implemented")
 }
-func (UnimplementedBffTenantsServer) UpdateCurrentTenant(context.Context, *v1.UpdateTenantRequest) (*v1.TenantReply, error) {
+func (UnimplementedBffTenantsServer) UpdateCurrentTenant(context.Context, *UpdateTenantRequest) (*v1.TenantReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method UpdateCurrentTenant not implemented")
 }
 func (UnimplementedBffTenantsServer) DeleteCurrentTenant(context.Context, *v11.EmptyRequest) (*v11.EmptyReply, error) {
@@ -332,7 +332,7 @@ func (UnimplementedBffTenantsServer) DeleteCurrentTenant(context.Context, *v11.E
 func (UnimplementedBffTenantsServer) GetCurrentTenant(context.Context, *v11.EmptyRequest) (*v1.TenantReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetCurrentTenant not implemented")
 }
-func (UnimplementedBffTenantsServer) ListTenants(context.Context, *v1.ListTenantsRequest) (*v1.ListTenantsReply, error) {
+func (UnimplementedBffTenantsServer) ListTenants(context.Context, *v11.EmptyRequest) (*v1.ListTenantsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTenants not implemented")
 }
 func (UnimplementedBffTenantsServer) CreateMembers(context.Context, *v1.CreateMembersRequest) (*v11.EmptyReply, error) {
@@ -418,7 +418,7 @@ func _BffTenants_CreateTenant_Handler(srv interface{}, ctx context.Context, dec 
 }
 
 func _BffTenants_UpdateCurrentTenant_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.UpdateTenantRequest)
+	in := new(UpdateTenantRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -430,7 +430,7 @@ func _BffTenants_UpdateCurrentTenant_Handler(srv interface{}, ctx context.Contex
 		FullMethod: BffTenants_UpdateCurrentTenant_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffTenantsServer).UpdateCurrentTenant(ctx, req.(*v1.UpdateTenantRequest))
+		return srv.(BffTenantsServer).UpdateCurrentTenant(ctx, req.(*UpdateTenantRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -472,7 +472,7 @@ func _BffTenants_GetCurrentTenant_Handler(srv interface{}, ctx context.Context, 
 }
 
 func _BffTenants_ListTenants_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.ListTenantsRequest)
+	in := new(v11.EmptyRequest)
 	if err := dec(in); err != nil {
 		return nil, err
 	}
@@ -484,7 +484,7 @@ func _BffTenants_ListTenants_Handler(srv interface{}, ctx context.Context, dec f
 		FullMethod: BffTenants_ListTenants_FullMethodName,
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffTenantsServer).ListTenants(ctx, req.(*v1.ListTenantsRequest))
+		return srv.(BffTenantsServer).ListTenants(ctx, req.(*v11.EmptyRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }

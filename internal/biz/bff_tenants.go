@@ -9,13 +9,16 @@ import (
 )
 
 type BffTenantsUseCase struct {
+	rbac    *data.RbacRemote
 	tenants *data.TenantsRemote
 }
 
 func NewBffTenantsUseCase(
+	rbac *data.RbacRemote,
 	tenants *data.TenantsRemote,
 ) (*BffTenantsUseCase, error) {
 	return &BffTenantsUseCase{
+		rbac:    rbac,
 		tenants: tenants,
 	}, nil
 }
@@ -24,16 +27,26 @@ func (uc *BffTenantsUseCase) CreateTenant(ctx context.Context, req *tenants_v1.C
 	return uc.tenants.CreateTenant(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) UpdateCurrentTenant(ctx context.Context, req *tenants_v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
-	return uc.tenants.UpdateCurrentTenant(ctx, req)
+func (uc *BffTenantsUseCase) UpdateTenant(ctx context.Context, req *tenants_v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.tenant.update")
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.tenants.UpdateTenant(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) DeleteCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*utils_v1.EmptyReply, error) {
-	return uc.tenants.DeleteCurrentTenant(ctx, req)
+func (uc *BffTenantsUseCase) DeleteTenant(ctx context.Context, req *tenants_v1.TenantRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.tenant.delete")
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.tenants.DeleteTenant(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) GetCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*tenants_v1.TenantReply, error) {
-	return uc.tenants.GetCurrentTenant(ctx, req)
+func (uc *BffTenantsUseCase) GetTenant(ctx context.Context, req *tenants_v1.TenantRequest) (*tenants_v1.TenantReply, error) {
+	return uc.tenants.GetTenant(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) ListTenants(ctx context.Context, req *tenants_v1.ListTenantsRequest) (*tenants_v1.ListTenantsReply, error) {
