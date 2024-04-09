@@ -19,6 +19,7 @@ enum ErrorReason {
   DATABASE_QUERY = 3;
 
   UNAUTHORIZED = 10 [(errors.code) = 401];
+  PERMISSION_DENIED = 11 [(errors.code) = 403];
 
   INVALID_REQUEST = 20 [(errors.code) = 400];
 }

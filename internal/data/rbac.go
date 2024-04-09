@@ -384,3 +384,18 @@ func (r *RbacRemote) CheckPermissions(ctx context.Context, req *rbac_v1.CheckPer
 
 	return reply, nil
 }
+
+func (r *RbacRemote) CheckMetaPermissions(ctx context.Context, permissions ...string) (map[string]*rbac_v1.ListOfFields, error) {
+	reply, err := r.CheckPermissions(ctx, &rbac_v1.CheckPermissionsRequest{
+		Permissions: permissions,
+	})
+	if err != nil {
+		return nil, v1.ErrorServiceFailed("failed to check permissions")
+	}
+
+	if len(reply.Permissions) == 0 {
+		return nil, v1.ErrorPermissionDenied("permission denied")
+	}
+
+	return reply.Permissions, nil
+}

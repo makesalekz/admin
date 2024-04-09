@@ -577,7 +577,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/tenants.v1.UpdateTenantRequest'
+                            $ref: '#/components/schemas/bff_admin.v1.UpdateTenantRequest'
                 required: true
             responses:
                 "200":
@@ -864,7 +864,7 @@ paths:
                 content:
                     application/json:
                         schema:
-                            $ref: '#/components/schemas/tenants.v1.ListTenantsRequest'
+                            $ref: '#/components/schemas/utils.v1.EmptyRequest'
                 required: true
             responses:
                 "200":
@@ -873,25 +873,6 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/tenants.v1.ListTenantsReply'
-    /v1/tenants/members:
-        post:
-            tags:
-                - BffTenants
-            description: Members
-            operationId: BffTenants_CreateMembers
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/tenants.v1.CreateMembersRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/tenants/members/list:
         post:
             tags:
@@ -931,6 +912,7 @@ paths:
         delete:
             tags:
                 - BffTenants
+            description: Members
             operationId: BffTenants_DeleteMember
             parameters:
                 - name: memberId
@@ -1099,6 +1081,11 @@ paths:
                                 $ref: '#/components/schemas/iam.v1.UserFullReply'
 components:
     schemas:
+        bff_admin.v1.UpdateTenantRequest:
+            type: object
+            properties:
+                name:
+                    type: string
         iam.v1.AuthByCodeRequest:
             type: object
             properties:
@@ -1650,13 +1637,6 @@ components:
                     type: array
                     items:
                         type: string
-        tenants.v1.CreateMembersRequest:
-            type: object
-            properties:
-                usersIds:
-                    type: array
-                    items:
-                        type: string
         tenants.v1.CreateTenantRequest:
             type: object
             properties:
@@ -1787,13 +1767,6 @@ components:
                         $ref: '#/components/schemas/tenants.v1.Tenant'
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateReply'
-        tenants.v1.ListTenantsRequest:
-            type: object
-            properties:
-                ownerId:
-                    type: string
-                paginate:
-                    $ref: '#/components/schemas/utils.v1.PaginateRequest'
         tenants.v1.MemberReply:
             type: object
             properties:
@@ -1839,12 +1812,10 @@ components:
                     type: string
                 description:
                     type: string
-        tenants.v1.UpdateTenantRequest:
-            type: object
-            properties:
-                name:
-                    type: string
         utils.v1.EmptyReply:
+            type: object
+            properties: {}
+        utils.v1.EmptyRequest:
             type: object
             properties: {}
         utils.v1.PaginateReply:
