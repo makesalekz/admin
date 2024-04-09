@@ -26,7 +26,6 @@ const OperationBffTenantsAddMembersToGroup = "/bff_admin.v1.BffTenants/AddMember
 const OperationBffTenantsCancelInvite = "/bff_admin.v1.BffTenants/CancelInvite"
 const OperationBffTenantsCreateGroup = "/bff_admin.v1.BffTenants/CreateGroup"
 const OperationBffTenantsCreateInvites = "/bff_admin.v1.BffTenants/CreateInvites"
-const OperationBffTenantsCreateMembers = "/bff_admin.v1.BffTenants/CreateMembers"
 const OperationBffTenantsCreateTenant = "/bff_admin.v1.BffTenants/CreateTenant"
 const OperationBffTenantsDeclineInvite = "/bff_admin.v1.BffTenants/DeclineInvite"
 const OperationBffTenantsDeleteCurrentTenant = "/bff_admin.v1.BffTenants/DeleteCurrentTenant"
@@ -52,14 +51,13 @@ type BffTenantsHTTPServer interface {
 	CreateGroup(context.Context, *v1.CreateGroupRequest) (*v1.GroupReply, error)
 	// CreateInvites Invites
 	CreateInvites(context.Context, *v1.CreateInvitesRequest) (*v1.ListInvitesReply, error)
-	// CreateMembers Members
-	CreateMembers(context.Context, *v1.CreateMembersRequest) (*v11.EmptyReply, error)
 	// CreateTenant Tenants
 	CreateTenant(context.Context, *v1.CreateTenantRequest) (*v1.TenantReply, error)
 	DeclineInvite(context.Context, *v1.InviteCodeRequest) (*v11.EmptyReply, error)
 	DeleteCurrentTenant(context.Context, *v11.EmptyRequest) (*v11.EmptyReply, error)
 	DeleteGroup(context.Context, *v1.GroupRequest) (*v11.EmptyReply, error)
 	DeleteInvite(context.Context, *v1.InviteRequest) (*v11.EmptyReply, error)
+	// DeleteMember Members
 	DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error)
 	GetCurrentTenant(context.Context, *v11.EmptyRequest) (*v1.TenantReply, error)
 	GetMember(context.Context, *v1.MemberRequest) (*v1.MemberReply, error)
@@ -80,7 +78,6 @@ func RegisterBffTenantsHTTPServer(s *http.Server, srv BffTenantsHTTPServer) {
 	r.DELETE("/v1/tenants/current", _BffTenants_DeleteCurrentTenant0_HTTP_Handler(srv))
 	r.GET("/v1/tenants/current", _BffTenants_GetCurrentTenant0_HTTP_Handler(srv))
 	r.POST("/v1/tenants/list", _BffTenants_ListTenants0_HTTP_Handler(srv))
-	r.POST("/v1/tenants/members", _BffTenants_CreateMembers0_HTTP_Handler(srv))
 	r.DELETE("/v1/tenants/members/{memberId}", _BffTenants_DeleteMember0_HTTP_Handler(srv))
 	r.GET("/v1/tenants/members/{memberId}", _BffTenants_GetMember0_HTTP_Handler(srv))
 	r.POST("/v1/tenants/members/list", _BffTenants_ListMembers0_HTTP_Handler(srv))
@@ -199,28 +196,6 @@ func _BffTenants_ListTenants0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx ht
 			return err
 		}
 		reply := out.(*v1.ListTenantsReply)
-		return ctx.Result(200, reply)
-	}
-}
-
-func _BffTenants_CreateMembers0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx http.Context) error {
-	return func(ctx http.Context) error {
-		var in v1.CreateMembersRequest
-		if err := ctx.Bind(&in); err != nil {
-			return err
-		}
-		if err := ctx.BindQuery(&in); err != nil {
-			return err
-		}
-		http.SetOperation(ctx, OperationBffTenantsCreateMembers)
-		h := ctx.Middleware(func(ctx context.Context, req interface{}) (interface{}, error) {
-			return srv.CreateMembers(ctx, req.(*v1.CreateMembersRequest))
-		})
-		out, err := h(ctx, &in)
-		if err != nil {
-			return err
-		}
-		reply := out.(*v11.EmptyReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -595,7 +570,6 @@ type BffTenantsHTTPClient interface {
 	CancelInvite(ctx context.Context, req *v1.InviteRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	CreateGroup(ctx context.Context, req *v1.CreateGroupRequest, opts ...http.CallOption) (rsp *v1.GroupReply, err error)
 	CreateInvites(ctx context.Context, req *v1.CreateInvitesRequest, opts ...http.CallOption) (rsp *v1.ListInvitesReply, err error)
-	CreateMembers(ctx context.Context, req *v1.CreateMembersRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	CreateTenant(ctx context.Context, req *v1.CreateTenantRequest, opts ...http.CallOption) (rsp *v1.TenantReply, err error)
 	DeclineInvite(ctx context.Context, req *v1.InviteCodeRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	DeleteCurrentTenant(ctx context.Context, req *v11.EmptyRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
@@ -679,19 +653,6 @@ func (c *BffTenantsHTTPClientImpl) CreateInvites(ctx context.Context, in *v1.Cre
 	pattern := "/v1/tenants/invites"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffTenantsCreateInvites))
-	opts = append(opts, http.PathTemplate(pattern))
-	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return &out, nil
-}
-
-func (c *BffTenantsHTTPClientImpl) CreateMembers(ctx context.Context, in *v1.CreateMembersRequest, opts ...http.CallOption) (*v11.EmptyReply, error) {
-	var out v11.EmptyReply
-	pattern := "/v1/tenants/members"
-	path := binding.EncodeURL(pattern, in, false)
-	opts = append(opts, http.Operation(OperationBffTenantsCreateMembers))
 	opts = append(opts, http.PathTemplate(pattern))
 	err := c.cc.Invoke(ctx, "POST", path, in, &out, opts...)
 	if err != nil {

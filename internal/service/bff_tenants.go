@@ -101,15 +101,6 @@ func (s *BffTenantsService) ListTenants(ctx context.Context, req *utils_v1.Empty
 	return reply, nil
 }
 
-func (s *BffTenantsService) CreateMembers(ctx context.Context, req *tenants_v1.CreateMembersRequest) (*utils_v1.EmptyReply, error) {
-	reply, err := s.uc.CreateMembers(ctx, req)
-	if err != nil {
-		return nil, s.eh.wrapError(err)
-	}
-
-	return reply, nil
-}
-
 func (s *BffTenantsService) DeleteMember(ctx context.Context, req *tenants_v1.MemberRequest) (*utils_v1.EmptyReply, error) {
 	reply, err := s.uc.DeleteMember(ctx, req)
 	if err != nil {

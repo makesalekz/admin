@@ -47,13 +47,6 @@ service BffTenants {
     };
   };
   // Members
-  rpc CreateMembers(tenants.v1.CreateMembersRequest)
-      returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      post: "/v1/tenants/members"
-      body: "*"
-    };
-  };
   rpc DeleteMember(tenants.v1.MemberRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/tenants/members/{memberId}"

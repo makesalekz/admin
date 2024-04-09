@@ -873,25 +873,6 @@ paths:
                         application/json:
                             schema:
                                 $ref: '#/components/schemas/tenants.v1.ListTenantsReply'
-    /v1/tenants/members:
-        post:
-            tags:
-                - BffTenants
-            description: Members
-            operationId: BffTenants_CreateMembers
-            requestBody:
-                content:
-                    application/json:
-                        schema:
-                            $ref: '#/components/schemas/tenants.v1.CreateMembersRequest'
-                required: true
-            responses:
-                "200":
-                    description: OK
-                    content:
-                        application/json:
-                            schema:
-                                $ref: '#/components/schemas/utils.v1.EmptyReply'
     /v1/tenants/members/list:
         post:
             tags:
@@ -931,6 +912,7 @@ paths:
         delete:
             tags:
                 - BffTenants
+            description: Members
             operationId: BffTenants_DeleteMember
             parameters:
                 - name: memberId
@@ -1652,13 +1634,6 @@ components:
             type: object
             properties:
                 emails:
-                    type: array
-                    items:
-                        type: string
-        tenants.v1.CreateMembersRequest:
-            type: object
-            properties:
-                usersIds:
                     type: array
                     items:
                         type: string

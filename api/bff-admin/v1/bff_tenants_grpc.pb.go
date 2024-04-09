@@ -26,7 +26,6 @@ const (
 	BffTenants_DeleteCurrentTenant_FullMethodName    = "/bff_admin.v1.BffTenants/DeleteCurrentTenant"
 	BffTenants_GetCurrentTenant_FullMethodName       = "/bff_admin.v1.BffTenants/GetCurrentTenant"
 	BffTenants_ListTenants_FullMethodName            = "/bff_admin.v1.BffTenants/ListTenants"
-	BffTenants_CreateMembers_FullMethodName          = "/bff_admin.v1.BffTenants/CreateMembers"
 	BffTenants_DeleteMember_FullMethodName           = "/bff_admin.v1.BffTenants/DeleteMember"
 	BffTenants_GetMember_FullMethodName              = "/bff_admin.v1.BffTenants/GetMember"
 	BffTenants_ListMembers_FullMethodName            = "/bff_admin.v1.BffTenants/ListMembers"
@@ -56,7 +55,6 @@ type BffTenantsClient interface {
 	GetCurrentTenant(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.TenantReply, error)
 	ListTenants(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.ListTenantsReply, error)
 	// Members
-	CreateMembers(ctx context.Context, in *v1.CreateMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	DeleteMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	GetMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*v1.MemberReply, error)
 	ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*v1.ListMembersReply, error)
@@ -124,15 +122,6 @@ func (c *bffTenantsClient) GetCurrentTenant(ctx context.Context, in *v11.EmptyRe
 func (c *bffTenantsClient) ListTenants(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.ListTenantsReply, error) {
 	out := new(v1.ListTenantsReply)
 	err := c.cc.Invoke(ctx, BffTenants_ListTenants_FullMethodName, in, out, opts...)
-	if err != nil {
-		return nil, err
-	}
-	return out, nil
-}
-
-func (c *bffTenantsClient) CreateMembers(ctx context.Context, in *v1.CreateMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error) {
-	out := new(v11.EmptyReply)
-	err := c.cc.Invoke(ctx, BffTenants_CreateMembers_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -294,7 +283,6 @@ type BffTenantsServer interface {
 	GetCurrentTenant(context.Context, *v11.EmptyRequest) (*v1.TenantReply, error)
 	ListTenants(context.Context, *v11.EmptyRequest) (*v1.ListTenantsReply, error)
 	// Members
-	CreateMembers(context.Context, *v1.CreateMembersRequest) (*v11.EmptyReply, error)
 	DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error)
 	GetMember(context.Context, *v1.MemberRequest) (*v1.MemberReply, error)
 	ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error)
@@ -334,9 +322,6 @@ func (UnimplementedBffTenantsServer) GetCurrentTenant(context.Context, *v11.Empt
 }
 func (UnimplementedBffTenantsServer) ListTenants(context.Context, *v11.EmptyRequest) (*v1.ListTenantsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListTenants not implemented")
-}
-func (UnimplementedBffTenantsServer) CreateMembers(context.Context, *v1.CreateMembersRequest) (*v11.EmptyReply, error) {
-	return nil, status.Errorf(codes.Unimplemented, "method CreateMembers not implemented")
 }
 func (UnimplementedBffTenantsServer) DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteMember not implemented")
@@ -485,24 +470,6 @@ func _BffTenants_ListTenants_Handler(srv interface{}, ctx context.Context, dec f
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(BffTenantsServer).ListTenants(ctx, req.(*v11.EmptyRequest))
-	}
-	return interceptor(ctx, in, info, handler)
-}
-
-func _BffTenants_CreateMembers_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
-	in := new(v1.CreateMembersRequest)
-	if err := dec(in); err != nil {
-		return nil, err
-	}
-	if interceptor == nil {
-		return srv.(BffTenantsServer).CreateMembers(ctx, in)
-	}
-	info := &grpc.UnaryServerInfo{
-		Server:     srv,
-		FullMethod: BffTenants_CreateMembers_FullMethodName,
-	}
-	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
-		return srv.(BffTenantsServer).CreateMembers(ctx, req.(*v1.CreateMembersRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -821,10 +788,6 @@ var BffTenants_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ListTenants",
 			Handler:    _BffTenants_ListTenants_Handler,
-		},
-		{
-			MethodName: "CreateMembers",
-			Handler:    _BffTenants_CreateMembers_Handler,
 		},
 		{
 			MethodName: "DeleteMember",
