@@ -39,6 +39,7 @@ const (
 	BffTenants_CreateGroup_FullMethodName            = "/bff_admin.v1.BffTenants/CreateGroup"
 	BffTenants_UpdateGroup_FullMethodName            = "/bff_admin.v1.BffTenants/UpdateGroup"
 	BffTenants_DeleteGroup_FullMethodName            = "/bff_admin.v1.BffTenants/DeleteGroup"
+	BffTenants_GetGroupFull_FullMethodName           = "/bff_admin.v1.BffTenants/GetGroupFull"
 	BffTenants_ListGroups_FullMethodName             = "/bff_admin.v1.BffTenants/ListGroups"
 	BffTenants_AddMembersToGroup_FullMethodName      = "/bff_admin.v1.BffTenants/AddMembersToGroup"
 	BffTenants_RemoveMembersFromGroup_FullMethodName = "/bff_admin.v1.BffTenants/RemoveMembersFromGroup"
@@ -70,6 +71,7 @@ type BffTenantsClient interface {
 	CreateGroup(ctx context.Context, in *v1.CreateGroupRequest, opts ...grpc.CallOption) (*v1.GroupReply, error)
 	UpdateGroup(ctx context.Context, in *v1.UpdateGroupRequest, opts ...grpc.CallOption) (*v1.GroupReply, error)
 	DeleteGroup(ctx context.Context, in *v1.GroupRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
+	GetGroupFull(ctx context.Context, in *v1.GroupRequest, opts ...grpc.CallOption) (*GroupFullReply, error)
 	ListGroups(ctx context.Context, in *v1.ListGroupsRequest, opts ...grpc.CallOption) (*v1.ListGroupsReply, error)
 	AddMembersToGroup(ctx context.Context, in *v1.GroupMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
 	RemoveMembersFromGroup(ctx context.Context, in *v1.GroupMembersRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -245,6 +247,15 @@ func (c *bffTenantsClient) DeleteGroup(ctx context.Context, in *v1.GroupRequest,
 	return out, nil
 }
 
+func (c *bffTenantsClient) GetGroupFull(ctx context.Context, in *v1.GroupRequest, opts ...grpc.CallOption) (*GroupFullReply, error) {
+	out := new(GroupFullReply)
+	err := c.cc.Invoke(ctx, BffTenants_GetGroupFull_FullMethodName, in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *bffTenantsClient) ListGroups(ctx context.Context, in *v1.ListGroupsRequest, opts ...grpc.CallOption) (*v1.ListGroupsReply, error) {
 	out := new(v1.ListGroupsReply)
 	err := c.cc.Invoke(ctx, BffTenants_ListGroups_FullMethodName, in, out, opts...)
@@ -298,6 +309,7 @@ type BffTenantsServer interface {
 	CreateGroup(context.Context, *v1.CreateGroupRequest) (*v1.GroupReply, error)
 	UpdateGroup(context.Context, *v1.UpdateGroupRequest) (*v1.GroupReply, error)
 	DeleteGroup(context.Context, *v1.GroupRequest) (*v11.EmptyReply, error)
+	GetGroupFull(context.Context, *v1.GroupRequest) (*GroupFullReply, error)
 	ListGroups(context.Context, *v1.ListGroupsRequest) (*v1.ListGroupsReply, error)
 	AddMembersToGroup(context.Context, *v1.GroupMembersRequest) (*v11.EmptyReply, error)
 	RemoveMembersFromGroup(context.Context, *v1.GroupMembersRequest) (*v11.EmptyReply, error)
@@ -361,6 +373,9 @@ func (UnimplementedBffTenantsServer) UpdateGroup(context.Context, *v1.UpdateGrou
 }
 func (UnimplementedBffTenantsServer) DeleteGroup(context.Context, *v1.GroupRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteGroup not implemented")
+}
+func (UnimplementedBffTenantsServer) GetGroupFull(context.Context, *v1.GroupRequest) (*GroupFullReply, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method GetGroupFull not implemented")
 }
 func (UnimplementedBffTenantsServer) ListGroups(context.Context, *v1.ListGroupsRequest) (*v1.ListGroupsReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListGroups not implemented")
@@ -708,6 +723,24 @@ func _BffTenants_DeleteGroup_Handler(srv interface{}, ctx context.Context, dec f
 	return interceptor(ctx, in, info, handler)
 }
 
+func _BffTenants_GetGroupFull_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(v1.GroupRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(BffTenantsServer).GetGroupFull(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: BffTenants_GetGroupFull_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(BffTenantsServer).GetGroupFull(ctx, req.(*v1.GroupRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _BffTenants_ListGroups_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(v1.ListGroupsRequest)
 	if err := dec(in); err != nil {
@@ -840,6 +873,10 @@ var BffTenants_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "DeleteGroup",
 			Handler:    _BffTenants_DeleteGroup_Handler,
+		},
+		{
+			MethodName: "GetGroupFull",
+			Handler:    _BffTenants_GetGroupFull_Handler,
 		},
 		{
 			MethodName: "ListGroups",
