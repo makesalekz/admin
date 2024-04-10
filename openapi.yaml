@@ -1792,6 +1792,8 @@ components:
                     $ref: '#/components/schemas/utils.v1.SortRequest'
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateRequest'
+                excludeGroupId:
+                    type: string
         tenants.v1.ListTenantsReply:
             type: object
             properties:

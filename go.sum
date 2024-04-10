@@ -339,6 +339,8 @@ gitlab.calendaria.team/services/rbac v0.3.4 h1:LwszRN/JU4ZfPN8UQgm2B8z+7XqVwU2Ex
 gitlab.calendaria.team/services/rbac v0.3.4/go.mod h1:mAllaVTLQaeQhb45P14O4oEU/66l369qyRyeXplNrrg=
 gitlab.calendaria.team/services/tenants v0.3.2 h1:AYzY0mMkUjAs/2o3OZKFAbIcGcGbNrlvZ2ELq9YgWE4=
 gitlab.calendaria.team/services/tenants v0.3.2/go.mod h1:5u4H1S3o4jqG+rd+7EBDu+sX3WOM4TIfE5+124RqfKo=
+gitlab.calendaria.team/services/tenants v0.3.3 h1:01gBm+DtXtheR5mv4J1whhzZxH3a8/APHSK3ck3GRQ0=
+gitlab.calendaria.team/services/tenants v0.3.3/go.mod h1:5u4H1S3o4jqG+rd+7EBDu+sX3WOM4TIfE5+124RqfKo=
 gitlab.calendaria.team/services/utils v0.2.15 h1:mJHNwwMckTyF2lymGgFzLjBdl8iC3Pe86VSa8STkyM8=
 gitlab.calendaria.team/services/utils v0.2.15/go.mod h1:3Njo/e79kDM2gtQx7G2AFwuSKqZrHuaeRtpv1neaVlk=
 go.opentelemetry.io/otel v1.0.0-RC1/go.mod h1:x9tRa9HK4hSSq7jf2TKbqFbtt58/TGk0f9XiEYISI1I=
