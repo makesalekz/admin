@@ -335,6 +335,8 @@ gitlab.calendaria.team/services/media v1.2.0 h1:hTv2sW3Rq2OqEClxdHO3DuW1dyJrjmjn
 gitlab.calendaria.team/services/media v1.2.0/go.mod h1:F/ViWUTVkTZw/9wXGXuLL9Eh+FL+fOEqggdx4M4uOQA=
 gitlab.calendaria.team/services/rbac v0.3.3 h1:JIV2lQpa+gmRqbG9nbdU+kfP5aU8VZEXCd/BwHqDkxg=
 gitlab.calendaria.team/services/rbac v0.3.3/go.mod h1:wxc5MgpsiF0TRQ8DslMYWYwy/TpV0q9uNmzZxDCpOX4=
+gitlab.calendaria.team/services/rbac v0.3.4 h1:LwszRN/JU4ZfPN8UQgm2B8z+7XqVwU2ExPeC/QZfny0=
+gitlab.calendaria.team/services/rbac v0.3.4/go.mod h1:mAllaVTLQaeQhb45P14O4oEU/66l369qyRyeXplNrrg=
 gitlab.calendaria.team/services/tenants v0.3.2 h1:AYzY0mMkUjAs/2o3OZKFAbIcGcGbNrlvZ2ELq9YgWE4=
 gitlab.calendaria.team/services/tenants v0.3.2/go.mod h1:5u4H1S3o4jqG+rd+7EBDu+sX3WOM4TIfE5+124RqfKo=
 gitlab.calendaria.team/services/utils v0.2.15 h1:mJHNwwMckTyF2lymGgFzLjBdl8iC3Pe86VSa8STkyM8=

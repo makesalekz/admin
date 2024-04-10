@@ -1368,6 +1368,8 @@ components:
         rbac.v1.AssignedRole:
             type: object
             properties:
+                assignId:
+                    type: string
                 role:
                     $ref: '#/components/schemas/rbac.v1.Role'
                 identityId:
@@ -1672,6 +1674,8 @@ components:
             properties:
                 name:
                     type: string
+                type:
+                    type: string
         tenants.v1.Group:
             type: object
             properties:
@@ -1812,6 +1816,8 @@ components:
                 name:
                     type: string
                 createdAt:
+                    type: string
+                type:
                     type: string
         tenants.v1.TenantMember:
             type: object

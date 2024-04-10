@@ -10,7 +10,7 @@ require (
 	github.com/prometheus/client_golang v1.18.0
 	gitlab.calendaria.team/services/iam v1.6.1
 	gitlab.calendaria.team/services/media v1.2.0
-	gitlab.calendaria.team/services/rbac v0.3.3
+	gitlab.calendaria.team/services/rbac v0.3.4
 	gitlab.calendaria.team/services/tenants v0.3.2
 	gitlab.calendaria.team/services/utils v0.2.15
 	go.uber.org/automaxprocs v1.5.3
