@@ -8,6 +8,7 @@ import "api/tenants/v1/invites.proto";
 import "api/tenants/v1/members.proto";
 import "api/tenants/v1/tenants.proto";
 import "api/tenants/v1/models.proto";
+import "api/rbac/v1/assigns.proto";
 import "api/utils/v1/models.proto";
 
 option go_package = "gitlab.calendaria.team/services/bff-admin/api/bff-admin/v1;bff_admin_v1";
@@ -23,7 +24,7 @@ service BffTenants {
       body: "*"
     };
   };
-  rpc UpdateCurrentTenant(tenants.v1.UpdateTenantRequest)
+  rpc UpdateCurrentTenant(UpdateTenantRequest)
       returns (tenants.v1.TenantReply) {
     option (google.api.http) = {
       put: "/v1/tenants/current"
@@ -40,21 +41,13 @@ service BffTenants {
       get: "/v1/tenants/current"
     };
   };
-  rpc ListTenants(tenants.v1.ListTenantsRequest)
-      returns (tenants.v1.ListTenantsReply) {
+  rpc ListTenants(utils.v1.EmptyRequest) returns (tenants.v1.ListTenantsReply) {
     option (google.api.http) = {
       post: "/v1/tenants/list"
       body: "*"
     };
   };
   // Members
-  rpc CreateMembers(tenants.v1.CreateMembersRequest)
-      returns (utils.v1.EmptyReply) {
-    option (google.api.http) = {
-      post: "/v1/tenants/members"
-      body: "*"
-    };
-  };
   rpc DeleteMember(tenants.v1.MemberRequest) returns (utils.v1.EmptyReply) {
     option (google.api.http) = {
       delete: "/v1/tenants/members/{memberId}"
@@ -139,6 +132,11 @@ service BffTenants {
       delete: "/v1/tenants/groups/{groupId}"
     };
   };
+  rpc GetGroupFull(tenants.v1.GroupRequest) returns (GroupFullReply) {
+    option (google.api.http) = {
+      get: "/v1/tenants/groups/{groupId}"
+    };
+  };
   rpc ListGroups(tenants.v1.ListGroupsRequest)
       returns (tenants.v1.ListGroupsReply) {
     option (google.api.http) = {
@@ -160,4 +158,14 @@ service BffTenants {
       body: "*"
     };
   };
+}
+
+message UpdateTenantRequest {
+  string name = 1;
+}
+
+message GroupFullReply {
+  tenants.v1.Group group = 1;
+  repeated tenants.v1.TenantMember members = 2;
+  repeated rbac.v1.AssignedRole roles = 3;
 }

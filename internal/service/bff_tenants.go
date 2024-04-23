@@ -7,6 +7,7 @@ import (
 	"gitlab.calendaria.team/services/bff/admin/internal/biz"
 	tenants_v1 "gitlab.calendaria.team/services/tenants/api/tenants/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
+	"gitlab.calendaria.team/services/utils/v2/auth"
 )
 
 type BffTenantsService struct {
@@ -16,8 +17,14 @@ type BffTenantsService struct {
 	eh *ErrorHelper
 }
 
-func NewBffTenantsService() *BffTenantsService {
-	return &BffTenantsService{}
+func NewBffTenantsService(
+	uc *biz.BffTenantsUseCase,
+	eh *ErrorHelper,
+) *BffTenantsService {
+	return &BffTenantsService{
+		uc: uc,
+		eh: eh,
+	}
 }
 
 func (s *BffTenantsService) CreateTenant(ctx context.Context, req *tenants_v1.CreateTenantRequest) (*tenants_v1.TenantReply, error) {
@@ -29,8 +36,16 @@ func (s *BffTenantsService) CreateTenant(ctx context.Context, req *tenants_v1.Cr
 	return reply, nil
 }
 
-func (s *BffTenantsService) UpdateCurrentTenant(ctx context.Context, req *tenants_v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
-	reply, err := s.uc.UpdateCurrentTenant(ctx, req)
+func (s *BffTenantsService) UpdateCurrentTenant(ctx context.Context, req *v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
+	tenantId := auth.GetTenantIdFromContext(ctx)
+	if tenantId == 0 {
+		return nil, v1.ErrorUnauthorized("unauthorized")
+	}
+
+	reply, err := s.uc.UpdateTenant(ctx, &tenants_v1.UpdateTenantRequest{
+		TenantId: tenantId,
+		Name:     req.Name,
+	})
 	if err != nil {
 		return nil, s.eh.wrapError(err)
 	}
@@ -39,7 +54,14 @@ func (s *BffTenantsService) UpdateCurrentTenant(ctx context.Context, req *tenant
 }
 
 func (s *BffTenantsService) DeleteCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*utils_v1.EmptyReply, error) {
-	reply, err := s.uc.DeleteCurrentTenant(ctx, req)
+	tenantId := auth.GetTenantIdFromContext(ctx)
+	if tenantId == 0 {
+		return nil, v1.ErrorUnauthorized("unauthorized")
+	}
+
+	reply, err := s.uc.DeleteTenant(ctx, &tenants_v1.TenantRequest{
+		TenantId: tenantId,
+	})
 	if err != nil {
 		return nil, s.eh.wrapError(err)
 	}
@@ -48,7 +70,14 @@ func (s *BffTenantsService) DeleteCurrentTenant(ctx context.Context, req *utils_
 }
 
 func (s *BffTenantsService) GetCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*tenants_v1.TenantReply, error) {
-	reply, err := s.uc.GetCurrentTenant(ctx, req)
+	tenantId := auth.GetTenantIdFromContext(ctx)
+	if tenantId == 0 {
+		return nil, v1.ErrorUnauthorized("unauthorized")
+	}
+
+	reply, err := s.uc.GetTenant(ctx, &tenants_v1.TenantRequest{
+		TenantId: tenantId,
+	})
 	if err != nil {
 		return nil, s.eh.wrapError(err)
 	}
@@ -56,17 +85,15 @@ func (s *BffTenantsService) GetCurrentTenant(ctx context.Context, req *utils_v1.
 	return reply, nil
 }
 
-func (s *BffTenantsService) ListTenants(ctx context.Context, req *tenants_v1.ListTenantsRequest) (*tenants_v1.ListTenantsReply, error) {
-	reply, err := s.uc.ListTenants(ctx, req)
-	if err != nil {
-		return nil, s.eh.wrapError(err)
+func (s *BffTenantsService) ListTenants(ctx context.Context, req *utils_v1.EmptyRequest) (*tenants_v1.ListTenantsReply, error) {
+	actorId := auth.GetActorIdFromContext(ctx)
+	if actorId == 0 {
+		return nil, v1.ErrorUnauthorized("unauthorized")
 	}
 
-	return reply, nil
-}
-
-func (s *BffTenantsService) CreateMembers(ctx context.Context, req *tenants_v1.CreateMembersRequest) (*utils_v1.EmptyReply, error) {
-	reply, err := s.uc.CreateMembers(ctx, req)
+	reply, err := s.uc.ListTenants(ctx, &tenants_v1.ListTenantsRequest{
+		UserId: actorId,
+	})
 	if err != nil {
 		return nil, s.eh.wrapError(err)
 	}
@@ -184,6 +211,15 @@ func (s *BffTenantsService) UpdateGroup(ctx context.Context, req *tenants_v1.Upd
 
 func (s *BffTenantsService) DeleteGroup(ctx context.Context, req *tenants_v1.GroupRequest) (*utils_v1.EmptyReply, error) {
 	reply, err := s.uc.DeleteGroup(ctx, req)
+	if err != nil {
+		return nil, s.eh.wrapError(err)
+	}
+
+	return reply, nil
+}
+
+func (s *BffTenantsService) GetGroupFull(ctx context.Context, req *tenants_v1.GroupRequest) (*v1.GroupFullReply, error) {
+	reply, err := s.uc.GetGroupFull(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
 	}

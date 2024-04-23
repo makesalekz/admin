@@ -77,31 +77,31 @@ func (r *TenantsRemote) CreateTenant(ctx context.Context, req *tenants_v1.Create
 	return client.CreateTenant(ctx, req)
 }
 
-func (r *TenantsRemote) UpdateCurrentTenant(ctx context.Context, req *tenants_v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
+func (r *TenantsRemote) UpdateTenant(ctx context.Context, req *tenants_v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
 	client, err := r.getTenantsClient(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	return client.UpdateCurrentTenant(ctx, req)
+	return client.UpdateTenant(ctx, req)
 }
 
-func (r *TenantsRemote) DeleteCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*utils_v1.EmptyReply, error) {
+func (r *TenantsRemote) DeleteTenant(ctx context.Context, req *tenants_v1.TenantRequest) (*utils_v1.EmptyReply, error) {
 	client, err := r.getTenantsClient(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	return client.DeleteCurrentTenant(ctx, req)
+	return client.DeleteTenant(ctx, req)
 }
 
-func (r *TenantsRemote) GetCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*tenants_v1.TenantReply, error) {
+func (r *TenantsRemote) GetTenant(ctx context.Context, req *tenants_v1.TenantRequest) (*tenants_v1.TenantReply, error) {
 	client, err := r.getTenantsClient(ctx)
 	if err != nil {
 		return nil, err
 	}
 
-	return client.GetCurrentTenant(ctx, req)
+	return client.GetTenant(ctx, req)
 }
 
 func (r *TenantsRemote) ListTenants(ctx context.Context, req *tenants_v1.ListTenantsRequest) (*tenants_v1.ListTenantsReply, error) {

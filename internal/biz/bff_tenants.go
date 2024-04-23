@@ -3,21 +3,24 @@ package biz
 import (
 	"context"
 
+	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
 	"gitlab.calendaria.team/services/bff/admin/internal/data"
+	rbac_v1 "gitlab.calendaria.team/services/rbac/api/rbac/v1"
 	tenants_v1 "gitlab.calendaria.team/services/tenants/api/tenants/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
-// BffUseCase is a Greeter usecase.
 type BffTenantsUseCase struct {
+	rbac    *data.RbacRemote
 	tenants *data.TenantsRemote
 }
 
-// NewGreeterUsecase new a Greeter usecase.
 func NewBffTenantsUseCase(
+	rbac *data.RbacRemote,
 	tenants *data.TenantsRemote,
 ) (*BffTenantsUseCase, error) {
 	return &BffTenantsUseCase{
+		rbac:    rbac,
 		tenants: tenants,
 	}, nil
 }
@@ -26,51 +29,92 @@ func (uc *BffTenantsUseCase) CreateTenant(ctx context.Context, req *tenants_v1.C
 	return uc.tenants.CreateTenant(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) UpdateCurrentTenant(ctx context.Context, req *tenants_v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
-	return uc.tenants.UpdateCurrentTenant(ctx, req)
+func (uc *BffTenantsUseCase) UpdateTenant(ctx context.Context, req *tenants_v1.UpdateTenantRequest) (*tenants_v1.TenantReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.tenant.update")
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.tenants.UpdateTenant(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) DeleteCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*utils_v1.EmptyReply, error) {
-	return uc.tenants.DeleteCurrentTenant(ctx, req)
+func (uc *BffTenantsUseCase) DeleteTenant(ctx context.Context, req *tenants_v1.TenantRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.tenant.delete")
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.tenants.DeleteTenant(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) GetCurrentTenant(ctx context.Context, req *utils_v1.EmptyRequest) (*tenants_v1.TenantReply, error) {
-	return uc.tenants.GetCurrentTenant(ctx, req)
+func (uc *BffTenantsUseCase) GetTenant(ctx context.Context, req *tenants_v1.TenantRequest) (*tenants_v1.TenantReply, error) {
+	return uc.tenants.GetTenant(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) ListTenants(ctx context.Context, req *tenants_v1.ListTenantsRequest) (*tenants_v1.ListTenantsReply, error) {
 	return uc.tenants.ListTenants(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) CreateMembers(ctx context.Context, req *tenants_v1.CreateMembersRequest) (*utils_v1.EmptyReply, error) {
-	return uc.tenants.CreateMembers(ctx, req)
-}
-
 func (uc *BffTenantsUseCase) DeleteMember(ctx context.Context, req *tenants_v1.MemberRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.member.delete")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.DeleteMember(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) GetMember(ctx context.Context, req *tenants_v1.MemberRequest) (*tenants_v1.MemberReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.member.read")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.GetMember(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) ListMembers(ctx context.Context, req *tenants_v1.ListMembersRequest) (*tenants_v1.ListMembersReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.member.read")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.ListMembers(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) CreateInvites(ctx context.Context, req *tenants_v1.CreateInvitesRequest) (*tenants_v1.ListInvitesReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.invite.create")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.CreateInvites(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) CancelInvite(ctx context.Context, req *tenants_v1.InviteRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.invite.delete")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.CancelInvite(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) DeleteInvite(ctx context.Context, req *tenants_v1.InviteRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.invite.delete")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.DeleteInvite(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) ListInvites(ctx context.Context, req *tenants_v1.ListInvitesRequest) (*tenants_v1.ListInvitesReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.invite.read")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.ListInvites(ctx, req)
 }
 
@@ -87,29 +131,99 @@ func (uc *BffTenantsUseCase) DeclineInvite(ctx context.Context, req *tenants_v1.
 }
 
 func (uc *BffTenantsUseCase) CreateGroup(ctx context.Context, req *tenants_v1.CreateGroupRequest) (*tenants_v1.GroupReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.create")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.CreateGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) UpdateGroup(ctx context.Context, req *tenants_v1.UpdateGroupRequest) (*tenants_v1.GroupReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.update")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.UpdateGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) DeleteGroup(ctx context.Context, req *tenants_v1.GroupRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.delete")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.DeleteGroup(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) GetGroup(ctx context.Context, req *tenants_v1.GroupRequest) (*tenants_v1.GroupReply, error) {
-	return uc.tenants.GetGroup(ctx, req)
+func (uc *BffTenantsUseCase) GetGroupFull(ctx context.Context, req *tenants_v1.GroupRequest) (*v1.GroupFullReply, error) {
+	permissions, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.read", "admin.member.read", "admin.role.read")
+	if err != nil {
+		return nil, err
+	}
+
+	if _, ok := permissions["admin.group.read"]; !ok {
+		return nil, v1.ErrorPermissionDenied("permission denied")
+	}
+	groupReply, err := uc.tenants.GetGroup(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+	group := groupReply.Group
+
+	var members []*tenants_v1.TenantMember
+	if _, ok := permissions["admin.member.read"]; ok {
+		membersReply, err := uc.tenants.ListMembers(ctx, &tenants_v1.ListMembersRequest{
+			GroupId: group.Id,
+		})
+		if err != nil {
+			return nil, err
+		}
+		members = membersReply.Members
+	}
+
+	var roles []*rbac_v1.AssignedRole
+	if _, ok := permissions["admin.role.read"]; ok {
+		rolesReply, err := uc.rbac.ListAssigns(ctx, &rbac_v1.ListAssignsRequest{
+			IdentityId: group.IdentityId,
+		})
+		if err != nil {
+			return nil, err
+		}
+		roles = rolesReply.Roles
+	}
+
+	return &v1.GroupFullReply{
+		Group:   group,
+		Members: members,
+		Roles:   roles,
+	}, nil
 }
 
 func (uc *BffTenantsUseCase) ListGroups(ctx context.Context, req *tenants_v1.ListGroupsRequest) (*tenants_v1.ListGroupsReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.read")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.ListGroups(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) AddMembersToGroup(ctx context.Context, req *tenants_v1.GroupMembersRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.manage")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.AddMembersToGroup(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) RemoveMembersFromGroup(ctx context.Context, req *tenants_v1.GroupMembersRequest) (*utils_v1.EmptyReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.group.manage")
+	if err != nil {
+		return nil, err
+	}
+
 	return uc.tenants.RemoveMembersFromGroup(ctx, req)
 }
