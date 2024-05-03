@@ -20,7 +20,7 @@ server:
   command: ["./app"]
   podSecurityContext: {}
   securityContext: {}
-  serviceAccount:
+  serviceAccount: "bff-admin"
 
   resources:
     limits:
@@ -48,7 +48,7 @@ server:
     hosts:
       - api-admin.stage.calendaria.team
     tls:
-    - secretName: admin-tls
+    - secretName: calendaria-tls
       hosts:
         - api-admin.stage.calendaria.team
 
