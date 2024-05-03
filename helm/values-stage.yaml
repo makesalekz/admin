@@ -46,11 +46,11 @@ server:
       cert-manager.io/cluster-issuer: letsencrypt-stage
     path: /
     hosts:
-      - api-admin.stage.calendaria.team
+      - apiadmin.stage.calendaria.team
     tls:
     - secretName: calendaria-admin-tls
       hosts:
-        - api-admin.stage.calendaria.team
+        - apiadmin.stage.calendaria.team
 
   nodeSelector: {}
   tolerations: []
