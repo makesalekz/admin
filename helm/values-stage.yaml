@@ -48,9 +48,9 @@ server:
     hosts:
       - apiadmin.stage.calendaria.team
     tls:
-    - secretName: calendaria-admin-tls
-      hosts:
-        - apiadmin.stage.calendaria.team
+      - secretName: calendaria-admin-tls
+        hosts:
+          - apiadmin.stage.calendaria.team
 
   nodeSelector: {}
   tolerations: []
