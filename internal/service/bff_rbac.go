@@ -208,6 +208,15 @@ func (s *BffRbacService) AssignRole(ctx context.Context, req *rbac_v1.AssignRole
 	return reply, nil
 }
 
+func (s *BffRbacService) AssignRoles(ctx context.Context, req *rbac_v1.AssignRolesRequest) (*utils_v1.EmptyReply, error) {
+	reply, err := s.uc.AssignRoles(ctx, req)
+	if err != nil {
+		return nil, s.eh.wrapError(err)
+	}
+
+	return reply, nil
+}
+
 func (s *BffRbacService) UnassignRole(ctx context.Context, req *rbac_v1.AssignRequest) (*utils_v1.EmptyReply, error) {
 	reply, err := s.uc.UnassignRole(ctx, req)
 	if err != nil {

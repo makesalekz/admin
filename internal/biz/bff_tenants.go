@@ -228,7 +228,7 @@ func (uc *BffTenantsUseCase) GetGroupFull(ctx context.Context, req *tenants_v1.G
 	var roles []*rbac_v1.AssignedRole
 	if _, ok := permissions["admin.role.read"]; ok {
 		rolesReply, err := uc.rbac.ListAssigns(ctx, &rbac_v1.ListAssignsRequest{
-			IdentityId: group.IdentityId,
+			IdentityIds: []string{group.IdentityId},
 		})
 		if err != nil {
 			return nil, err
