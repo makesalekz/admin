@@ -907,7 +907,7 @@ paths:
                     content:
                         application/json:
                             schema:
-                                $ref: '#/components/schemas/tenants.v1.ListMembersReply'
+                                $ref: '#/components/schemas/bff_admin.v1.ListMembersReply'
     /v1/tenants/members/{memberId}:
         get:
             tags:
@@ -1106,11 +1106,35 @@ components:
                 members:
                     type: array
                     items:
-                        $ref: '#/components/schemas/tenants.v1.TenantMember'
+                        $ref: '#/components/schemas/bff_admin.v1.TenantMember'
                 roles:
                     type: array
                     items:
                         $ref: '#/components/schemas/rbac.v1.AssignedRole'
+        bff_admin.v1.ListMembersReply:
+            type: object
+            properties:
+                members:
+                    type: array
+                    items:
+                        $ref: '#/components/schemas/bff_admin.v1.TenantMember'
+                paginate:
+                    $ref: '#/components/schemas/utils.v1.PaginateReply'
+        bff_admin.v1.TenantMember:
+            type: object
+            properties:
+                id:
+                    type: string
+                createdAt:
+                    type: string
+                identityId:
+                    type: string
+                user:
+                    $ref: '#/components/schemas/iam.v1.UserShort'
+                groups:
+                    type: array
+                    items:
+                        type: string
         bff_admin.v1.UpdateTenantRequest:
             type: object
             properties:
@@ -1772,15 +1796,6 @@ components:
                     $ref: '#/components/schemas/utils.v1.SortRequest'
                 paginate:
                     $ref: '#/components/schemas/utils.v1.PaginateRequest'
-        tenants.v1.ListMembersReply:
-            type: object
-            properties:
-                members:
-                    type: array
-                    items:
-                        $ref: '#/components/schemas/tenants.v1.TenantMember'
-                paginate:
-                    $ref: '#/components/schemas/utils.v1.PaginateReply'
         tenants.v1.ListMembersRequest:
             type: object
             properties:

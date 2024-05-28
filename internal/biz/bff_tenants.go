@@ -5,21 +5,25 @@ import (
 
 	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
 	"gitlab.calendaria.team/services/bff/admin/internal/data"
+	iam_v1 "gitlab.calendaria.team/services/iam/api/iam/v1"
 	rbac_v1 "gitlab.calendaria.team/services/rbac/api/rbac/v1"
 	tenants_v1 "gitlab.calendaria.team/services/tenants/api/tenants/v1"
 	utils_v1 "gitlab.calendaria.team/services/utils/api/utils/v1"
 )
 
 type BffTenantsUseCase struct {
+	iam     *data.IamRemote
 	rbac    *data.RbacRemote
 	tenants *data.TenantsRemote
 }
 
 func NewBffTenantsUseCase(
+	iam *data.IamRemote,
 	rbac *data.RbacRemote,
 	tenants *data.TenantsRemote,
 ) (*BffTenantsUseCase, error) {
 	return &BffTenantsUseCase{
+		iam:     iam,
 		rbac:    rbac,
 		tenants: tenants,
 	}, nil
@@ -73,13 +77,51 @@ func (uc *BffTenantsUseCase) GetMember(ctx context.Context, req *tenants_v1.Memb
 	return uc.tenants.GetMember(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) ListMembers(ctx context.Context, req *tenants_v1.ListMembersRequest) (*tenants_v1.ListMembersReply, error) {
+func (uc *BffTenantsUseCase) ListMembers(ctx context.Context, req *tenants_v1.ListMembersRequest) (*v1.ListMembersReply, error) {
 	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.member.read")
 	if err != nil {
 		return nil, err
 	}
 
-	return uc.tenants.ListMembers(ctx, req)
+	membersReply, err := uc.tenants.ListMembers(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	var usersIds []int64
+	for _, member := range membersReply.Members {
+		usersIds = append(usersIds, member.UserId)
+	}
+
+	usersReply, err := uc.iam.ListUsers(ctx, &iam_v1.ListUsersRequest{
+		Ids: usersIds,
+	})
+	if err != nil {
+		return nil, err
+	}
+
+	usersMap := make(map[int64]*iam_v1.UserShort)
+	for _, user := range usersReply.Users {
+		usersMap[user.Id] = user
+	}
+
+	var members []*v1.TenantMember
+	for _, member := range membersReply.Members {
+		if user, ok := usersMap[member.UserId]; ok {
+			members = append(members, &v1.TenantMember{
+				Id:         member.Id,
+				IdentityId: member.IdentityId,
+				CreatedAt:  member.CreatedAt,
+				Groups:     member.Groups,
+				User:       user,
+			})
+		}
+	}
+
+	return &v1.ListMembersReply{
+		Members:  members,
+		Paginate: membersReply.Paginate,
+	}, nil
 }
 
 func (uc *BffTenantsUseCase) CreateInvites(ctx context.Context, req *tenants_v1.CreateInvitesRequest) (*tenants_v1.ListInvitesReply, error) {
@@ -172,9 +214,9 @@ func (uc *BffTenantsUseCase) GetGroupFull(ctx context.Context, req *tenants_v1.G
 	}
 	group := groupReply.Group
 
-	var members []*tenants_v1.TenantMember
+	var members []*v1.TenantMember
 	if _, ok := permissions["admin.member.read"]; ok {
-		membersReply, err := uc.tenants.ListMembers(ctx, &tenants_v1.ListMembersRequest{
+		membersReply, err := uc.ListMembers(ctx, &tenants_v1.ListMembersRequest{
 			GroupId: group.Id,
 		})
 		if err != nil {

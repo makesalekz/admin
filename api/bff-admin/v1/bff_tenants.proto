@@ -3,6 +3,7 @@ syntax = "proto3";
 package bff_admin.v1;
 
 import "google/api/annotations.proto";
+import "api/iam/v1/models.proto";
 import "api/tenants/v1/groups.proto";
 import "api/tenants/v1/invites.proto";
 import "api/tenants/v1/members.proto";
@@ -58,8 +59,7 @@ service BffTenants {
       get: "/v1/tenants/members/{memberId}"
     };
   };
-  rpc ListMembers(tenants.v1.ListMembersRequest)
-      returns (tenants.v1.ListMembersReply) {
+  rpc ListMembers(tenants.v1.ListMembersRequest) returns (ListMembersReply) {
     option (google.api.http) = {
       post: "/v1/tenants/members/list"
       body: "*"
@@ -164,8 +164,22 @@ message UpdateTenantRequest {
   string name = 1;
 }
 
+message TenantMember {
+  int64 id = 1;
+  string createdAt = 2;
+  optional string identityId = 3;
+
+  iam.v1.UserShort user = 4;
+  repeated int64 groups = 5;
+}
+
 message GroupFullReply {
   tenants.v1.Group group = 1;
-  repeated tenants.v1.TenantMember members = 2;
+  repeated TenantMember members = 2;
   repeated rbac.v1.AssignedRole roles = 3;
+}
+
+message ListMembersReply {
+  repeated TenantMember members = 1;
+  utils.v1.PaginateReply paginate = 2;
 }
