@@ -85,7 +85,7 @@ func wireApp(bootstrap *conf.Bootstrap, logger log.Logger) (*kratos.App, func(),
 		cleanup()
 		return nil, nil, err
 	}
-	bffTenantsUseCase, err := biz.NewBffTenantsUseCase(rbacRemote, tenantsRemote)
+	bffTenantsUseCase, err := biz.NewBffTenantsUseCase(iamRemote, rbacRemote, tenantsRemote)
 	if err != nil {
 		cleanup4()
 		cleanup3()
