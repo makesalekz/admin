@@ -343,6 +343,20 @@ func (r *RbacRemote) AssignRole(ctx context.Context, req *rbac_v1.AssignRoleRequ
 	return reply, nil
 }
 
+func (r *RbacRemote) AssignRoles(ctx context.Context, req *rbac_v1.AssignRolesRequest) (*utils_v1.EmptyReply, error) {
+	client, err := r.getAssignsClient(ctx)
+	if err != nil {
+		return nil, err
+	}
+
+	reply, err := client.AssignRoles(ctx, req)
+	if err != nil {
+		return nil, err
+	}
+
+	return reply, nil
+}
+
 func (r *RbacRemote) UnassignRole(ctx context.Context, req *rbac_v1.AssignRequest) (*utils_v1.EmptyReply, error) {
 	client, err := r.getAssignsClient(ctx)
 	if err != nil {
