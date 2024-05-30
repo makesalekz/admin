@@ -1697,6 +1697,10 @@ components:
                     type: array
                     items:
                         type: string
+                appId:
+                    type: string
+                language:
+                    type: string
         tenants.v1.CreateTenantRequest:
             type: object
             properties:
