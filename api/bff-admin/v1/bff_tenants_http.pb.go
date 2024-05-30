@@ -62,10 +62,10 @@ type BffTenantsHTTPServer interface {
 	DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error)
 	GetCurrentTenant(context.Context, *v11.EmptyRequest) (*v1.TenantReply, error)
 	GetGroupFull(context.Context, *v1.GroupRequest) (*GroupFullReply, error)
-	GetMember(context.Context, *v1.MemberRequest) (*v1.MemberReply, error)
+	GetMember(context.Context, *v1.MemberRequest) (*MemberReply, error)
 	ListGroups(context.Context, *v1.ListGroupsRequest) (*v1.ListGroupsReply, error)
 	ListInvites(context.Context, *v1.ListInvitesRequest) (*v1.ListInvitesReply, error)
-	ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error)
+	ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error)
 	ListTenants(context.Context, *v11.EmptyRequest) (*v1.ListTenantsReply, error)
 	RemoveMembersFromGroup(context.Context, *v1.GroupMembersRequest) (*v11.EmptyReply, error)
 	ShownInvite(context.Context, *v1.InviteCodeRequest) (*v1.TenantReply, error)
@@ -242,7 +242,7 @@ func _BffTenants_GetMember0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx http
 		if err != nil {
 			return err
 		}
-		reply := out.(*v1.MemberReply)
+		reply := out.(*MemberReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -264,7 +264,7 @@ func _BffTenants_ListMembers0_HTTP_Handler(srv BffTenantsHTTPServer) func(ctx ht
 		if err != nil {
 			return err
 		}
-		reply := out.(*ListMembersReply)
+		reply := out.(*v1.ListMembersReply)
 		return ctx.Result(200, reply)
 	}
 }
@@ -603,10 +603,10 @@ type BffTenantsHTTPClient interface {
 	DeleteMember(ctx context.Context, req *v1.MemberRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	GetCurrentTenant(ctx context.Context, req *v11.EmptyRequest, opts ...http.CallOption) (rsp *v1.TenantReply, err error)
 	GetGroupFull(ctx context.Context, req *v1.GroupRequest, opts ...http.CallOption) (rsp *GroupFullReply, err error)
-	GetMember(ctx context.Context, req *v1.MemberRequest, opts ...http.CallOption) (rsp *v1.MemberReply, err error)
+	GetMember(ctx context.Context, req *v1.MemberRequest, opts ...http.CallOption) (rsp *MemberReply, err error)
 	ListGroups(ctx context.Context, req *v1.ListGroupsRequest, opts ...http.CallOption) (rsp *v1.ListGroupsReply, err error)
 	ListInvites(ctx context.Context, req *v1.ListInvitesRequest, opts ...http.CallOption) (rsp *v1.ListInvitesReply, err error)
-	ListMembers(ctx context.Context, req *v1.ListMembersRequest, opts ...http.CallOption) (rsp *ListMembersReply, err error)
+	ListMembers(ctx context.Context, req *v1.ListMembersRequest, opts ...http.CallOption) (rsp *v1.ListMembersReply, err error)
 	ListTenants(ctx context.Context, req *v11.EmptyRequest, opts ...http.CallOption) (rsp *v1.ListTenantsReply, err error)
 	RemoveMembersFromGroup(ctx context.Context, req *v1.GroupMembersRequest, opts ...http.CallOption) (rsp *v11.EmptyReply, err error)
 	ShownInvite(ctx context.Context, req *v1.InviteCodeRequest, opts ...http.CallOption) (rsp *v1.TenantReply, err error)
@@ -791,8 +791,8 @@ func (c *BffTenantsHTTPClientImpl) GetGroupFull(ctx context.Context, in *v1.Grou
 	return &out, nil
 }
 
-func (c *BffTenantsHTTPClientImpl) GetMember(ctx context.Context, in *v1.MemberRequest, opts ...http.CallOption) (*v1.MemberReply, error) {
-	var out v1.MemberReply
+func (c *BffTenantsHTTPClientImpl) GetMember(ctx context.Context, in *v1.MemberRequest, opts ...http.CallOption) (*MemberReply, error) {
+	var out MemberReply
 	pattern := "/v1/tenants/members/{memberId}"
 	path := binding.EncodeURL(pattern, in, true)
 	opts = append(opts, http.Operation(OperationBffTenantsGetMember))
@@ -830,8 +830,8 @@ func (c *BffTenantsHTTPClientImpl) ListInvites(ctx context.Context, in *v1.ListI
 	return &out, nil
 }
 
-func (c *BffTenantsHTTPClientImpl) ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...http.CallOption) (*ListMembersReply, error) {
-	var out ListMembersReply
+func (c *BffTenantsHTTPClientImpl) ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...http.CallOption) (*v1.ListMembersReply, error) {
+	var out v1.ListMembersReply
 	pattern := "/v1/tenants/members/list"
 	path := binding.EncodeURL(pattern, in, false)
 	opts = append(opts, http.Operation(OperationBffTenantsListMembers))

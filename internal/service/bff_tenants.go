@@ -110,7 +110,7 @@ func (s *BffTenantsService) DeleteMember(ctx context.Context, req *tenants_v1.Me
 	return reply, nil
 }
 
-func (s *BffTenantsService) GetMember(ctx context.Context, req *tenants_v1.MemberRequest) (*tenants_v1.MemberReply, error) {
+func (s *BffTenantsService) GetMember(ctx context.Context, req *tenants_v1.MemberRequest) (*v1.MemberReply, error) {
 	reply, err := s.uc.GetMember(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)
@@ -119,7 +119,7 @@ func (s *BffTenantsService) GetMember(ctx context.Context, req *tenants_v1.Membe
 	return reply, nil
 }
 
-func (s *BffTenantsService) ListMembers(ctx context.Context, req *tenants_v1.ListMembersRequest) (*v1.ListMembersReply, error) {
+func (s *BffTenantsService) ListMembers(ctx context.Context, req *tenants_v1.ListMembersRequest) (*tenants_v1.ListMembersReply, error) {
 	reply, err := s.uc.ListMembers(ctx, req)
 	if err != nil {
 		return nil, s.eh.wrapError(err)

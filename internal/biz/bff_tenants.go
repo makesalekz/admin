@@ -68,60 +68,40 @@ func (uc *BffTenantsUseCase) DeleteMember(ctx context.Context, req *tenants_v1.M
 	return uc.tenants.DeleteMember(ctx, req)
 }
 
-func (uc *BffTenantsUseCase) GetMember(ctx context.Context, req *tenants_v1.MemberRequest) (*tenants_v1.MemberReply, error) {
+func (uc *BffTenantsUseCase) GetMember(ctx context.Context, req *tenants_v1.MemberRequest) (*v1.MemberReply, error) {
 	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.member.read")
 	if err != nil {
 		return nil, err
 	}
 
-	return uc.tenants.GetMember(ctx, req)
-}
-
-func (uc *BffTenantsUseCase) ListMembers(ctx context.Context, req *tenants_v1.ListMembersRequest) (*v1.ListMembersReply, error) {
-	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.member.read")
+	memberReply, err := uc.tenants.GetMember(ctx, req)
 	if err != nil {
 		return nil, err
 	}
 
-	membersReply, err := uc.tenants.ListMembers(ctx, req)
-	if err != nil {
-		return nil, err
-	}
-
-	var usersIds []int64
-	for _, member := range membersReply.Members {
-		usersIds = append(usersIds, member.UserId)
-	}
-
-	usersReply, err := uc.iam.ListUsers(ctx, &iam_v1.ListUsersRequest{
-		Ids: usersIds,
+	userReply, err := uc.iam.GetUser(ctx, &iam_v1.GetUserRequest{
+		UserId: memberReply.UserId,
 	})
 	if err != nil {
 		return nil, err
 	}
 
-	usersMap := make(map[int64]*iam_v1.UserShort)
-	for _, user := range usersReply.Users {
-		usersMap[user.Id] = user
-	}
-
-	var members []*v1.TenantMember
-	for _, member := range membersReply.Members {
-		if user, ok := usersMap[member.UserId]; ok {
-			members = append(members, &v1.TenantMember{
-				Id:         member.Id,
-				IdentityId: member.IdentityId,
-				CreatedAt:  member.CreatedAt,
-				Groups:     member.Groups,
-				User:       user,
-			})
-		}
-	}
-
-	return &v1.ListMembersReply{
-		Members:  members,
-		Paginate: membersReply.Paginate,
+	return &v1.MemberReply{
+		Id:         memberReply.Id,
+		IdentityId: memberReply.IdentityId,
+		CreatedAt:  memberReply.CreatedAt,
+		Groups:     memberReply.Groups,
+		User:       userReply.User,
 	}, nil
+}
+
+func (uc *BffTenantsUseCase) ListMembers(ctx context.Context, req *tenants_v1.ListMembersRequest) (*tenants_v1.ListMembersReply, error) {
+	_, err := uc.rbac.CheckMetaPermissions(ctx, "admin.member.read")
+	if err != nil {
+		return nil, err
+	}
+
+	return uc.tenants.ListMembers(ctx, req)
 }
 
 func (uc *BffTenantsUseCase) CreateInvites(ctx context.Context, req *tenants_v1.CreateInvitesRequest) (*tenants_v1.ListInvitesReply, error) {
@@ -214,7 +194,7 @@ func (uc *BffTenantsUseCase) GetGroupFull(ctx context.Context, req *tenants_v1.G
 	}
 	group := groupReply.Group
 
-	var members []*v1.TenantMember
+	var members []*tenants_v1.TenantMember
 	if _, ok := permissions["admin.member.read"]; ok {
 		membersReply, err := uc.ListMembers(ctx, &tenants_v1.ListMembersRequest{
 			GroupId: group.Id,

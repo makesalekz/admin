@@ -57,8 +57,8 @@ type BffTenantsClient interface {
 	ListTenants(ctx context.Context, in *v11.EmptyRequest, opts ...grpc.CallOption) (*v1.ListTenantsReply, error)
 	// Members
 	DeleteMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
-	GetMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*v1.MemberReply, error)
-	ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*ListMembersReply, error)
+	GetMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*MemberReply, error)
+	ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*v1.ListMembersReply, error)
 	// Invites
 	CreateInvites(ctx context.Context, in *v1.CreateInvitesRequest, opts ...grpc.CallOption) (*v1.ListInvitesReply, error)
 	CancelInvite(ctx context.Context, in *v1.InviteRequest, opts ...grpc.CallOption) (*v11.EmptyReply, error)
@@ -139,8 +139,8 @@ func (c *bffTenantsClient) DeleteMember(ctx context.Context, in *v1.MemberReques
 	return out, nil
 }
 
-func (c *bffTenantsClient) GetMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*v1.MemberReply, error) {
-	out := new(v1.MemberReply)
+func (c *bffTenantsClient) GetMember(ctx context.Context, in *v1.MemberRequest, opts ...grpc.CallOption) (*MemberReply, error) {
+	out := new(MemberReply)
 	err := c.cc.Invoke(ctx, BffTenants_GetMember_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -148,8 +148,8 @@ func (c *bffTenantsClient) GetMember(ctx context.Context, in *v1.MemberRequest, 
 	return out, nil
 }
 
-func (c *bffTenantsClient) ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*ListMembersReply, error) {
-	out := new(ListMembersReply)
+func (c *bffTenantsClient) ListMembers(ctx context.Context, in *v1.ListMembersRequest, opts ...grpc.CallOption) (*v1.ListMembersReply, error) {
+	out := new(v1.ListMembersReply)
 	err := c.cc.Invoke(ctx, BffTenants_ListMembers_FullMethodName, in, out, opts...)
 	if err != nil {
 		return nil, err
@@ -295,8 +295,8 @@ type BffTenantsServer interface {
 	ListTenants(context.Context, *v11.EmptyRequest) (*v1.ListTenantsReply, error)
 	// Members
 	DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error)
-	GetMember(context.Context, *v1.MemberRequest) (*v1.MemberReply, error)
-	ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error)
+	GetMember(context.Context, *v1.MemberRequest) (*MemberReply, error)
+	ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error)
 	// Invites
 	CreateInvites(context.Context, *v1.CreateInvitesRequest) (*v1.ListInvitesReply, error)
 	CancelInvite(context.Context, *v1.InviteRequest) (*v11.EmptyReply, error)
@@ -338,10 +338,10 @@ func (UnimplementedBffTenantsServer) ListTenants(context.Context, *v11.EmptyRequ
 func (UnimplementedBffTenantsServer) DeleteMember(context.Context, *v1.MemberRequest) (*v11.EmptyReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method DeleteMember not implemented")
 }
-func (UnimplementedBffTenantsServer) GetMember(context.Context, *v1.MemberRequest) (*v1.MemberReply, error) {
+func (UnimplementedBffTenantsServer) GetMember(context.Context, *v1.MemberRequest) (*MemberReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method GetMember not implemented")
 }
-func (UnimplementedBffTenantsServer) ListMembers(context.Context, *v1.ListMembersRequest) (*ListMembersReply, error) {
+func (UnimplementedBffTenantsServer) ListMembers(context.Context, *v1.ListMembersRequest) (*v1.ListMembersReply, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ListMembers not implemented")
 }
 func (UnimplementedBffTenantsServer) CreateInvites(context.Context, *v1.CreateInvitesRequest) (*v1.ListInvitesReply, error) {

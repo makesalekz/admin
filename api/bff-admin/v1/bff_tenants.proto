@@ -54,12 +54,13 @@ service BffTenants {
       delete: "/v1/tenants/members/{memberId}"
     };
   };
-  rpc GetMember(tenants.v1.MemberRequest) returns (tenants.v1.MemberReply) {
+  rpc GetMember(tenants.v1.MemberRequest) returns (MemberReply) {
     option (google.api.http) = {
       get: "/v1/tenants/members/{memberId}"
     };
   };
-  rpc ListMembers(tenants.v1.ListMembersRequest) returns (ListMembersReply) {
+  rpc ListMembers(tenants.v1.ListMembersRequest)
+      returns (tenants.v1.ListMembersReply) {
     option (google.api.http) = {
       post: "/v1/tenants/members/list"
       body: "*"
@@ -164,22 +165,16 @@ message UpdateTenantRequest {
   string name = 1;
 }
 
-message TenantMember {
+message MemberReply {
   int64 id = 1;
-  string createdAt = 2;
-  optional string identityId = 3;
-
+  string identityId = 2;
+  string createdAt = 3;
   iam.v1.UserShort user = 4;
   repeated int64 groups = 5;
 }
 
 message GroupFullReply {
   tenants.v1.Group group = 1;
-  repeated TenantMember members = 2;
+  repeated tenants.v1.TenantMember members = 2;
   repeated rbac.v1.AssignedRole roles = 3;
-}
-
-message ListMembersReply {
-  repeated TenantMember members = 1;
-  utils.v1.PaginateReply paginate = 2;
 }
