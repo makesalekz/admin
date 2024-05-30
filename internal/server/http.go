@@ -4,6 +4,7 @@ import (
 	"context"
 	"io"
 	"net/http"
+	"os"
 
 	v1 "gitlab.calendaria.team/services/bff/admin/api/bff-admin/v1"
 	"gitlab.calendaria.team/services/bff/admin/internal/conf"
@@ -22,6 +23,7 @@ import (
 	"github.com/go-kratos/kratos/v2/middleware/selector"
 	"github.com/go-kratos/kratos/v2/middleware/tracing"
 	khttp "github.com/go-kratos/kratos/v2/transport/http"
+	"github.com/gorilla/handlers"
 	"github.com/prometheus/client_golang/prometheus"
 	"github.com/prometheus/client_golang/prometheus/promhttp"
 	"google.golang.org/genproto/googleapis/api/httpbody"
@@ -134,6 +136,17 @@ func NewHTTPServer(
 	if c.Server.Http.Timeout != nil {
 		opts = append(opts, khttp.Timeout(c.Server.Http.Timeout.AsDuration()))
 	}
+
+	debug := os.Getenv("DEBUG")
+	if debug != "" {
+		opts = append(opts, khttp.Filter(handlers.CORS(
+			handlers.AllowCredentials(),
+			handlers.AllowedOrigins([]string{"*"}),
+			handlers.AllowedMethods([]string{"GET", "PUT", "POST", "DELETE"}),
+			handlers.AllowedHeaders([]string{"Content-Type", "Authorization", "Origin", "Accept", "Keep-Alive", "User-Agent", "X-Requested-With", "If-Modified-Since", "Cache-Control"}),
+		)))
+	}
+
 	srv := khttp.NewServer(opts...)
 
 	v1.RegisterBffMediaHTTPServer(srv, media)
