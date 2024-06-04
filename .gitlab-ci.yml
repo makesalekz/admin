@@ -30,6 +30,20 @@ deploy dev:
     - docker compose up -d service
     - echo ${SERVICE_NAME} deployed successfully on dev
 
+release:
+  tags:
+    - dev-docker
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  script:
+    - >
+      release-cli create --name $CI_COMMIT_BRANCH --description $CI_COMMIT_BRANCH-$CI_JOB_ID
+      --tag-name $CI_COMMIT_BRANCH --ref $CI_COMMIT_SHA
+  rules:
+    - if: '$CI_COMMIT_BRANCH =~ /v\d.+/'
+      when: manual
+    - when: never
+
 helm-lint:
   extends: .helm-lint
 
@@ -38,17 +52,3 @@ build:
 
 deploy:
   extends: .deploy
-
-release:
-  tags:
-    - dev-docker
-  stage: release
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
-  rules:
-    - if: $CI_PIPELINE_SOURCE == "merge_request_event"
-  script:
-    - echo "running release for $CI_COMMIT_REF_NAME"
-  release:
-    tag_name: 'v0.$CI_PIPELINE_IID'
-    description: 'v0.$CI_PIPELINE_IID'
-    ref: '$CI_COMMIT_SHA'
