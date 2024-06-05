@@ -34,6 +34,8 @@ jobs:
     rules:
       - if: '$CI_COMMIT_TAG != ""'
     when: never
+    script:
+      - echo "Deployment not triggered because there's a commit tag."
 
 release:
   extends: .release
