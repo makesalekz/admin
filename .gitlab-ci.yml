@@ -14,7 +14,7 @@ deploy dev:
     - dev-go
   stage: deploy
   rules:
-    - if: $CI_COMMIT_BRANCH == "dev"
+    - if: $CI_COMMIT_BRANCH == "dev" || '$CI_COMMIT_BRANCH =~ /v\d.+/'
   variables:
     SERVICE_NAME: bff-${CI_PROJECT_NAME}
     NETWORK: stage
@@ -31,18 +31,7 @@ deploy dev:
     - echo ${SERVICE_NAME} deployed successfully on dev
 
 release:
-  tags:
-    - dev-docker
-  stage: release
-  image: registry.gitlab.com/gitlab-org/release-cli:latest
-  script:
-    - >
-      release-cli create --name $CI_COMMIT_BRANCH --description $CI_COMMIT_BRANCH-$CI_JOB_ID
-      --tag-name $CI_COMMIT_BRANCH --ref $CI_COMMIT_SHA
-  rules:
-    - if: '$CI_COMMIT_BRANCH =~ /v\d.+/'
-      when: manual
-    - when: never
+  extends: .release
 
 helm-lint:
   extends: .helm-lint
