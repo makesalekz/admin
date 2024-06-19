@@ -30,8 +30,8 @@ deploy dev:
     - docker compose up -d service
     - echo ${SERVICE_NAME} deployed successfully on dev
 
-pre_release:
-  extends: .pre_release
+cleanup:
+  extends: .cleanup
 
 release:
   extends: .release
