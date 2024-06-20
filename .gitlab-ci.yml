@@ -1,6 +1,6 @@
 include:
   - project: "deploy/dev"
-    file: "/go-app.yml"
+    file: "/go-app-v2.yml"
     ref: "main"
 
 lint dev:
@@ -35,6 +35,9 @@ cleanup:
 
 release:
   extends: .release
+
+merge:
+  extends: .merge
 
 helm-lint:
   extends: .helm-lint
