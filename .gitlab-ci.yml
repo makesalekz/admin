@@ -47,3 +47,6 @@ build:
 
 deploy:
   extends: .deploy
+
+rollout:
+  extends: .rollout
