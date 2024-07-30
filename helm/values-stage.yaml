@@ -31,6 +31,9 @@ server:
       cpu: 200m
       memory: 128Mi
 
+  env:
+    files: []
+
   service:
     type: ClusterIP
     port: 8000
